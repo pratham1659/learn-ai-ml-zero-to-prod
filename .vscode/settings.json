@@ -1,4 +1,11 @@
 {
-    "vsintellicode.python.completionsEnabled": false,
-    "python-envs.defaultEnvManager": "ms-python.python:venv"
+  "vsintellicode.python.completionsEnabled": false,
+  "ruff.lint.enable": false,
+  "python.defaultInterpreterPath": "${workspaceFolder}/venv/bin/python",
+  "python-envs.defaultEnvManager": "ms-python.python:venv",
+  "[python]": {
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  }
 }
