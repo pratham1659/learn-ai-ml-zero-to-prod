@@ -1,4 +1,22 @@
-.ipynb_checkpoints
-venv
-__pycache__
+# Virtual Environment & Python artifacts
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment Variables & Secrets
+.env
+*.env
+.env.*
+!.env.example
+
+# Vector Databases & Local Store
+chroma_db/
+
+# Operating System Files
 .DS_Store
+Thumbs.db

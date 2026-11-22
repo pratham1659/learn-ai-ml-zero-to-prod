@@ -1,3 +1,4 @@
+# Core Data Science & Notebooks
 jupyter==1.1.1
 numpy==2.5.0
 pandas==3.0.4
@@ -6,3 +7,23 @@ seaborn
 scikit-learn
 plotly
 ipywidgets==8.1.8
+
+# LangChain & Agentic AI Framework
+langchain==0.2.10
+langchain-openai==0.1.17
+langchain-community==0.2.10
+langchain-groq==0.1.6
+langchain-chroma==0.1.2
+langgraph==0.1.19
+langserve==0.2.2
+
+# API Serving & Utilities
+fastapi
+uvicorn
+python-dotenv==1.0.1
+
+# Document Loaders & Extractors
+bs4==0.0.2
+unstructured==0.15.0
+pypdf==4.3.1
+wikipedia==1.4.0

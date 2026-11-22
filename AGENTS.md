@@ -6,7 +6,7 @@ These workspace guardrails are automatically loaded by Antigravity and must be s
 
 ## 🎯 1. Pedagogical & Teaching Guardrails
 
-When authoring educational notes and tutorials (in `.ipynb` or `.md` files):
+When authoring educational notes and tutorials (in `.ipynb` or `.md` files), follow this 4-step progression:
 
 1. **Relatable Everyday Analogy First**:
    * Always open any technical concept with an intuitive, non-intimidating real-world analogy before introducing code or technical terms.
@@ -17,11 +17,16 @@ When authoring educational notes and tutorials (in `.ipynb` or `.md` files):
      * **4 Pillars of AI Agents**: Human Knowledge Worker (Brain, Sticky Notes/Filing Cabinets, Hands/Tools, Senses).
 
 2. **Consistent Reusable Scenarios**:
-   * Reuse familiar domains across lessons (e.g., the *Patient Healthcare System* for Pydantic, *Travel/Hotel Booking* for Agent workflows) so learners do not have to mentally context-switch across domains.
+   * Reuse familiar domains throughout a module so learners focus on concepts rather than learning new domain logic.
+   * *Examples*:
+     * *Patient Healthcare System* (`PatientData`) for data modeling & validation.
+     * *Travel & Hotel Booking* or *Customer Support* for Agent workflows and tool orchestration.
 
-3. **Visual ASCII Flowcharts & Comparison Tables**:
-   * Include structured text/ASCII diagrams to illustrate workflows, loops, and architecture.
-   * Use clean Markdown tables to contrast alternatives side-by-side (e.g., *Sync vs. Async*, *RAG vs. Fine-Tuning*).
+3. **Visual ASCII Flowcharts & Visual Architecture**:
+   * Include structured text/ASCII diagrams to illustrate workflows, decision trees, agent loops, and data pipelines.
+
+4. **Side-by-Side Comparison Tables**:
+   * Use clean Markdown tables to contrast alternatives clearly side-by-side (e.g., *Sync vs. Async*, *Subroutine vs. Coroutine*, *RAG vs. Fine-Tuning*, *Pydantic v1 vs. v2*).
 
 ---
 
@@ -60,8 +65,8 @@ register_user(user_obj)
 ---
 
 ### Rule C: Asynchronous Standards
-* **No Blocking Calls**: Never use `time.sleep()` or synchronous I/O inside coroutines. Always use `await asyncio.sleep()`.
-* **Concurrency**: Use `asyncio.gather()` for parallel execution and `asyncio.as_completed()` for streaming outputs.
+* **No Blocking Calls**: Never use `time.sleep()`, synchronous I/O, or blocking HTTP requests (e.g., `requests.get()`) inside coroutines. Always use `await asyncio.sleep()` or async HTTP clients.
+* **Concurrency**: Use `asyncio.gather()` for parallel execution and `asyncio.as_completed()` for streaming outputs as they complete.
 * **Notebook Compatibility**: Support top-level `await` for Jupyter environments, and document `asyncio.run()` for standalone scripts.
 
 ---
@@ -71,6 +76,7 @@ register_user(user_obj)
 * **Python Interpreter**: Python 3.11 virtual environment located at `./venv/bin/python`.
 * **Jupyter Notebook Kernel**: `Python 3.11 (venv)` (`python311`).
 * **Dependencies**:
-  * Data Validation: `pydantic` (v2), `email-validator`
-  * Concurrency: `asyncio`
-  * Data Science & ML: `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`, `scipy`
+  * **Data Validation**: `pydantic` (v2), `email-validator`
+  * **Concurrency**: `asyncio`
+  * **Data Science & ML**: `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`, `scipy`
+  * **Agentic AI & LLMs**: `langchain`, `langchain-community`, `langchain-openai`, `langgraph`, `langserve`
