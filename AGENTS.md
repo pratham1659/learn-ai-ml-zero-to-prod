@@ -78,6 +78,16 @@ register_user(user_obj)
 
 ---
 
+### Rule D: Enhance In-Place Without Replacing User Concepts (Strictly Enforced)
+* **Core Philosophy**: When asked to "enhance notes", "add instructions", or "improve a notebook/script", **NEVER wipe out, discard, or replace the user's existing concepts, exercises, variables, or examples** with completely different scenarios.
+* **What "Enhance" Means**:
+  1. **Preserve User Code & Intent**: Keep the user's existing logic, topics, and code flow intact (e.g., if the user is demonstrating a prompt template with `topic` or a `Joke(setup, punchline)` parser, preserve that exact exercise).
+  2. **Add Pedagogical Value**: Add rich Markdown cells above and around the code (intuitive real-world analogies, step-by-step technical explanations, ASCII diagrams, comparison tables, warning callouts).
+  3. **Fix Incompatibilities Minimally**: Update deprecated imports (e.g. `langchain_core.pydantic_v1` -> `pydantic`, legacy parsers -> `langchain_core.output_parsers`), fix syntax errors, and route to the active provider (e.g. Groq) without altering the pedagogical goal of the user's code.
+  4. **Never Overwrite User Learning Milestones**: Respect the learner's curriculum path. Do not arbitrarily substitute the user's code with foreign alternatives.
+
+---
+
 ## ⚙️ 3. Environment & Execution Standards
 
 * **Python Interpreter**: Python 3.11 virtual environment located at `./venv/bin/python`.
