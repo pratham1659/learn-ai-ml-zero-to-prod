@@ -24,10 +24,15 @@ When authoring educational notes and tutorials (in `.ipynb` or `.md` files), fol
      * *Cloud Architecture & Distributed Caching* (`CacheStrategy`, `DatabaseCluster`) for system workflows.
      * *API Gateway & Authentication* (`ApiToken`, `RouteConfig`) for validation & routing.
 
-3. **Visual ASCII Flowcharts & Visual Architecture**:
+3. **Simplicity First (Small, Clean & Easy-to-Understand Examples Only)**:
+   * **MANDATORY RULE**: Always keep examples **small, minimal, and immediately intuitive** (e.g., Python `list` vs. `tuple`, simple Git commit/push commands, standard HTTP status codes like `404`, short 2-line code reviews).
+   * **PROHIBITED**: Never write over-engineered, convoluted enterprise scenarios, giant multi-field JSON payloads, or verbose configurations that overwhelm the learner.
+   * **Cognitive Load Standard**: A learner must be able to read and understand the example in **under 30 seconds**. The code should isolate and highlight the single concept being taught without distracting domain complexity.
+
+4. **Visual ASCII Flowcharts & Visual Architecture**:
    * Include structured text/ASCII diagrams to illustrate workflows, decision trees, agent loops, and data pipelines.
 
-4. **Side-by-Side Comparison Tables**:
+5. **Side-by-Side Comparison Tables**:
    * Use clean Markdown tables to contrast alternatives clearly side-by-side (e.g., *Sync vs. Async*, *Subroutine vs. Coroutine*, *RAG vs. Fine-Tuning*, *Pydantic v1 vs. v2*).
 
 ---
