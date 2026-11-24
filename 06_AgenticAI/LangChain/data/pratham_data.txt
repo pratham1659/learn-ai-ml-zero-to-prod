@@ -1,0 +1,14 @@
+Pratham Kumar is a Computer Science and Artificial Intelligence engineer specializing in Python, Data Structures & Algorithms, Machine Learning, and Generative AI.
+"Simplifying complex systems into intuitive, high-performance software and scalable intelligence."
+
+Pratham has been actively building and engineering full-stack AI solutions, spearheading implementations across:
+1. Python & Algorithmic Foundations: Clean, memory-efficient Python, Big-O complexity analysis, and modular Object-Oriented software design.
+2. Data Science & Applied Statistics: Tabular data analysis with Pandas, high-performance vectorized computing with NumPy, and statistical hypothesis testing.
+3. Machine Learning & Predictive Modeling: End-to-end production pipelines, exploratory data analysis (EDA), feature engineering, and robust model evaluation using Scikit-Learn.
+4. Generative AI & Agentic Systems: Retrieval-Augmented Generation (RAG), vector embeddings, LLM orchestration with LangChain, and autonomous multi-agent state machines with LangGraph.
+
+His primary objective is to make advanced Artificial Intelligence and software engineering accessible, practical, and production-ready through hands-on code and first-principles learning.
+
+GitHub Profile: https://github.com/pratham1659
+Repository Portfolio: https://github.com/pratham1659/DSA-In-Python-GenAI
+Contact & Collaboration Email: prathamkumar1985@gmail.com
