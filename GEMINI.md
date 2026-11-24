@@ -37,6 +37,11 @@ When authoring educational notes and tutorials (in `.ipynb` or `.md` files), fol
 5. **Side-by-Side Comparison Tables**:
    * Use clean Markdown tables to contrast alternatives clearly side-by-side (e.g., *Sync vs. Async*, *Subroutine vs. Coroutine*, *RAG vs. Fine-Tuning*, *Pydantic v1 vs. v2*).
 
+6. **Minimalistic Instructions (Short, Punchy & Direct)**:
+   * **MANDATORY RULE**: Keep all markdown instructions, explanations, and notes **minimalistic, concise, and straight to the point**.
+   * **PROHIBITED**: Never write long essays, verbose paragraphs, or walls of text.
+   * **Format Standard**: Limit explanations to **1 to 3 short sentences or crisp bullet points** highlighting *What it is*, *When to use it*, and *Key syntax*.
+
 ---
 
 ## 💻 2. Python & Notebook Coding Guardrails
