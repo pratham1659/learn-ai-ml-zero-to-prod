@@ -16,11 +16,13 @@ When authoring educational notes and tutorials (in `.ipynb` or `.md` files), fol
      * **RAG vs. Fine-Tuning**: Open-Book Exam vs. Attending Medical School.
      * **4 Pillars of AI Agents**: Human Knowledge Worker (Brain, Sticky Notes/Filing Cabinets, Hands/Tools, Senses).
 
-2. **Consistent Reusable Scenarios**:
-   * Reuse familiar domains throughout a module so learners focus on concepts rather than learning new domain logic.
-   * *Examples*:
-     * *Patient Healthcare System* (`PatientData`) for data modeling & validation.
-     * *Travel & Hotel Booking* or *Customer Support* for Agent workflows and tool orchestration.
+2. **Consistent Reusable Scenarios (Strictly Technical & Software Engineering Domains)**:
+   * **MANDATORY RULE**: Use **ONLY technical, developer-centric, software engineering, and DevOps domains** (e.g., Cloud Architecture, Microservices, CI/CD Pipelines, SRE Incident Response, Database Optimization, API Gateways, Distributed Systems, Git workflows).
+   * **PROHIBITED**: Never use medical, clinical, or healthcare examples.
+   * *Canonical Technical Domains*:
+     * *DevOps SRE & Incident Response* (`ServiceIncident`, `IncidentSeverity`) for data modeling & triage.
+     * *Cloud Architecture & Distributed Caching* (`CacheStrategy`, `DatabaseCluster`) for system workflows.
+     * *API Gateway & Authentication* (`ApiToken`, `RouteConfig`) for validation & routing.
 
 3. **Visual ASCII Flowcharts & Visual Architecture**:
    * Include structured text/ASCII diagrams to illustrate workflows, decision trees, agent loops, and data pipelines.
