@@ -1,0 +1,21 @@
+# Git & CI/CD Engineering Workflow Guide
+
+1. Feature Branching
+Always branch off main using descriptive names such as feat/auth-middleware or fix/redis-timeout.
+Never commit experimental or unreviewed changes directly to the main branch.
+
+2. Atomic Commits
+Keep each commit focused on a single logical change with a clear Conventional Commit message.
+Example: feat(api): add rate-limit header to gateway responses.
+
+3. Pull Requests & Code Review
+Open a Pull Request before merging to main and ensure all automated CI checks pass.
+At least one peer engineer must approve the diff for security, readability, and test coverage.
+
+4. Clean History & Rebasing
+Use git pull --rebase origin main to keep branch history linear and avoid noisy merge commits.
+Squash temporary work-in-progress commits before final merge.
+
+5. Automated CI/CD Pipeline
+Every push triggers ruff linting, pytest unit tests, and Docker image vulnerability scanning.
+Deployments to production require green tests and a tagged release version.

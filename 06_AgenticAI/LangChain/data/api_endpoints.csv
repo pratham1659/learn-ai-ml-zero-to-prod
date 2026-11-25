@@ -1,0 +1,7 @@
+Endpoint,Method,AuthRequired,RateLimitRPM,OwnerTeam
+/api/v1/users,GET,True,1000,Core-Auth
+/api/v1/login,POST,False,120,Core-Auth
+/api/v1/orders,POST,True,300,Checkout
+/api/v1/metrics,GET,True,600,Observability
+/api/v1/webhooks,POST,True,200,Integrations
+/healthz,GET,False,5000,SRE-Platform
