@@ -16,6 +16,8 @@ langchain-groq==0.1.6
 langchain-chroma==0.1.2
 langgraph==0.1.19
 langserve==0.2.2
+faiss-cpu
+fastembed
 
 # API Serving & Utilities
 fastapi
@@ -24,6 +26,7 @@ python-dotenv==1.0.1
 
 # Document Loaders & Extractors
 bs4==0.0.2
+lxml
 unstructured==0.15.0
 pypdf==4.3.1
 wikipedia==1.4.0
