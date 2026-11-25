@@ -1,0 +1,501 @@
+RecordID,Domain,Topic,Complexity,Runtime,Status
+TECH-0001,Python-Core,List Comprehensions (Module 1),Intermediate,Kubernetes-1.30,Reviewed
+TECH-0002,Python-Core,Generators & Iterators (Module 1),Beginner,PostgreSQL-16,Draft
+TECH-0003,Python-Core,Decorators & Closures (Module 1),Advanced,Redis-7,Reviewed
+TECH-0004,Python-Core,Asyncio Event Loop (Module 1),Intermediate,Docker-26,Draft
+TECH-0005,Python-Core,Type Hints & Generics (Module 1),Beginner,Python-3.11,Reviewed
+TECH-0006,Python-Core,Context Managers (Module 1),Advanced,Kubernetes-1.30,Draft
+TECH-0007,Python-Core,Dataclasses & Slots (Module 1),Intermediate,PostgreSQL-16,Reviewed
+TECH-0008,Python-Core,Multiprocessing Pool (Module 1),Beginner,Redis-7,Draft
+TECH-0009,Python-Core,Memory Profiling (Module 1),Advanced,Docker-26,Reviewed
+TECH-0010,Python-Core,GIL Internals (Module 1),Intermediate,Python-3.11,Draft
+TECH-0011,DSA-Algorithms,Binary Search (Module 1),Advanced,Kubernetes-1.30,Draft
+TECH-0012,DSA-Algorithms,Two Pointers (Module 1),Intermediate,PostgreSQL-16,Reviewed
+TECH-0013,DSA-Algorithms,Sliding Window (Module 1),Beginner,Redis-7,Draft
+TECH-0014,DSA-Algorithms,Merge Sort (Module 1),Advanced,Docker-26,Reviewed
+TECH-0015,DSA-Algorithms,Quick Sort (Module 1),Intermediate,Python-3.11,Draft
+TECH-0016,DSA-Algorithms,BFS Graph Traversal (Module 1),Beginner,Kubernetes-1.30,Reviewed
+TECH-0017,DSA-Algorithms,DFS Backtracking (Module 1),Advanced,PostgreSQL-16,Draft
+TECH-0018,DSA-Algorithms,Dynamic Programming (Module 1),Intermediate,Redis-7,Reviewed
+TECH-0019,DSA-Algorithms,Trie Prefix Tree (Module 1),Beginner,Docker-26,Draft
+TECH-0020,DSA-Algorithms,Heap Priority Queue (Module 1),Advanced,Python-3.11,Reviewed
+TECH-0021,Cloud-DevOps,Docker Multi-Stage (Module 1),Beginner,Kubernetes-1.30,Reviewed
+TECH-0022,Cloud-DevOps,Kubernetes HPA (Module 1),Advanced,PostgreSQL-16,Draft
+TECH-0023,Cloud-DevOps,Nginx Reverse Proxy (Module 1),Intermediate,Redis-7,Reviewed
+TECH-0024,Cloud-DevOps,TLS Termination (Module 1),Beginner,Docker-26,Draft
+TECH-0025,Cloud-DevOps,Terraform State (Module 1),Advanced,Python-3.11,Reviewed
+TECH-0026,Cloud-DevOps,GitHub Actions CI (Module 1),Intermediate,Kubernetes-1.30,Draft
+TECH-0027,Cloud-DevOps,Canary Rollouts (Module 1),Beginner,PostgreSQL-16,Reviewed
+TECH-0028,Cloud-DevOps,Health Probes (Module 1),Advanced,Redis-7,Draft
+TECH-0029,Cloud-DevOps,Helm Charts (Module 1),Intermediate,Docker-26,Reviewed
+TECH-0030,Cloud-DevOps,Container Security (Module 1),Beginner,Python-3.11,Draft
+TECH-0031,Databases-Cache,PostgreSQL B-Tree (Module 1),Intermediate,Kubernetes-1.30,Draft
+TECH-0032,Databases-Cache,GIN Full-Text Index (Module 1),Beginner,PostgreSQL-16,Reviewed
+TECH-0033,Databases-Cache,PgBouncer Pooling (Module 1),Advanced,Redis-7,Draft
+TECH-0034,Databases-Cache,Read Replicas (Module 1),Intermediate,Docker-26,Reviewed
+TECH-0035,Databases-Cache,MVCC Isolation (Module 1),Beginner,Python-3.11,Draft
+TECH-0036,Databases-Cache,Redis Cache-Aside (Module 1),Advanced,Kubernetes-1.30,Reviewed
+TECH-0037,Databases-Cache,TTL Jitter (Module 1),Intermediate,PostgreSQL-16,Draft
+TECH-0038,Databases-Cache,SQLite WAL Mode (Module 1),Beginner,Redis-7,Reviewed
+TECH-0039,Databases-Cache,Query EXPLAIN Plan (Module 1),Advanced,Docker-26,Draft
+TECH-0040,Databases-Cache,Database Sharding (Module 1),Intermediate,Python-3.11,Reviewed
+TECH-0041,Agentic-AI-RAG,Prompt Templates (Module 1),Advanced,Kubernetes-1.30,Reviewed
+TECH-0042,Agentic-AI-RAG,LCEL Pipe Chains (Module 1),Intermediate,PostgreSQL-16,Draft
+TECH-0043,Agentic-AI-RAG,RunnableParallel (Module 1),Beginner,Redis-7,Reviewed
+TECH-0044,Agentic-AI-RAG,Pydantic Validation (Module 1),Advanced,Docker-26,Draft
+TECH-0045,Agentic-AI-RAG,Text Splitters (Module 1),Intermediate,Python-3.11,Reviewed
+TECH-0046,Agentic-AI-RAG,Chunk Overlap (Module 1),Beginner,Kubernetes-1.30,Draft
+TECH-0047,Agentic-AI-RAG,Dense Embeddings (Module 1),Advanced,PostgreSQL-16,Reviewed
+TECH-0048,Agentic-AI-RAG,Chroma Vector DB (Module 1),Intermediate,Redis-7,Draft
+TECH-0049,Agentic-AI-RAG,FAISS Similarity (Module 1),Beginner,Docker-26,Reviewed
+TECH-0050,Agentic-AI-RAG,Tool Calling Schema (Module 1),Advanced,Python-3.11,Draft
+TECH-0051,Python-Core,List Comprehensions (Module 2),Beginner,PostgreSQL-16,Active
+TECH-0052,Python-Core,Generators & Iterators (Module 2),Advanced,Redis-7,Production
+TECH-0053,Python-Core,Decorators & Closures (Module 2),Intermediate,Docker-26,Active
+TECH-0054,Python-Core,Asyncio Event Loop (Module 2),Beginner,Python-3.11,Production
+TECH-0055,Python-Core,Type Hints & Generics (Module 2),Advanced,Kubernetes-1.30,Active
+TECH-0056,Python-Core,Context Managers (Module 2),Intermediate,PostgreSQL-16,Production
+TECH-0057,Python-Core,Dataclasses & Slots (Module 2),Beginner,Redis-7,Active
+TECH-0058,Python-Core,Multiprocessing Pool (Module 2),Advanced,Docker-26,Production
+TECH-0059,Python-Core,Memory Profiling (Module 2),Intermediate,Python-3.11,Active
+TECH-0060,Python-Core,GIL Internals (Module 2),Beginner,Kubernetes-1.30,Production
+TECH-0061,DSA-Algorithms,Binary Search (Module 2),Intermediate,PostgreSQL-16,Production
+TECH-0062,DSA-Algorithms,Two Pointers (Module 2),Beginner,Redis-7,Active
+TECH-0063,DSA-Algorithms,Sliding Window (Module 2),Advanced,Docker-26,Production
+TECH-0064,DSA-Algorithms,Merge Sort (Module 2),Intermediate,Python-3.11,Active
+TECH-0065,DSA-Algorithms,Quick Sort (Module 2),Beginner,Kubernetes-1.30,Production
+TECH-0066,DSA-Algorithms,BFS Graph Traversal (Module 2),Advanced,PostgreSQL-16,Active
+TECH-0067,DSA-Algorithms,DFS Backtracking (Module 2),Intermediate,Redis-7,Production
+TECH-0068,DSA-Algorithms,Dynamic Programming (Module 2),Beginner,Docker-26,Active
+TECH-0069,DSA-Algorithms,Trie Prefix Tree (Module 2),Advanced,Python-3.11,Production
+TECH-0070,DSA-Algorithms,Heap Priority Queue (Module 2),Intermediate,Kubernetes-1.30,Active
+TECH-0071,Cloud-DevOps,Docker Multi-Stage (Module 2),Advanced,PostgreSQL-16,Active
+TECH-0072,Cloud-DevOps,Kubernetes HPA (Module 2),Intermediate,Redis-7,Production
+TECH-0073,Cloud-DevOps,Nginx Reverse Proxy (Module 2),Beginner,Docker-26,Active
+TECH-0074,Cloud-DevOps,TLS Termination (Module 2),Advanced,Python-3.11,Production
+TECH-0075,Cloud-DevOps,Terraform State (Module 2),Intermediate,Kubernetes-1.30,Active
+TECH-0076,Cloud-DevOps,GitHub Actions CI (Module 2),Beginner,PostgreSQL-16,Production
+TECH-0077,Cloud-DevOps,Canary Rollouts (Module 2),Advanced,Redis-7,Active
+TECH-0078,Cloud-DevOps,Health Probes (Module 2),Intermediate,Docker-26,Production
+TECH-0079,Cloud-DevOps,Helm Charts (Module 2),Beginner,Python-3.11,Active
+TECH-0080,Cloud-DevOps,Container Security (Module 2),Advanced,Kubernetes-1.30,Production
+TECH-0081,Databases-Cache,PostgreSQL B-Tree (Module 2),Beginner,PostgreSQL-16,Production
+TECH-0082,Databases-Cache,GIN Full-Text Index (Module 2),Advanced,Redis-7,Active
+TECH-0083,Databases-Cache,PgBouncer Pooling (Module 2),Intermediate,Docker-26,Production
+TECH-0084,Databases-Cache,Read Replicas (Module 2),Beginner,Python-3.11,Active
+TECH-0085,Databases-Cache,MVCC Isolation (Module 2),Advanced,Kubernetes-1.30,Production
+TECH-0086,Databases-Cache,Redis Cache-Aside (Module 2),Intermediate,PostgreSQL-16,Active
+TECH-0087,Databases-Cache,TTL Jitter (Module 2),Beginner,Redis-7,Production
+TECH-0088,Databases-Cache,SQLite WAL Mode (Module 2),Advanced,Docker-26,Active
+TECH-0089,Databases-Cache,Query EXPLAIN Plan (Module 2),Intermediate,Python-3.11,Production
+TECH-0090,Databases-Cache,Database Sharding (Module 2),Beginner,Kubernetes-1.30,Active
+TECH-0091,Agentic-AI-RAG,Prompt Templates (Module 2),Intermediate,PostgreSQL-16,Active
+TECH-0092,Agentic-AI-RAG,LCEL Pipe Chains (Module 2),Beginner,Redis-7,Production
+TECH-0093,Agentic-AI-RAG,RunnableParallel (Module 2),Advanced,Docker-26,Active
+TECH-0094,Agentic-AI-RAG,Pydantic Validation (Module 2),Intermediate,Python-3.11,Production
+TECH-0095,Agentic-AI-RAG,Text Splitters (Module 2),Beginner,Kubernetes-1.30,Active
+TECH-0096,Agentic-AI-RAG,Chunk Overlap (Module 2),Advanced,PostgreSQL-16,Production
+TECH-0097,Agentic-AI-RAG,Dense Embeddings (Module 2),Intermediate,Redis-7,Active
+TECH-0098,Agentic-AI-RAG,Chroma Vector DB (Module 2),Beginner,Docker-26,Production
+TECH-0099,Agentic-AI-RAG,FAISS Similarity (Module 2),Advanced,Python-3.11,Active
+TECH-0100,Agentic-AI-RAG,Tool Calling Schema (Module 2),Intermediate,Kubernetes-1.30,Production
+TECH-0101,Python-Core,List Comprehensions (Module 3),Advanced,Redis-7,Draft
+TECH-0102,Python-Core,Generators & Iterators (Module 3),Intermediate,Docker-26,Reviewed
+TECH-0103,Python-Core,Decorators & Closures (Module 3),Beginner,Python-3.11,Draft
+TECH-0104,Python-Core,Asyncio Event Loop (Module 3),Advanced,Kubernetes-1.30,Reviewed
+TECH-0105,Python-Core,Type Hints & Generics (Module 3),Intermediate,PostgreSQL-16,Draft
+TECH-0106,Python-Core,Context Managers (Module 3),Beginner,Redis-7,Reviewed
+TECH-0107,Python-Core,Dataclasses & Slots (Module 3),Advanced,Docker-26,Draft
+TECH-0108,Python-Core,Multiprocessing Pool (Module 3),Intermediate,Python-3.11,Reviewed
+TECH-0109,Python-Core,Memory Profiling (Module 3),Beginner,Kubernetes-1.30,Draft
+TECH-0110,Python-Core,GIL Internals (Module 3),Advanced,PostgreSQL-16,Reviewed
+TECH-0111,DSA-Algorithms,Binary Search (Module 3),Beginner,Redis-7,Reviewed
+TECH-0112,DSA-Algorithms,Two Pointers (Module 3),Advanced,Docker-26,Draft
+TECH-0113,DSA-Algorithms,Sliding Window (Module 3),Intermediate,Python-3.11,Reviewed
+TECH-0114,DSA-Algorithms,Merge Sort (Module 3),Beginner,Kubernetes-1.30,Draft
+TECH-0115,DSA-Algorithms,Quick Sort (Module 3),Advanced,PostgreSQL-16,Reviewed
+TECH-0116,DSA-Algorithms,BFS Graph Traversal (Module 3),Intermediate,Redis-7,Draft
+TECH-0117,DSA-Algorithms,DFS Backtracking (Module 3),Beginner,Docker-26,Reviewed
+TECH-0118,DSA-Algorithms,Dynamic Programming (Module 3),Advanced,Python-3.11,Draft
+TECH-0119,DSA-Algorithms,Trie Prefix Tree (Module 3),Intermediate,Kubernetes-1.30,Reviewed
+TECH-0120,DSA-Algorithms,Heap Priority Queue (Module 3),Beginner,PostgreSQL-16,Draft
+TECH-0121,Cloud-DevOps,Docker Multi-Stage (Module 3),Intermediate,Redis-7,Draft
+TECH-0122,Cloud-DevOps,Kubernetes HPA (Module 3),Beginner,Docker-26,Reviewed
+TECH-0123,Cloud-DevOps,Nginx Reverse Proxy (Module 3),Advanced,Python-3.11,Draft
+TECH-0124,Cloud-DevOps,TLS Termination (Module 3),Intermediate,Kubernetes-1.30,Reviewed
+TECH-0125,Cloud-DevOps,Terraform State (Module 3),Beginner,PostgreSQL-16,Draft
+TECH-0126,Cloud-DevOps,GitHub Actions CI (Module 3),Advanced,Redis-7,Reviewed
+TECH-0127,Cloud-DevOps,Canary Rollouts (Module 3),Intermediate,Docker-26,Draft
+TECH-0128,Cloud-DevOps,Health Probes (Module 3),Beginner,Python-3.11,Reviewed
+TECH-0129,Cloud-DevOps,Helm Charts (Module 3),Advanced,Kubernetes-1.30,Draft
+TECH-0130,Cloud-DevOps,Container Security (Module 3),Intermediate,PostgreSQL-16,Reviewed
+TECH-0131,Databases-Cache,PostgreSQL B-Tree (Module 3),Advanced,Redis-7,Reviewed
+TECH-0132,Databases-Cache,GIN Full-Text Index (Module 3),Intermediate,Docker-26,Draft
+TECH-0133,Databases-Cache,PgBouncer Pooling (Module 3),Beginner,Python-3.11,Reviewed
+TECH-0134,Databases-Cache,Read Replicas (Module 3),Advanced,Kubernetes-1.30,Draft
+TECH-0135,Databases-Cache,MVCC Isolation (Module 3),Intermediate,PostgreSQL-16,Reviewed
+TECH-0136,Databases-Cache,Redis Cache-Aside (Module 3),Beginner,Redis-7,Draft
+TECH-0137,Databases-Cache,TTL Jitter (Module 3),Advanced,Docker-26,Reviewed
+TECH-0138,Databases-Cache,SQLite WAL Mode (Module 3),Intermediate,Python-3.11,Draft
+TECH-0139,Databases-Cache,Query EXPLAIN Plan (Module 3),Beginner,Kubernetes-1.30,Reviewed
+TECH-0140,Databases-Cache,Database Sharding (Module 3),Advanced,PostgreSQL-16,Draft
+TECH-0141,Agentic-AI-RAG,Prompt Templates (Module 3),Beginner,Redis-7,Draft
+TECH-0142,Agentic-AI-RAG,LCEL Pipe Chains (Module 3),Advanced,Docker-26,Reviewed
+TECH-0143,Agentic-AI-RAG,RunnableParallel (Module 3),Intermediate,Python-3.11,Draft
+TECH-0144,Agentic-AI-RAG,Pydantic Validation (Module 3),Beginner,Kubernetes-1.30,Reviewed
+TECH-0145,Agentic-AI-RAG,Text Splitters (Module 3),Advanced,PostgreSQL-16,Draft
+TECH-0146,Agentic-AI-RAG,Chunk Overlap (Module 3),Intermediate,Redis-7,Reviewed
+TECH-0147,Agentic-AI-RAG,Dense Embeddings (Module 3),Beginner,Docker-26,Draft
+TECH-0148,Agentic-AI-RAG,Chroma Vector DB (Module 3),Advanced,Python-3.11,Reviewed
+TECH-0149,Agentic-AI-RAG,FAISS Similarity (Module 3),Intermediate,Kubernetes-1.30,Draft
+TECH-0150,Agentic-AI-RAG,Tool Calling Schema (Module 3),Beginner,PostgreSQL-16,Reviewed
+TECH-0151,Python-Core,List Comprehensions (Module 4),Intermediate,Docker-26,Production
+TECH-0152,Python-Core,Generators & Iterators (Module 4),Beginner,Python-3.11,Active
+TECH-0153,Python-Core,Decorators & Closures (Module 4),Advanced,Kubernetes-1.30,Production
+TECH-0154,Python-Core,Asyncio Event Loop (Module 4),Intermediate,PostgreSQL-16,Active
+TECH-0155,Python-Core,Type Hints & Generics (Module 4),Beginner,Redis-7,Production
+TECH-0156,Python-Core,Context Managers (Module 4),Advanced,Docker-26,Active
+TECH-0157,Python-Core,Dataclasses & Slots (Module 4),Intermediate,Python-3.11,Production
+TECH-0158,Python-Core,Multiprocessing Pool (Module 4),Beginner,Kubernetes-1.30,Active
+TECH-0159,Python-Core,Memory Profiling (Module 4),Advanced,PostgreSQL-16,Production
+TECH-0160,Python-Core,GIL Internals (Module 4),Intermediate,Redis-7,Active
+TECH-0161,DSA-Algorithms,Binary Search (Module 4),Advanced,Docker-26,Active
+TECH-0162,DSA-Algorithms,Two Pointers (Module 4),Intermediate,Python-3.11,Production
+TECH-0163,DSA-Algorithms,Sliding Window (Module 4),Beginner,Kubernetes-1.30,Active
+TECH-0164,DSA-Algorithms,Merge Sort (Module 4),Advanced,PostgreSQL-16,Production
+TECH-0165,DSA-Algorithms,Quick Sort (Module 4),Intermediate,Redis-7,Active
+TECH-0166,DSA-Algorithms,BFS Graph Traversal (Module 4),Beginner,Docker-26,Production
+TECH-0167,DSA-Algorithms,DFS Backtracking (Module 4),Advanced,Python-3.11,Active
+TECH-0168,DSA-Algorithms,Dynamic Programming (Module 4),Intermediate,Kubernetes-1.30,Production
+TECH-0169,DSA-Algorithms,Trie Prefix Tree (Module 4),Beginner,PostgreSQL-16,Active
+TECH-0170,DSA-Algorithms,Heap Priority Queue (Module 4),Advanced,Redis-7,Production
+TECH-0171,Cloud-DevOps,Docker Multi-Stage (Module 4),Beginner,Docker-26,Production
+TECH-0172,Cloud-DevOps,Kubernetes HPA (Module 4),Advanced,Python-3.11,Active
+TECH-0173,Cloud-DevOps,Nginx Reverse Proxy (Module 4),Intermediate,Kubernetes-1.30,Production
+TECH-0174,Cloud-DevOps,TLS Termination (Module 4),Beginner,PostgreSQL-16,Active
+TECH-0175,Cloud-DevOps,Terraform State (Module 4),Advanced,Redis-7,Production
+TECH-0176,Cloud-DevOps,GitHub Actions CI (Module 4),Intermediate,Docker-26,Active
+TECH-0177,Cloud-DevOps,Canary Rollouts (Module 4),Beginner,Python-3.11,Production
+TECH-0178,Cloud-DevOps,Health Probes (Module 4),Advanced,Kubernetes-1.30,Active
+TECH-0179,Cloud-DevOps,Helm Charts (Module 4),Intermediate,PostgreSQL-16,Production
+TECH-0180,Cloud-DevOps,Container Security (Module 4),Beginner,Redis-7,Active
+TECH-0181,Databases-Cache,PostgreSQL B-Tree (Module 4),Intermediate,Docker-26,Active
+TECH-0182,Databases-Cache,GIN Full-Text Index (Module 4),Beginner,Python-3.11,Production
+TECH-0183,Databases-Cache,PgBouncer Pooling (Module 4),Advanced,Kubernetes-1.30,Active
+TECH-0184,Databases-Cache,Read Replicas (Module 4),Intermediate,PostgreSQL-16,Production
+TECH-0185,Databases-Cache,MVCC Isolation (Module 4),Beginner,Redis-7,Active
+TECH-0186,Databases-Cache,Redis Cache-Aside (Module 4),Advanced,Docker-26,Production
+TECH-0187,Databases-Cache,TTL Jitter (Module 4),Intermediate,Python-3.11,Active
+TECH-0188,Databases-Cache,SQLite WAL Mode (Module 4),Beginner,Kubernetes-1.30,Production
+TECH-0189,Databases-Cache,Query EXPLAIN Plan (Module 4),Advanced,PostgreSQL-16,Active
+TECH-0190,Databases-Cache,Database Sharding (Module 4),Intermediate,Redis-7,Production
+TECH-0191,Agentic-AI-RAG,Prompt Templates (Module 4),Advanced,Docker-26,Production
+TECH-0192,Agentic-AI-RAG,LCEL Pipe Chains (Module 4),Intermediate,Python-3.11,Active
+TECH-0193,Agentic-AI-RAG,RunnableParallel (Module 4),Beginner,Kubernetes-1.30,Production
+TECH-0194,Agentic-AI-RAG,Pydantic Validation (Module 4),Advanced,PostgreSQL-16,Active
+TECH-0195,Agentic-AI-RAG,Text Splitters (Module 4),Intermediate,Redis-7,Production
+TECH-0196,Agentic-AI-RAG,Chunk Overlap (Module 4),Beginner,Docker-26,Active
+TECH-0197,Agentic-AI-RAG,Dense Embeddings (Module 4),Advanced,Python-3.11,Production
+TECH-0198,Agentic-AI-RAG,Chroma Vector DB (Module 4),Intermediate,Kubernetes-1.30,Active
+TECH-0199,Agentic-AI-RAG,FAISS Similarity (Module 4),Beginner,PostgreSQL-16,Production
+TECH-0200,Agentic-AI-RAG,Tool Calling Schema (Module 4),Advanced,Redis-7,Active
+TECH-0201,Python-Core,List Comprehensions (Module 5),Beginner,Python-3.11,Reviewed
+TECH-0202,Python-Core,Generators & Iterators (Module 5),Advanced,Kubernetes-1.30,Draft
+TECH-0203,Python-Core,Decorators & Closures (Module 5),Intermediate,PostgreSQL-16,Reviewed
+TECH-0204,Python-Core,Asyncio Event Loop (Module 5),Beginner,Redis-7,Draft
+TECH-0205,Python-Core,Type Hints & Generics (Module 5),Advanced,Docker-26,Reviewed
+TECH-0206,Python-Core,Context Managers (Module 5),Intermediate,Python-3.11,Draft
+TECH-0207,Python-Core,Dataclasses & Slots (Module 5),Beginner,Kubernetes-1.30,Reviewed
+TECH-0208,Python-Core,Multiprocessing Pool (Module 5),Advanced,PostgreSQL-16,Draft
+TECH-0209,Python-Core,Memory Profiling (Module 5),Intermediate,Redis-7,Reviewed
+TECH-0210,Python-Core,GIL Internals (Module 5),Beginner,Docker-26,Draft
+TECH-0211,DSA-Algorithms,Binary Search (Module 5),Intermediate,Python-3.11,Draft
+TECH-0212,DSA-Algorithms,Two Pointers (Module 5),Beginner,Kubernetes-1.30,Reviewed
+TECH-0213,DSA-Algorithms,Sliding Window (Module 5),Advanced,PostgreSQL-16,Draft
+TECH-0214,DSA-Algorithms,Merge Sort (Module 5),Intermediate,Redis-7,Reviewed
+TECH-0215,DSA-Algorithms,Quick Sort (Module 5),Beginner,Docker-26,Draft
+TECH-0216,DSA-Algorithms,BFS Graph Traversal (Module 5),Advanced,Python-3.11,Reviewed
+TECH-0217,DSA-Algorithms,DFS Backtracking (Module 5),Intermediate,Kubernetes-1.30,Draft
+TECH-0218,DSA-Algorithms,Dynamic Programming (Module 5),Beginner,PostgreSQL-16,Reviewed
+TECH-0219,DSA-Algorithms,Trie Prefix Tree (Module 5),Advanced,Redis-7,Draft
+TECH-0220,DSA-Algorithms,Heap Priority Queue (Module 5),Intermediate,Docker-26,Reviewed
+TECH-0221,Cloud-DevOps,Docker Multi-Stage (Module 5),Advanced,Python-3.11,Reviewed
+TECH-0222,Cloud-DevOps,Kubernetes HPA (Module 5),Intermediate,Kubernetes-1.30,Draft
+TECH-0223,Cloud-DevOps,Nginx Reverse Proxy (Module 5),Beginner,PostgreSQL-16,Reviewed
+TECH-0224,Cloud-DevOps,TLS Termination (Module 5),Advanced,Redis-7,Draft
+TECH-0225,Cloud-DevOps,Terraform State (Module 5),Intermediate,Docker-26,Reviewed
+TECH-0226,Cloud-DevOps,GitHub Actions CI (Module 5),Beginner,Python-3.11,Draft
+TECH-0227,Cloud-DevOps,Canary Rollouts (Module 5),Advanced,Kubernetes-1.30,Reviewed
+TECH-0228,Cloud-DevOps,Health Probes (Module 5),Intermediate,PostgreSQL-16,Draft
+TECH-0229,Cloud-DevOps,Helm Charts (Module 5),Beginner,Redis-7,Reviewed
+TECH-0230,Cloud-DevOps,Container Security (Module 5),Advanced,Docker-26,Draft
+TECH-0231,Databases-Cache,PostgreSQL B-Tree (Module 5),Beginner,Python-3.11,Draft
+TECH-0232,Databases-Cache,GIN Full-Text Index (Module 5),Advanced,Kubernetes-1.30,Reviewed
+TECH-0233,Databases-Cache,PgBouncer Pooling (Module 5),Intermediate,PostgreSQL-16,Draft
+TECH-0234,Databases-Cache,Read Replicas (Module 5),Beginner,Redis-7,Reviewed
+TECH-0235,Databases-Cache,MVCC Isolation (Module 5),Advanced,Docker-26,Draft
+TECH-0236,Databases-Cache,Redis Cache-Aside (Module 5),Intermediate,Python-3.11,Reviewed
+TECH-0237,Databases-Cache,TTL Jitter (Module 5),Beginner,Kubernetes-1.30,Draft
+TECH-0238,Databases-Cache,SQLite WAL Mode (Module 5),Advanced,PostgreSQL-16,Reviewed
+TECH-0239,Databases-Cache,Query EXPLAIN Plan (Module 5),Intermediate,Redis-7,Draft
+TECH-0240,Databases-Cache,Database Sharding (Module 5),Beginner,Docker-26,Reviewed
+TECH-0241,Agentic-AI-RAG,Prompt Templates (Module 5),Intermediate,Python-3.11,Reviewed
+TECH-0242,Agentic-AI-RAG,LCEL Pipe Chains (Module 5),Beginner,Kubernetes-1.30,Draft
+TECH-0243,Agentic-AI-RAG,RunnableParallel (Module 5),Advanced,PostgreSQL-16,Reviewed
+TECH-0244,Agentic-AI-RAG,Pydantic Validation (Module 5),Intermediate,Redis-7,Draft
+TECH-0245,Agentic-AI-RAG,Text Splitters (Module 5),Beginner,Docker-26,Reviewed
+TECH-0246,Agentic-AI-RAG,Chunk Overlap (Module 5),Advanced,Python-3.11,Draft
+TECH-0247,Agentic-AI-RAG,Dense Embeddings (Module 5),Intermediate,Kubernetes-1.30,Reviewed
+TECH-0248,Agentic-AI-RAG,Chroma Vector DB (Module 5),Beginner,PostgreSQL-16,Draft
+TECH-0249,Agentic-AI-RAG,FAISS Similarity (Module 5),Advanced,Redis-7,Reviewed
+TECH-0250,Agentic-AI-RAG,Tool Calling Schema (Module 5),Intermediate,Docker-26,Draft
+TECH-0251,Python-Core,List Comprehensions (Module 6),Advanced,Kubernetes-1.30,Active
+TECH-0252,Python-Core,Generators & Iterators (Module 6),Intermediate,PostgreSQL-16,Production
+TECH-0253,Python-Core,Decorators & Closures (Module 6),Beginner,Redis-7,Active
+TECH-0254,Python-Core,Asyncio Event Loop (Module 6),Advanced,Docker-26,Production
+TECH-0255,Python-Core,Type Hints & Generics (Module 6),Intermediate,Python-3.11,Active
+TECH-0256,Python-Core,Context Managers (Module 6),Beginner,Kubernetes-1.30,Production
+TECH-0257,Python-Core,Dataclasses & Slots (Module 6),Advanced,PostgreSQL-16,Active
+TECH-0258,Python-Core,Multiprocessing Pool (Module 6),Intermediate,Redis-7,Production
+TECH-0259,Python-Core,Memory Profiling (Module 6),Beginner,Docker-26,Active
+TECH-0260,Python-Core,GIL Internals (Module 6),Advanced,Python-3.11,Production
+TECH-0261,DSA-Algorithms,Binary Search (Module 6),Beginner,Kubernetes-1.30,Production
+TECH-0262,DSA-Algorithms,Two Pointers (Module 6),Advanced,PostgreSQL-16,Active
+TECH-0263,DSA-Algorithms,Sliding Window (Module 6),Intermediate,Redis-7,Production
+TECH-0264,DSA-Algorithms,Merge Sort (Module 6),Beginner,Docker-26,Active
+TECH-0265,DSA-Algorithms,Quick Sort (Module 6),Advanced,Python-3.11,Production
+TECH-0266,DSA-Algorithms,BFS Graph Traversal (Module 6),Intermediate,Kubernetes-1.30,Active
+TECH-0267,DSA-Algorithms,DFS Backtracking (Module 6),Beginner,PostgreSQL-16,Production
+TECH-0268,DSA-Algorithms,Dynamic Programming (Module 6),Advanced,Redis-7,Active
+TECH-0269,DSA-Algorithms,Trie Prefix Tree (Module 6),Intermediate,Docker-26,Production
+TECH-0270,DSA-Algorithms,Heap Priority Queue (Module 6),Beginner,Python-3.11,Active
+TECH-0271,Cloud-DevOps,Docker Multi-Stage (Module 6),Intermediate,Kubernetes-1.30,Active
+TECH-0272,Cloud-DevOps,Kubernetes HPA (Module 6),Beginner,PostgreSQL-16,Production
+TECH-0273,Cloud-DevOps,Nginx Reverse Proxy (Module 6),Advanced,Redis-7,Active
+TECH-0274,Cloud-DevOps,TLS Termination (Module 6),Intermediate,Docker-26,Production
+TECH-0275,Cloud-DevOps,Terraform State (Module 6),Beginner,Python-3.11,Active
+TECH-0276,Cloud-DevOps,GitHub Actions CI (Module 6),Advanced,Kubernetes-1.30,Production
+TECH-0277,Cloud-DevOps,Canary Rollouts (Module 6),Intermediate,PostgreSQL-16,Active
+TECH-0278,Cloud-DevOps,Health Probes (Module 6),Beginner,Redis-7,Production
+TECH-0279,Cloud-DevOps,Helm Charts (Module 6),Advanced,Docker-26,Active
+TECH-0280,Cloud-DevOps,Container Security (Module 6),Intermediate,Python-3.11,Production
+TECH-0281,Databases-Cache,PostgreSQL B-Tree (Module 6),Advanced,Kubernetes-1.30,Production
+TECH-0282,Databases-Cache,GIN Full-Text Index (Module 6),Intermediate,PostgreSQL-16,Active
+TECH-0283,Databases-Cache,PgBouncer Pooling (Module 6),Beginner,Redis-7,Production
+TECH-0284,Databases-Cache,Read Replicas (Module 6),Advanced,Docker-26,Active
+TECH-0285,Databases-Cache,MVCC Isolation (Module 6),Intermediate,Python-3.11,Production
+TECH-0286,Databases-Cache,Redis Cache-Aside (Module 6),Beginner,Kubernetes-1.30,Active
+TECH-0287,Databases-Cache,TTL Jitter (Module 6),Advanced,PostgreSQL-16,Production
+TECH-0288,Databases-Cache,SQLite WAL Mode (Module 6),Intermediate,Redis-7,Active
+TECH-0289,Databases-Cache,Query EXPLAIN Plan (Module 6),Beginner,Docker-26,Production
+TECH-0290,Databases-Cache,Database Sharding (Module 6),Advanced,Python-3.11,Active
+TECH-0291,Agentic-AI-RAG,Prompt Templates (Module 6),Beginner,Kubernetes-1.30,Active
+TECH-0292,Agentic-AI-RAG,LCEL Pipe Chains (Module 6),Advanced,PostgreSQL-16,Production
+TECH-0293,Agentic-AI-RAG,RunnableParallel (Module 6),Intermediate,Redis-7,Active
+TECH-0294,Agentic-AI-RAG,Pydantic Validation (Module 6),Beginner,Docker-26,Production
+TECH-0295,Agentic-AI-RAG,Text Splitters (Module 6),Advanced,Python-3.11,Active
+TECH-0296,Agentic-AI-RAG,Chunk Overlap (Module 6),Intermediate,Kubernetes-1.30,Production
+TECH-0297,Agentic-AI-RAG,Dense Embeddings (Module 6),Beginner,PostgreSQL-16,Active
+TECH-0298,Agentic-AI-RAG,Chroma Vector DB (Module 6),Advanced,Redis-7,Production
+TECH-0299,Agentic-AI-RAG,FAISS Similarity (Module 6),Intermediate,Docker-26,Active
+TECH-0300,Agentic-AI-RAG,Tool Calling Schema (Module 6),Beginner,Python-3.11,Production
+TECH-0301,Python-Core,List Comprehensions (Module 7),Intermediate,PostgreSQL-16,Draft
+TECH-0302,Python-Core,Generators & Iterators (Module 7),Beginner,Redis-7,Reviewed
+TECH-0303,Python-Core,Decorators & Closures (Module 7),Advanced,Docker-26,Draft
+TECH-0304,Python-Core,Asyncio Event Loop (Module 7),Intermediate,Python-3.11,Reviewed
+TECH-0305,Python-Core,Type Hints & Generics (Module 7),Beginner,Kubernetes-1.30,Draft
+TECH-0306,Python-Core,Context Managers (Module 7),Advanced,PostgreSQL-16,Reviewed
+TECH-0307,Python-Core,Dataclasses & Slots (Module 7),Intermediate,Redis-7,Draft
+TECH-0308,Python-Core,Multiprocessing Pool (Module 7),Beginner,Docker-26,Reviewed
+TECH-0309,Python-Core,Memory Profiling (Module 7),Advanced,Python-3.11,Draft
+TECH-0310,Python-Core,GIL Internals (Module 7),Intermediate,Kubernetes-1.30,Reviewed
+TECH-0311,DSA-Algorithms,Binary Search (Module 7),Advanced,PostgreSQL-16,Reviewed
+TECH-0312,DSA-Algorithms,Two Pointers (Module 7),Intermediate,Redis-7,Draft
+TECH-0313,DSA-Algorithms,Sliding Window (Module 7),Beginner,Docker-26,Reviewed
+TECH-0314,DSA-Algorithms,Merge Sort (Module 7),Advanced,Python-3.11,Draft
+TECH-0315,DSA-Algorithms,Quick Sort (Module 7),Intermediate,Kubernetes-1.30,Reviewed
+TECH-0316,DSA-Algorithms,BFS Graph Traversal (Module 7),Beginner,PostgreSQL-16,Draft
+TECH-0317,DSA-Algorithms,DFS Backtracking (Module 7),Advanced,Redis-7,Reviewed
+TECH-0318,DSA-Algorithms,Dynamic Programming (Module 7),Intermediate,Docker-26,Draft
+TECH-0319,DSA-Algorithms,Trie Prefix Tree (Module 7),Beginner,Python-3.11,Reviewed
+TECH-0320,DSA-Algorithms,Heap Priority Queue (Module 7),Advanced,Kubernetes-1.30,Draft
+TECH-0321,Cloud-DevOps,Docker Multi-Stage (Module 7),Beginner,PostgreSQL-16,Draft
+TECH-0322,Cloud-DevOps,Kubernetes HPA (Module 7),Advanced,Redis-7,Reviewed
+TECH-0323,Cloud-DevOps,Nginx Reverse Proxy (Module 7),Intermediate,Docker-26,Draft
+TECH-0324,Cloud-DevOps,TLS Termination (Module 7),Beginner,Python-3.11,Reviewed
+TECH-0325,Cloud-DevOps,Terraform State (Module 7),Advanced,Kubernetes-1.30,Draft
+TECH-0326,Cloud-DevOps,GitHub Actions CI (Module 7),Intermediate,PostgreSQL-16,Reviewed
+TECH-0327,Cloud-DevOps,Canary Rollouts (Module 7),Beginner,Redis-7,Draft
+TECH-0328,Cloud-DevOps,Health Probes (Module 7),Advanced,Docker-26,Reviewed
+TECH-0329,Cloud-DevOps,Helm Charts (Module 7),Intermediate,Python-3.11,Draft
+TECH-0330,Cloud-DevOps,Container Security (Module 7),Beginner,Kubernetes-1.30,Reviewed
+TECH-0331,Databases-Cache,PostgreSQL B-Tree (Module 7),Intermediate,PostgreSQL-16,Reviewed
+TECH-0332,Databases-Cache,GIN Full-Text Index (Module 7),Beginner,Redis-7,Draft
+TECH-0333,Databases-Cache,PgBouncer Pooling (Module 7),Advanced,Docker-26,Reviewed
+TECH-0334,Databases-Cache,Read Replicas (Module 7),Intermediate,Python-3.11,Draft
+TECH-0335,Databases-Cache,MVCC Isolation (Module 7),Beginner,Kubernetes-1.30,Reviewed
+TECH-0336,Databases-Cache,Redis Cache-Aside (Module 7),Advanced,PostgreSQL-16,Draft
+TECH-0337,Databases-Cache,TTL Jitter (Module 7),Intermediate,Redis-7,Reviewed
+TECH-0338,Databases-Cache,SQLite WAL Mode (Module 7),Beginner,Docker-26,Draft
+TECH-0339,Databases-Cache,Query EXPLAIN Plan (Module 7),Advanced,Python-3.11,Reviewed
+TECH-0340,Databases-Cache,Database Sharding (Module 7),Intermediate,Kubernetes-1.30,Draft
+TECH-0341,Agentic-AI-RAG,Prompt Templates (Module 7),Advanced,PostgreSQL-16,Draft
+TECH-0342,Agentic-AI-RAG,LCEL Pipe Chains (Module 7),Intermediate,Redis-7,Reviewed
+TECH-0343,Agentic-AI-RAG,RunnableParallel (Module 7),Beginner,Docker-26,Draft
+TECH-0344,Agentic-AI-RAG,Pydantic Validation (Module 7),Advanced,Python-3.11,Reviewed
+TECH-0345,Agentic-AI-RAG,Text Splitters (Module 7),Intermediate,Kubernetes-1.30,Draft
+TECH-0346,Agentic-AI-RAG,Chunk Overlap (Module 7),Beginner,PostgreSQL-16,Reviewed
+TECH-0347,Agentic-AI-RAG,Dense Embeddings (Module 7),Advanced,Redis-7,Draft
+TECH-0348,Agentic-AI-RAG,Chroma Vector DB (Module 7),Intermediate,Docker-26,Reviewed
+TECH-0349,Agentic-AI-RAG,FAISS Similarity (Module 7),Beginner,Python-3.11,Draft
+TECH-0350,Agentic-AI-RAG,Tool Calling Schema (Module 7),Advanced,Kubernetes-1.30,Reviewed
+TECH-0351,Python-Core,List Comprehensions (Module 8),Beginner,Redis-7,Production
+TECH-0352,Python-Core,Generators & Iterators (Module 8),Advanced,Docker-26,Active
+TECH-0353,Python-Core,Decorators & Closures (Module 8),Intermediate,Python-3.11,Production
+TECH-0354,Python-Core,Asyncio Event Loop (Module 8),Beginner,Kubernetes-1.30,Active
+TECH-0355,Python-Core,Type Hints & Generics (Module 8),Advanced,PostgreSQL-16,Production
+TECH-0356,Python-Core,Context Managers (Module 8),Intermediate,Redis-7,Active
+TECH-0357,Python-Core,Dataclasses & Slots (Module 8),Beginner,Docker-26,Production
+TECH-0358,Python-Core,Multiprocessing Pool (Module 8),Advanced,Python-3.11,Active
+TECH-0359,Python-Core,Memory Profiling (Module 8),Intermediate,Kubernetes-1.30,Production
+TECH-0360,Python-Core,GIL Internals (Module 8),Beginner,PostgreSQL-16,Active
+TECH-0361,DSA-Algorithms,Binary Search (Module 8),Intermediate,Redis-7,Active
+TECH-0362,DSA-Algorithms,Two Pointers (Module 8),Beginner,Docker-26,Production
+TECH-0363,DSA-Algorithms,Sliding Window (Module 8),Advanced,Python-3.11,Active
+TECH-0364,DSA-Algorithms,Merge Sort (Module 8),Intermediate,Kubernetes-1.30,Production
+TECH-0365,DSA-Algorithms,Quick Sort (Module 8),Beginner,PostgreSQL-16,Active
+TECH-0366,DSA-Algorithms,BFS Graph Traversal (Module 8),Advanced,Redis-7,Production
+TECH-0367,DSA-Algorithms,DFS Backtracking (Module 8),Intermediate,Docker-26,Active
+TECH-0368,DSA-Algorithms,Dynamic Programming (Module 8),Beginner,Python-3.11,Production
+TECH-0369,DSA-Algorithms,Trie Prefix Tree (Module 8),Advanced,Kubernetes-1.30,Active
+TECH-0370,DSA-Algorithms,Heap Priority Queue (Module 8),Intermediate,PostgreSQL-16,Production
+TECH-0371,Cloud-DevOps,Docker Multi-Stage (Module 8),Advanced,Redis-7,Production
+TECH-0372,Cloud-DevOps,Kubernetes HPA (Module 8),Intermediate,Docker-26,Active
+TECH-0373,Cloud-DevOps,Nginx Reverse Proxy (Module 8),Beginner,Python-3.11,Production
+TECH-0374,Cloud-DevOps,TLS Termination (Module 8),Advanced,Kubernetes-1.30,Active
+TECH-0375,Cloud-DevOps,Terraform State (Module 8),Intermediate,PostgreSQL-16,Production
+TECH-0376,Cloud-DevOps,GitHub Actions CI (Module 8),Beginner,Redis-7,Active
+TECH-0377,Cloud-DevOps,Canary Rollouts (Module 8),Advanced,Docker-26,Production
+TECH-0378,Cloud-DevOps,Health Probes (Module 8),Intermediate,Python-3.11,Active
+TECH-0379,Cloud-DevOps,Helm Charts (Module 8),Beginner,Kubernetes-1.30,Production
+TECH-0380,Cloud-DevOps,Container Security (Module 8),Advanced,PostgreSQL-16,Active
+TECH-0381,Databases-Cache,PostgreSQL B-Tree (Module 8),Beginner,Redis-7,Active
+TECH-0382,Databases-Cache,GIN Full-Text Index (Module 8),Advanced,Docker-26,Production
+TECH-0383,Databases-Cache,PgBouncer Pooling (Module 8),Intermediate,Python-3.11,Active
+TECH-0384,Databases-Cache,Read Replicas (Module 8),Beginner,Kubernetes-1.30,Production
+TECH-0385,Databases-Cache,MVCC Isolation (Module 8),Advanced,PostgreSQL-16,Active
+TECH-0386,Databases-Cache,Redis Cache-Aside (Module 8),Intermediate,Redis-7,Production
+TECH-0387,Databases-Cache,TTL Jitter (Module 8),Beginner,Docker-26,Active
+TECH-0388,Databases-Cache,SQLite WAL Mode (Module 8),Advanced,Python-3.11,Production
+TECH-0389,Databases-Cache,Query EXPLAIN Plan (Module 8),Intermediate,Kubernetes-1.30,Active
+TECH-0390,Databases-Cache,Database Sharding (Module 8),Beginner,PostgreSQL-16,Production
+TECH-0391,Agentic-AI-RAG,Prompt Templates (Module 8),Intermediate,Redis-7,Production
+TECH-0392,Agentic-AI-RAG,LCEL Pipe Chains (Module 8),Beginner,Docker-26,Active
+TECH-0393,Agentic-AI-RAG,RunnableParallel (Module 8),Advanced,Python-3.11,Production
+TECH-0394,Agentic-AI-RAG,Pydantic Validation (Module 8),Intermediate,Kubernetes-1.30,Active
+TECH-0395,Agentic-AI-RAG,Text Splitters (Module 8),Beginner,PostgreSQL-16,Production
+TECH-0396,Agentic-AI-RAG,Chunk Overlap (Module 8),Advanced,Redis-7,Active
+TECH-0397,Agentic-AI-RAG,Dense Embeddings (Module 8),Intermediate,Docker-26,Production
+TECH-0398,Agentic-AI-RAG,Chroma Vector DB (Module 8),Beginner,Python-3.11,Active
+TECH-0399,Agentic-AI-RAG,FAISS Similarity (Module 8),Advanced,Kubernetes-1.30,Production
+TECH-0400,Agentic-AI-RAG,Tool Calling Schema (Module 8),Intermediate,PostgreSQL-16,Active
+TECH-0401,Python-Core,List Comprehensions (Module 9),Advanced,Docker-26,Reviewed
+TECH-0402,Python-Core,Generators & Iterators (Module 9),Intermediate,Python-3.11,Draft
+TECH-0403,Python-Core,Decorators & Closures (Module 9),Beginner,Kubernetes-1.30,Reviewed
+TECH-0404,Python-Core,Asyncio Event Loop (Module 9),Advanced,PostgreSQL-16,Draft
+TECH-0405,Python-Core,Type Hints & Generics (Module 9),Intermediate,Redis-7,Reviewed
+TECH-0406,Python-Core,Context Managers (Module 9),Beginner,Docker-26,Draft
+TECH-0407,Python-Core,Dataclasses & Slots (Module 9),Advanced,Python-3.11,Reviewed
+TECH-0408,Python-Core,Multiprocessing Pool (Module 9),Intermediate,Kubernetes-1.30,Draft
+TECH-0409,Python-Core,Memory Profiling (Module 9),Beginner,PostgreSQL-16,Reviewed
+TECH-0410,Python-Core,GIL Internals (Module 9),Advanced,Redis-7,Draft
+TECH-0411,DSA-Algorithms,Binary Search (Module 9),Beginner,Docker-26,Draft
+TECH-0412,DSA-Algorithms,Two Pointers (Module 9),Advanced,Python-3.11,Reviewed
+TECH-0413,DSA-Algorithms,Sliding Window (Module 9),Intermediate,Kubernetes-1.30,Draft
+TECH-0414,DSA-Algorithms,Merge Sort (Module 9),Beginner,PostgreSQL-16,Reviewed
+TECH-0415,DSA-Algorithms,Quick Sort (Module 9),Advanced,Redis-7,Draft
+TECH-0416,DSA-Algorithms,BFS Graph Traversal (Module 9),Intermediate,Docker-26,Reviewed
+TECH-0417,DSA-Algorithms,DFS Backtracking (Module 9),Beginner,Python-3.11,Draft
+TECH-0418,DSA-Algorithms,Dynamic Programming (Module 9),Advanced,Kubernetes-1.30,Reviewed
+TECH-0419,DSA-Algorithms,Trie Prefix Tree (Module 9),Intermediate,PostgreSQL-16,Draft
+TECH-0420,DSA-Algorithms,Heap Priority Queue (Module 9),Beginner,Redis-7,Reviewed
+TECH-0421,Cloud-DevOps,Docker Multi-Stage (Module 9),Intermediate,Docker-26,Reviewed
+TECH-0422,Cloud-DevOps,Kubernetes HPA (Module 9),Beginner,Python-3.11,Draft
+TECH-0423,Cloud-DevOps,Nginx Reverse Proxy (Module 9),Advanced,Kubernetes-1.30,Reviewed
+TECH-0424,Cloud-DevOps,TLS Termination (Module 9),Intermediate,PostgreSQL-16,Draft
+TECH-0425,Cloud-DevOps,Terraform State (Module 9),Beginner,Redis-7,Reviewed
+TECH-0426,Cloud-DevOps,GitHub Actions CI (Module 9),Advanced,Docker-26,Draft
+TECH-0427,Cloud-DevOps,Canary Rollouts (Module 9),Intermediate,Python-3.11,Reviewed
+TECH-0428,Cloud-DevOps,Health Probes (Module 9),Beginner,Kubernetes-1.30,Draft
+TECH-0429,Cloud-DevOps,Helm Charts (Module 9),Advanced,PostgreSQL-16,Reviewed
+TECH-0430,Cloud-DevOps,Container Security (Module 9),Intermediate,Redis-7,Draft
+TECH-0431,Databases-Cache,PostgreSQL B-Tree (Module 9),Advanced,Docker-26,Draft
+TECH-0432,Databases-Cache,GIN Full-Text Index (Module 9),Intermediate,Python-3.11,Reviewed
+TECH-0433,Databases-Cache,PgBouncer Pooling (Module 9),Beginner,Kubernetes-1.30,Draft
+TECH-0434,Databases-Cache,Read Replicas (Module 9),Advanced,PostgreSQL-16,Reviewed
+TECH-0435,Databases-Cache,MVCC Isolation (Module 9),Intermediate,Redis-7,Draft
+TECH-0436,Databases-Cache,Redis Cache-Aside (Module 9),Beginner,Docker-26,Reviewed
+TECH-0437,Databases-Cache,TTL Jitter (Module 9),Advanced,Python-3.11,Draft
+TECH-0438,Databases-Cache,SQLite WAL Mode (Module 9),Intermediate,Kubernetes-1.30,Reviewed
+TECH-0439,Databases-Cache,Query EXPLAIN Plan (Module 9),Beginner,PostgreSQL-16,Draft
+TECH-0440,Databases-Cache,Database Sharding (Module 9),Advanced,Redis-7,Reviewed
+TECH-0441,Agentic-AI-RAG,Prompt Templates (Module 9),Beginner,Docker-26,Reviewed
+TECH-0442,Agentic-AI-RAG,LCEL Pipe Chains (Module 9),Advanced,Python-3.11,Draft
+TECH-0443,Agentic-AI-RAG,RunnableParallel (Module 9),Intermediate,Kubernetes-1.30,Reviewed
+TECH-0444,Agentic-AI-RAG,Pydantic Validation (Module 9),Beginner,PostgreSQL-16,Draft
+TECH-0445,Agentic-AI-RAG,Text Splitters (Module 9),Advanced,Redis-7,Reviewed
+TECH-0446,Agentic-AI-RAG,Chunk Overlap (Module 9),Intermediate,Docker-26,Draft
+TECH-0447,Agentic-AI-RAG,Dense Embeddings (Module 9),Beginner,Python-3.11,Reviewed
+TECH-0448,Agentic-AI-RAG,Chroma Vector DB (Module 9),Advanced,Kubernetes-1.30,Draft
+TECH-0449,Agentic-AI-RAG,FAISS Similarity (Module 9),Intermediate,PostgreSQL-16,Reviewed
+TECH-0450,Agentic-AI-RAG,Tool Calling Schema (Module 9),Beginner,Redis-7,Draft
+TECH-0451,Python-Core,List Comprehensions (Module 10),Intermediate,Python-3.11,Active
+TECH-0452,Python-Core,Generators & Iterators (Module 10),Beginner,Kubernetes-1.30,Production
+TECH-0453,Python-Core,Decorators & Closures (Module 10),Advanced,PostgreSQL-16,Active
+TECH-0454,Python-Core,Asyncio Event Loop (Module 10),Intermediate,Redis-7,Production
+TECH-0455,Python-Core,Type Hints & Generics (Module 10),Beginner,Docker-26,Active
+TECH-0456,Python-Core,Context Managers (Module 10),Advanced,Python-3.11,Production
+TECH-0457,Python-Core,Dataclasses & Slots (Module 10),Intermediate,Kubernetes-1.30,Active
+TECH-0458,Python-Core,Multiprocessing Pool (Module 10),Beginner,PostgreSQL-16,Production
+TECH-0459,Python-Core,Memory Profiling (Module 10),Advanced,Redis-7,Active
+TECH-0460,Python-Core,GIL Internals (Module 10),Intermediate,Docker-26,Production
+TECH-0461,DSA-Algorithms,Binary Search (Module 10),Advanced,Python-3.11,Production
+TECH-0462,DSA-Algorithms,Two Pointers (Module 10),Intermediate,Kubernetes-1.30,Active
+TECH-0463,DSA-Algorithms,Sliding Window (Module 10),Beginner,PostgreSQL-16,Production
+TECH-0464,DSA-Algorithms,Merge Sort (Module 10),Advanced,Redis-7,Active
+TECH-0465,DSA-Algorithms,Quick Sort (Module 10),Intermediate,Docker-26,Production
+TECH-0466,DSA-Algorithms,BFS Graph Traversal (Module 10),Beginner,Python-3.11,Active
+TECH-0467,DSA-Algorithms,DFS Backtracking (Module 10),Advanced,Kubernetes-1.30,Production
+TECH-0468,DSA-Algorithms,Dynamic Programming (Module 10),Intermediate,PostgreSQL-16,Active
+TECH-0469,DSA-Algorithms,Trie Prefix Tree (Module 10),Beginner,Redis-7,Production
+TECH-0470,DSA-Algorithms,Heap Priority Queue (Module 10),Advanced,Docker-26,Active
+TECH-0471,Cloud-DevOps,Docker Multi-Stage (Module 10),Beginner,Python-3.11,Active
+TECH-0472,Cloud-DevOps,Kubernetes HPA (Module 10),Advanced,Kubernetes-1.30,Production
+TECH-0473,Cloud-DevOps,Nginx Reverse Proxy (Module 10),Intermediate,PostgreSQL-16,Active
+TECH-0474,Cloud-DevOps,TLS Termination (Module 10),Beginner,Redis-7,Production
+TECH-0475,Cloud-DevOps,Terraform State (Module 10),Advanced,Docker-26,Active
+TECH-0476,Cloud-DevOps,GitHub Actions CI (Module 10),Intermediate,Python-3.11,Production
+TECH-0477,Cloud-DevOps,Canary Rollouts (Module 10),Beginner,Kubernetes-1.30,Active
+TECH-0478,Cloud-DevOps,Health Probes (Module 10),Advanced,PostgreSQL-16,Production
+TECH-0479,Cloud-DevOps,Helm Charts (Module 10),Intermediate,Redis-7,Active
+TECH-0480,Cloud-DevOps,Container Security (Module 10),Beginner,Docker-26,Production
+TECH-0481,Databases-Cache,PostgreSQL B-Tree (Module 10),Intermediate,Python-3.11,Production
+TECH-0482,Databases-Cache,GIN Full-Text Index (Module 10),Beginner,Kubernetes-1.30,Active
+TECH-0483,Databases-Cache,PgBouncer Pooling (Module 10),Advanced,PostgreSQL-16,Production
+TECH-0484,Databases-Cache,Read Replicas (Module 10),Intermediate,Redis-7,Active
+TECH-0485,Databases-Cache,MVCC Isolation (Module 10),Beginner,Docker-26,Production
+TECH-0486,Databases-Cache,Redis Cache-Aside (Module 10),Advanced,Python-3.11,Active
+TECH-0487,Databases-Cache,TTL Jitter (Module 10),Intermediate,Kubernetes-1.30,Production
+TECH-0488,Databases-Cache,SQLite WAL Mode (Module 10),Beginner,PostgreSQL-16,Active
+TECH-0489,Databases-Cache,Query EXPLAIN Plan (Module 10),Advanced,Redis-7,Production
+TECH-0490,Databases-Cache,Database Sharding (Module 10),Intermediate,Docker-26,Active
+TECH-0491,Agentic-AI-RAG,Prompt Templates (Module 10),Advanced,Python-3.11,Active
+TECH-0492,Agentic-AI-RAG,LCEL Pipe Chains (Module 10),Intermediate,Kubernetes-1.30,Production
+TECH-0493,Agentic-AI-RAG,RunnableParallel (Module 10),Beginner,PostgreSQL-16,Active
+TECH-0494,Agentic-AI-RAG,Pydantic Validation (Module 10),Advanced,Redis-7,Production
+TECH-0495,Agentic-AI-RAG,Text Splitters (Module 10),Intermediate,Docker-26,Active
+TECH-0496,Agentic-AI-RAG,Chunk Overlap (Module 10),Beginner,Python-3.11,Production
+TECH-0497,Agentic-AI-RAG,Dense Embeddings (Module 10),Advanced,Kubernetes-1.30,Active
+TECH-0498,Agentic-AI-RAG,Chroma Vector DB (Module 10),Intermediate,PostgreSQL-16,Production
+TECH-0499,Agentic-AI-RAG,FAISS Similarity (Module 10),Beginner,Redis-7,Active
+TECH-0500,Agentic-AI-RAG,Tool Calling Schema (Module 10),Advanced,Docker-26,Production
