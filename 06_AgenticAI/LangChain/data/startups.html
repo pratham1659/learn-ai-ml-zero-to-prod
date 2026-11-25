@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI &amp; Developer Infrastructure Startups Directory</title>
+</head>
+<body>
+  <header>
+    <h1>Modern AI &amp; Developer Infrastructure Startups Directory</h1>
+    <p>An architectural overview of leading technology startups building inference engines, vector databases, orchestration frameworks, cloud runtimes, and developer observability platforms.</p>
+  </header>
+
+  <main>
+    <article>
+      <h2>1. Groq — Deterministic LPU Inference Engine</h2>
+      <p><strong>Category:</strong> AI Hardware &amp; Inference | <strong>Core Stack:</strong> Custom LPU Silicon, Compiler Stack, OpenAI-Compatible API</p>
+      <p>Groq designs Language Processing Units (LPUs) engineered specifically for sequential token generation rather than parallel matrix training. By eliminating off-chip HBM memory bottlenecks and using deterministic compiler scheduling, Groq delivers hundreds of tokens per second for open-weight models like Llama and Qwen, making real-time voice agents and interactive coding assistants viable.</p>
+    </article>
+
+    <article>
+      <h2>2. LangChain — LLM &amp; Agentic Orchestration Ecosystem</h2>
+      <p><strong>Category:</strong> AI Application Frameworks | <strong>Core Stack:</strong> Python, TypeScript, LCEL, LangGraph, LangSmith</p>
+      <p>LangChain provides modular abstractions for connecting large language models with external tools, document loaders, vector stores, and persistent memory. Its declarative LangChain Expression Language (LCEL) supports streaming and async execution out of the box, while LangGraph models cyclical multi-agent workflows and LangSmith captures production traces, latency metrics, and evaluation scores.</p>
+    </article>
+
+    <article>
+      <h2>3. Qdrant — Rust-Powered Vector Similarity Search</h2>
+      <p><strong>Category:</strong> Vector Databases | <strong>Core Stack:</strong> Rust, HNSW Indexing, gRPC, Payload Filtering</p>
+      <p>Qdrant is a high-performance vector search engine written in Rust that stores high-dimensional embeddings alongside structured JSON payloads. It implements custom Hierarchical Navigable Small World (HNSW) graphs with quantization options (scalar and binary) to cut RAM usage dramatically while supporting filtered nearest-neighbor queries for enterprise RAG pipelines.</p>
+    </article>
+
+    <article>
+      <h2>4. Vercel — Frontend Cloud &amp; Serverless Edge Platform</h2>
+      <p><strong>Category:</strong> Cloud Hosting &amp; DX | <strong>Core Stack:</strong> Next.js, Edge Functions, CDN, Fluid Compute</p>
+      <p>Vercel simplifies frontend and full-stack deployment by turning every Git pull request into an isolated preview URL. Its global CDN caches static assets and Server Components close to users, while serverless and Fluid Compute runtimes execute backend APIs and streaming AI SDK responses without manual Kubernetes or Nginx management.</p>
+    </article>
+
+    <article>
+      <h2>5. Supabase — Open-Source Postgres Backend Platform</h2>
+      <p><strong>Category:</strong> Backend-as-a-Service | <strong>Core Stack:</strong> PostgreSQL, pgvector, PostgREST, GoTrue Auth</p>
+      <p>Supabase wraps battle-tested PostgreSQL with instant REST and GraphQL APIs, Row-Level Security (RLS), authentication, object storage, and Deno Edge Functions. With the pgvector extension enabled, developers store relational application data and semantic embeddings inside a single ACID-compliant database without managing separate vector infrastructure.</p>
+    </article>
+
+    <article>
+      <h2>6. Modal — Serverless Cloud Compute for AI &amp; Python</h2>
+      <p><strong>Category:</strong> Serverless GPU Infrastructure | <strong>Core Stack:</strong> Python Decorators, Custom Container Runtime, Cold-Start Optimization</p>
+      <p>Modal lets Python engineers run GPU inference, batch data pipelines, and distributed scraping jobs in the cloud using simple Python decorators. Its custom container filesystem starts GPU instances in seconds instead of minutes, allowing teams to scale bursty AI workloads to zero when idle.</p>
+    </article>
+
+    <article>
+      <h2>7. Neon — Serverless Autoscaling PostgreSQL</h2>
+      <p><strong>Category:</strong> Cloud Databases | <strong>Core Stack:</strong> PostgreSQL, Separated Storage &amp; Compute, Copy-on-Write Branching</p>
+      <p>Neon separates PostgreSQL compute from distributed page storage, enabling instant database branching for every CI/CD pull request. Compute nodes automatically scale to zero during inactivity and wake up in milliseconds on incoming connections, giving serverless APIs an elastic relational database without connection exhaustion.</p>
+    </article>
+
+    <article>
+      <h2>8. Raycast &amp; Linear — High-Velocity Developer Productivity</h2>
+      <p><strong>Category:</strong> Engineering Workflows | <strong>Core Stack:</strong> TypeScript, Local-First Sync Engine, GraphQL</p>
+      <p>Linear redefined issue tracking for software teams using a local-first IndexedDB sync engine that responds to keyboard shortcuts in under 50 milliseconds. By pairing optimistic UI updates with bidirectional GitHub and GitLab automation, engineering teams eliminate manual ticket triage and maintain high sprint velocity.</p>
+    </article>
+
+    <article>
+      <h2>9. Temporal — Durable Execution for Distributed Workflows</h2>
+      <p><strong>Category:</strong> Workflow Orchestration | <strong>Core Stack:</strong> Go Server, Event Sourcing, Python/TypeScript SDKs</p>
+      <p>Temporal guarantees that long-running business processes—such as payment sagas, multi-step AI agent loops, or infrastructure provisioning—complete reliably even if worker servers crash mid-execution. By persisting every step in an immutable event history, Temporal replays state seamlessly across restarts and retries.</p>
+    </article>
+
+    <article>
+      <h2>10. PostHog — Open-Source Product Analytics &amp; Feature Flags</h2>
+      <p><strong>Category:</strong> Developer Telemetry | <strong>Core Stack:</strong> ClickHouse, Kafka, Python, React</p>
+      <p>PostHog combines event analytics, session replay, A/B experimentation, and feature flags inside an all-in-one platform powered by ClickHouse. Engineering teams use feature flags to roll out risky microservices progressively to one percent of traffic and instantly roll back regressions without redeploying code.</p>
+    </article>
+
+    <article>
+      <h2>11. Pydantic &amp; Logfire — Type-Safe Validation &amp; Observability</h2>
+      <p><strong>Category:</strong> Python Tooling &amp; OpenTelemetry | <strong>Core Stack:</strong> Rust (`pydantic-core`), Python Type Hints, OpenTelemetry</p>
+      <p>Pydantic enforces runtime data validation and JSON Schema generation using standard Python type annotations, powered by a high-speed Rust validation core. Its companion platform, Logfire, builds on OpenTelemetry to trace FastAPI endpoints, SQL queries, and LLM tool calls with structured, searchable telemetry.</p>
+    </article>
+
+    <article>
+      <h2>12. Weights &amp; Biases — ML Experiment Tracking &amp; Evaluation</h2>
+      <p><strong>Category:</strong> MLOps &amp; LLMOps | <strong>Core Stack:</strong> Python SDK, Artifact Versioning, Model Registry, Weave</p>
+      <p>Weights &amp; Biases tracks hyperparameters, GPU utilization, loss curves, and dataset versions across distributed model training runs. For Generative AI teams, its Weave toolkit logs prompt templates, retrieval scores, and human-in-the-loop evaluations to prevent silent quality regressions before deploying new prompts.</p>
+    </article>
+
+    <article>
+      <h2>13. Cloudflare Workers — Global V8 Isolate Edge Compute</h2>
+      <p><strong>Category:</strong> Edge Serverless | <strong>Core Stack:</strong> V8 Isolates, D1 SQLite, R2 Object Storage, AI Gateway</p>
+      <p>Cloudflare Workers executes JavaScript, TypeScript, and WebAssembly inside lightweight V8 isolates across more than 300 global data centers with near-zero cold starts. Combined with R2 zero-egress object storage and AI Gateway caching, teams route, rate-limit, and cache LLM traffic directly at the network edge.</p>
+    </article>
+
+    <article>
+      <h2>14. Turso — Distributed Edge SQLite (`libSQL`)</h2>
+      <p><strong>Category:</strong> Embedded &amp; Edge Databases | <strong>Core Stack:</strong> Rust, libSQL, Embedded Replicas</p>
+      <p>Turso builds on libSQL, an open-contribution fork of SQLite designed for multi-tenant SaaS and edge deployments. Applications can embed local read replicas directly inside microservice containers for sub-millisecond reads while asynchronously syncing writes to primary cloud regions.</p>
+    </article>
+  </main>
+</body>
+</html>
