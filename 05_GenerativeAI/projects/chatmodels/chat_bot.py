@@ -2,11 +2,11 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from langchain_mistralai import ChatMistralAI
+from langchain_groq import ChatGroq
 from langchain_core.messages import AIMessage, SystemMessage , HumanMessage
 
 
-model = ChatMistralAI(model = "mistral-small-2506",temperature=0.9)
+model = ChatGroq(model="openai/gpt-oss-20b", temperature=0.9)
 
 print("chosse your AI mode")
 print("press 1 for Angry mode")
