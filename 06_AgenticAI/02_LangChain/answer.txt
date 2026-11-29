@@ -1,0 +1,6 @@
+Question: 1. What term describes a dangerous phenomenon that may cause loss of life or property?
+Answer: Hazard
+--------------------------------------------------
+Question: 2. Which hazard category includes earthquakes, volcanic activity, and tsunamis?
+Answer: Geophysical
+--------------------------------------------------
