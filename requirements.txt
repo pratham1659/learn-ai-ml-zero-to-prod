@@ -10,18 +10,25 @@ ipywidgets==8.1.8
 
 # LangChain & Agentic AI Framework
 langchain==0.2.10
+langchain-core
 langchain-openai==0.1.17
 langchain-community==0.2.10
 langchain-groq==0.1.6
 langchain-chroma==0.1.2
+langchain-google-genai
+langchain-mistralai
+langchain-huggingface
 langgraph==0.1.19
 langserve==0.2.2
 faiss-cpu
 fastembed
+tiktoken
 
-# API Serving & Utilities
+# API Serving, UI & Utilities
 fastapi
 uvicorn
+streamlit
+requests
 python-dotenv==1.0.1
 
 # Document Loaders & Extractors
