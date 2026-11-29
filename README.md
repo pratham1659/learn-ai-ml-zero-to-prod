@@ -24,6 +24,7 @@
   - [Track 3: Machine Learning & End-to-End Projects (`03_MachineLearning`)](#track-3-machine-learning--end-to-end-projects-03_machinelearning)
   - [Track 4: Deep Learning (`04_DeepLearning`)](#track-4-deep-learning-04_deeplearning)
   - [Track 5: Generative AI, NLP & Large Language Models (`05_GenerativeAI`)](#track-5-generative-ai-nlp--large-language-models-05_generativeai)
+  - [Track 6: Agentic AI, LangChain & LangGraph (`06_AgenticAI`)](#track-6-agentic-ai-langchain--langgraph-06_agenticai)
 - [🔥 Featured Real-World ML Projects](#-featured-real-world-ml-projects)
 - [🚀 Quickstart & Environment Setup](#-quickstart--environment-setup)
 - [🛠️ Tech Stack & Ecosystem](#️-tech-stack--ecosystem)
@@ -61,10 +62,14 @@ DSA-In-Python-GenAI/
 │   ├── 02_EDA.md               # 6-step framework for Exploratory Data Analysis
 │   └── project/                # End-to-end regression & classification projects
 ├── 04_DeepLearning/            # Neural networks, computer vision, deep learning (in-progress)
-└── 05_GenerativeAI/            # NLP, Word Embeddings, Transformers & LLM guides
-    ├── 01_Data_Preprocessing/  # Text cleaning, normalization, tokenization, IMDB datasets
-    ├── 02_Data_Representation/ # BoW, TF-IDF, Word2Vec, GloVe, Text classification
-    └── 03_Generating_AI/       # Deep dives into Attention, Transformers & LLM pretraining
+├── 05_GenerativeAI/            # Research papers, NLP, Word Embeddings, Transformers & GenAI apps
+│   ├── 01_Generative_Intro/    # Research papers (LSTM, GRU, Attention), LLMs & Transformers
+│   ├── 02_Data_Preprocessing/  # Text cleaning, normalization, tokenization, IMDB datasets
+│   ├── 03_Data_Representation/ # BoW, TF-IDF, Word2Vec, GloVe, Text classification
+│   └── projects/               # CineSage, chatmodels, embeddingmodels, weather_agent, LangGraph
+└── 06_AgenticAI/               # Agentic AI, LangChain, LCEL, RAG, LangGraph & LangSmith
+    ├── 01_Agentic_Intro/       # Intro to Agentic AI & Pydantic-validated agents
+    └── 02_LangChain/           # 00–14 notebooks: Prompts, RAG, LCEL, LangServe, LangGraph, Viva Q&A
 ```
 
 ---
@@ -171,28 +176,47 @@ Theoretical foundations combined with complete, end-to-end preprocessing, featur
 
 ### Track 5: Generative AI, NLP & Large Language Models (`05_GenerativeAI`)
 
-From classic text preprocessing to modern Transformer architectures and Large Language Models.
+From classic text preprocessing to modern Transformer architectures, foundational papers, and GenAI mini-projects.
 
-#### 1. NLP Preprocessing (`01_Data_Preprocessing/`)
-- [`01_Introduction_to_GenAI_and_LLMs.md`](./05_GenerativeAI/01_Data_Preprocessing/01_Introduction_to_GenAI_and_LLMs.md): Foundational concepts of Generative AI, generative vs discriminative models, prompt dynamics.
-- [`Text-Preprocessing.ipynb`](./05_GenerativeAI/01_Data_Preprocessing/Text-Preprocessing.ipynb): Complete text normalization pipeline on IMDB sentiment data:
-  - Lowercasing, HTML tag stripping, punctuation removal
-  - Word & sentence tokenization (NLTK)
-  - Stopword filtering, Stemming (PorterStemmer) vs. Lemmatization (WordNetLemmatizer)
-
-#### 2. Vectorization & Word Embeddings (`02_Data_Representation/`)
-- [`02_Data_Representation_and_Vectorization.md`](./05_GenerativeAI/02_Data_Representation/02_Data_Representation_and_Vectorization.md): Theoretical guide to vector spaces, sparse representations (One-Hot, Bag-of-Words, TF-IDF), n-grams.
-- [`03_Text_Classification_and_Preprocessing.md`](./05_GenerativeAI/02_Data_Representation/03_Text_Classification_and_Preprocessing.md): End-to-end pipeline architecture for training ML classifiers on text.
-- [`Text-Representation_Word Embeddings-1.ipynb`](./05_GenerativeAI/02_Data_Representation/Text-Representation_Word%20Embeddings-1.ipynb) & [`2.ipynb`](./05_GenerativeAI/02_Data_Representation/Text-Representation_Word%20Embeddings-2.ipynb): Dense semantic vectors: Word2Vec (Continuous Bag of Words & Skip-Gram architectures), cosine similarity, vector arithmetic.
-- [`Text_Classification_using_ML.ipynb`](./05_GenerativeAI/02_Data_Representation/Text_Classification_using_ML.ipynb): End-to-end text classification models using TF-IDF and classical ML algorithms.
-
-#### 3. LLMs & Transformer Architectures (`03_Generating_AI/`)
-- [`04_Large_Language_Models.md`](./05_GenerativeAI/03_Generating_AI/04_Large_Language_Models.md): Comprehensive deep dive into LLM mechanics, pre-training, instruction fine-tuning (SFT), RLHF, prompt engineering, context windows.
-- [`05_Transformers_In_Depth.md`](./05_GenerativeAI/03_Generating_AI/05_Transformers_In_Depth.md): The seminal "Attention Is All You Need" architecture explained from scratch:
+#### 1. Foundations, Research Papers & Transformers (`01_Generative_Intro/`)
+- [`01_Research_Paper.md`](./05_GenerativeAI/01_Generative_Intro/01_Research_Paper.md): Curated summaries & analogies for foundational papers (*Understanding LSTM*, *Gate-Variants of GRU*, and *Attention Is All You Need*).
+- [`02_Large_Language_Models.md`](./05_GenerativeAI/01_Generative_Intro/02_Large_Language_Models.md): Comprehensive deep dive into LLM mechanics, pre-training, instruction fine-tuning (SFT), RLHF, prompt engineering, context windows.
+- [`03_Transformers_In_Depth.md`](./05_GenerativeAI/01_Generative_Intro/03_Transformers_In_Depth.md): The seminal "Attention Is All You Need" architecture explained from scratch:
   - Scaled Dot-Product Attention: $\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$
   - Multi-Head Attention mechanisms
   - Positional Encodings (sine/cosine representations)
   - Layer Normalization, Residual Connections, Feed-Forward sublayers
+
+#### 2. NLP Preprocessing (`02_Data_Preprocessing/`)
+- [`01_Introduction_to_GenAI_and_LLMs.md`](./05_GenerativeAI/02_Data_Preprocessing/01_Introduction_to_GenAI_and_LLMs.md): Foundational concepts of Generative AI, generative vs discriminative models, prompt dynamics.
+- [`Text-Preprocessing.ipynb`](./05_GenerativeAI/02_Data_Preprocessing/Text-Preprocessing.ipynb): Complete text normalization pipeline on IMDB sentiment data (lowercasing, tokenization, stopwords, stemming vs. lemmatization).
+
+#### 3. Vectorization & Word Embeddings (`03_Data_Representation/`)
+- [`02_Data_Representation_and_Vectorization.md`](./05_GenerativeAI/03_Data_Representation/02_Data_Representation_and_Vectorization.md): Theoretical guide to vector spaces, sparse representations (One-Hot, Bag-of-Words, TF-IDF), n-grams.
+- [`03_Text_Classification_and_Preprocessing.md`](./05_GenerativeAI/03_Data_Representation/03_Text_Classification_and_Preprocessing.md): End-to-end pipeline architecture for training ML classifiers on text.
+- [`Text-Representation_Word Embeddings-1.ipynb`](./05_GenerativeAI/03_Data_Representation/Text-Representation_Word%20Embeddings-1.ipynb) & [`2.ipynb`](./05_GenerativeAI/03_Data_Representation/Text-Representation_Word%20Embeddings-2.ipynb): Dense semantic vectors (Word2Vec CBOW & Skip-Gram, cosine similarity, vector arithmetic).
+- [`Text_Classification_using_ML.ipynb`](./05_GenerativeAI/03_Data_Representation/Text_Classification_using_ML.ipynb): End-to-end text classification models using TF-IDF and classical ML algorithms.
+
+#### 4. GenAI Mini-Projects (`projects/`)
+- [`CineSage/`](./05_GenerativeAI/projects/CineSage): Structured-output movie recommendation app using `PydanticOutputParser`, `ChatMistralAI`, and Streamlit (`core.py`, `UICore.py`).
+- [`chatmodels/`](./05_GenerativeAI/projects/chatmodels): Chat model demos covering Mistral, HuggingFace Endpoints, local pipelines, and Streamlit chatbot UI.
+- [`embeddingmodels/`](./05_GenerativeAI/projects/embeddingmodels): OpenAI & HuggingFace embedding examples.
+- [`weather_agent/`](./05_GenerativeAI/projects/weather_agent): Tool-calling weather agent app (`app.py`, `main.py`).
+
+---
+
+### Track 6: Agentic AI, LangChain & LangGraph (`06_AgenticAI`)
+
+Building production LLM pipelines, RAG systems, tool-calling agents, and observable workflows.
+
+#### 1. Agentic AI Foundations (`01_Agentic_Intro/`)
+- [`01_intro.ipynb`](./06_AgenticAI/01_Agentic_Intro/01_intro.ipynb) & [`02_pydanticAgent.ipynb`](./06_AgenticAI/01_Agentic_Intro/02_pydanticAgent.ipynb): Core agent concepts and Pydantic-typed agent patterns.
+
+#### 2. LangChain, RAG & LangGraph (`02_LangChain/`)
+- `00_LangChain.ipynb` – `06_conversation_memory.ipynb`: LLMs & chat models (`ChatGroq`), prompt templates, document loaders, RAG components, full RAG pipelines, and conversation memory.
+- `07_lcel_basics.ipynb` – `11_langserve.ipynb`: LangChain Expression Language (LCEL), runnables, ecosystem tools (Tavily), and LangServe API deployment (`11_langserve.py`).
+- [`12_langgraph_agents.ipynb`](./06_AgenticAI/02_LangChain/12_langgraph_agents.ipynb) & [`13_langsmith_observability.ipynb`](./06_AgenticAI/02_LangChain/13_langsmith_observability.ipynb): Stateful tool-calling agents with LangGraph and tracing with LangSmith.
+- [`14_langchain_project.ipynb`](./06_AgenticAI/02_LangChain/14_langchain_project.ipynb): End-to-end PDF Viva Question & Answer Generator using `PyPDFLoader`, `RecursiveCharacterTextSplitter`, `FastEmbedEmbeddings`, `FAISS`, `ChatGroq`, and `RetrievalQA`.
 
 ---
 
@@ -266,10 +290,18 @@ venv\Scripts\activate.bat
 venv\Scripts\Activate.ps1
 ```
 
-### 3. Install Dependencies
+### 3. Install Dependencies (with `pip` or `uv`)
 ```bash
+# Option 1: With venv activated
 pip install --upgrade pip
 pip install -r requirements.txt
+
+# Or install fast using uv (included inside venv):
+uv --version
+uv pip install -r requirements.txt
+
+# Option 2: Without activating venv
+./venv/bin/uv pip install --python ./venv/bin/python -r requirements.txt
 ```
 
 ### 4. Register the Environment as a Jupyter Kernel

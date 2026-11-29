@@ -1,39 +1,41 @@
 # Core Data Science & Notebooks
-jupyter==1.1.1
-numpy==2.5.0
-pandas==3.0.4
+jupyter
+numpy==2.4.6
+pandas==3.1.1
 matplotlib-inline==0.2.2
-seaborn
-scikit-learn
+seaborn==0.13.2
+scikit-learn==1.9.1
 plotly
-ipywidgets==8.1.8
+ipywidgets
 
 # LangChain & Agentic AI Framework
-langchain==0.2.10
-langchain-core
-langchain-openai==0.1.17
-langchain-community==0.2.10
-langchain-groq==0.1.6
-langchain-chroma==0.1.2
+langchain==1.5.2
+langchain-core==1.8.4
+langchain-classic==1.0.8
+langchain-openai==1.8.5
+langchain-community==0.4.2
+langchain-groq==1.2.1
+langchain-chroma==1.2.0
 langchain-google-genai
-langchain-mistralai
-langchain-huggingface
-langgraph==0.1.19
-langserve==0.2.2
-faiss-cpu
-fastembed
-tiktoken
+langchain-mistralai==1.2.0
+langchain-huggingface==1.3.0
+langgraph==1.2.24
+langserve==0.3.3
+faiss-cpu==1.16.0
+fastembed==0.9.1
+tiktoken==0.14.0
 
 # API Serving, UI & Utilities
-fastapi
-uvicorn
-streamlit
-requests
-python-dotenv==1.0.1
+fastapi==0.165.0
+uvicorn==0.54.0
+streamlit==1.67.0
+requests==2.34.2
+python-dotenv==1.2.4
+uv==0.13.10
 
 # Document Loaders & Extractors
-bs4==0.0.2
-lxml
-unstructured==0.15.0
-pypdf==4.3.1
+bs4
+lxml==6.1.3
+unstructured
+pypdf==7.1.1
 wikipedia==1.4.0
