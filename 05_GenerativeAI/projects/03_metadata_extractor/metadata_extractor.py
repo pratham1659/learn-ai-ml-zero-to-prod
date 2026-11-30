@@ -24,7 +24,7 @@ Build **CineSage**, an AI-powered tool that takes a raw paragraph about a movie,
 
 ## Pipeline Architecture
 ```text
-Raw Paragraph ──▶ ChatPromptTemplate ──▶ ChatMistralAI ──▶ PydanticOutputParser (Movie) ──▶ JSON / DB
+Raw Paragraph ──▶ ChatPromptTemplate ──▶ ChatGroq ──▶ PydanticOutputParser (Movie) ──▶ JSON / DB
                   (+ format_instructions)
 ```
 
@@ -45,14 +45,14 @@ from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel
 from typing import List, Optional
 from langchain_core.output_parsers import PydanticOutputParser
-from langchain_mistralai import ChatMistralAI
+from langchain_groq import ChatGroq
 
 # -------------------- Setup --------------------
 load_dotenv()
 
 @st.cache_resource
 def get_model():
-    return ChatMistralAI(model="mistral-small-2506")
+    return ChatGroq(model="openai/gpt-oss-20b", temperature=0.3)
 
 model = get_model()
 
