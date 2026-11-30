@@ -11,10 +11,9 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from langchain_groq import ChatGroq
-from langchain_core.messages import AIMessage, SystemMessage, HumanMessage
+from langchain_core.messages import AIMessage, SystemMessage , HumanMessage
 
 
-# ---------------- MODEL ----------------
 model = ChatGroq(model="openai/gpt-oss-20b", temperature=0.9)
 
 
