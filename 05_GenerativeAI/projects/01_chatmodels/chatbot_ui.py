@@ -2,7 +2,7 @@
 
 How to Run:
     source venv/bin/activate
-    streamlit run 05_GenerativeAI/projects/chatmodels/chatbot_ui.py
+    streamlit run 05_GenerativeAI/projects/01_chatmodels/chatbot_ui.py
 """
 
 import streamlit as st
