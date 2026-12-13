@@ -26,6 +26,7 @@ langgraph==1.2.24
 langserve==0.3.3
 faiss-cpu==1.16.0
 fastembed==0.9.1
+annoy==1.17.3
 tiktoken==0.14.0
 
 # API Serving, UI & Utilities
