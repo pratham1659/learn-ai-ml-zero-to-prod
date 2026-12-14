@@ -62,11 +62,13 @@ DSA-In-Python-GenAI/
 │   ├── 02_EDA.md               # 6-step framework for Exploratory Data Analysis
 │   └── project/                # End-to-end regression & classification projects
 ├── 04_DeepLearning/            # Neural networks, computer vision, deep learning (in-progress)
-├── 05_GenerativeAI/            # Research papers, NLP, Word Embeddings, Transformers & GenAI apps
-│   ├── 01_Generative_Intro/    # Research papers (LSTM, GRU, Attention), LLMs & Transformers
+├── 05_GenerativeAI/            # Research papers, NLP, RAG, Runnables, Tools & GenAI apps
+│   ├── 01_Generative_Intro/    # Research papers (LSTM, GRU, Attention), LLMs, Transformers & PDFs
 │   ├── 02_Data_Preprocessing/  # Text cleaning, normalization, tokenization, IMDB datasets
 │   ├── 03_Data_Representation/ # BoW, TF-IDF, Word2Vec, GloVe, Text classification
-│   └── projects/               # CineSage, chatmodels, embeddingmodels, weather_agent, LangGraph
+│   ├── 04_Rag_Implementation/  # Loaders, Embeddings, Vector Stores (Chroma/FAISS/Annoy), Retrievers & RAG Apps
+│   ├── 05_Runnables_Tools_Agents/ # LCEL Runnables, @tool & Tavily search, Human-in-the-Loop City Agent
+│   └── projects/               # 01_chatmodels, 02_metadata_extractor, weather_agent, LangGraph
 └── 06_AgenticAI/               # Agentic AI, LangChain, LCEL, RAG, LangGraph & LangSmith
     ├── 01_Agentic_Intro/       # Intro to Agentic AI & Pydantic-validated agents
     └── 02_LangChain/           # 00–14 notebooks: Prompts, RAG, LCEL, LangServe, LangGraph, Viva Q&A
@@ -192,15 +194,26 @@ From classic text preprocessing to modern Transformer architectures, foundationa
 - [`Text-Preprocessing.ipynb`](./05_GenerativeAI/02_Data_Preprocessing/Text-Preprocessing.ipynb): Complete text normalization pipeline on IMDB sentiment data (lowercasing, tokenization, stopwords, stemming vs. lemmatization).
 
 #### 3. Vectorization & Word Embeddings (`03_Data_Representation/`)
-- [`02_Data_Representation_and_Vectorization.md`](./05_GenerativeAI/03_Data_Representation/02_Data_Representation_and_Vectorization.md): Theoretical guide to vector spaces, sparse representations (One-Hot, Bag-of-Words, TF-IDF), n-grams.
-- [`03_Text_Classification_and_Preprocessing.md`](./05_GenerativeAI/03_Data_Representation/03_Text_Classification_and_Preprocessing.md): End-to-end pipeline architecture for training ML classifiers on text.
+- [`01_Data_Representation_and_Vectorization.md`](./05_GenerativeAI/03_Data_Representation/01_Data_Representation_and_Vectorization.md): Theoretical guide to vector spaces, sparse representations (One-Hot, Bag-of-Words, TF-IDF), n-grams.
+- [`02_Text_Classification_and_Preprocessing.md`](./05_GenerativeAI/03_Data_Representation/02_Text_Classification_and_Preprocessing.md): End-to-end pipeline architecture for training ML classifiers on text.
 - [`Text-Representation_Word Embeddings-1.ipynb`](./05_GenerativeAI/03_Data_Representation/Text-Representation_Word%20Embeddings-1.ipynb) & [`2.ipynb`](./05_GenerativeAI/03_Data_Representation/Text-Representation_Word%20Embeddings-2.ipynb): Dense semantic vectors (Word2Vec CBOW & Skip-Gram, cosine similarity, vector arithmetic).
 - [`Text_Classification_using_ML.ipynb`](./05_GenerativeAI/03_Data_Representation/Text_Classification_using_ML.ipynb): End-to-end text classification models using TF-IDF and classical ML algorithms.
 
-#### 4. GenAI Mini-Projects (`projects/`)
-- [`CineSage/`](./05_GenerativeAI/projects/CineSage): Structured-output movie recommendation app using `PydanticOutputParser`, `ChatMistralAI`, and Streamlit (`core.py`, `UICore.py`).
-- [`chatmodels/`](./05_GenerativeAI/projects/chatmodels): Chat model demos covering Mistral, HuggingFace Endpoints, local pipelines, and Streamlit chatbot UI.
-- [`embeddingmodels/`](./05_GenerativeAI/projects/embeddingmodels): OpenAI & HuggingFace embedding examples.
+#### 4. End-to-End RAG Implementation (`04_Rag_Implementation/`)
+- [`01_document_loaders/`](./05_GenerativeAI/04_Rag_Implementation/01_document_loaders/document_loaders.ipynb): Web, PDF (`PyPDFLoader`), and TXT loaders + `RecursiveCharacterTextSplitter`.
+- [`02_embedding_models/`](./05_GenerativeAI/04_Rag_Implementation/02_embedding_models/embedding_models.ipynb): Free local `HuggingFaceEmbeddings` (`all-MiniLM-L6-v2`) & `FastEmbedEmbeddings` paired with `ChatGroq`.
+- [`03_vector_store/`](./05_GenerativeAI/04_Rag_Implementation/03_vector_store/vector_store.ipynb): Normal DB vs. Vector DB comparison + hands-on **Chroma**, **FAISS**, and **Annoy**.
+- [`04_retrievers/`](./05_GenerativeAI/04_Rag_Implementation/04_retrievers/retrievers.ipynb): Similarity vs. MMR (`fetch_k`, `lambda_mult`), `MultiQueryRetriever`, and `ArxivRetriever` on `iso27001.pdf`.
+- [`05_final_projects/`](./05_GenerativeAI/04_Rag_Implementation/05_final_projects): Full RAG apps (`create_database.py`, CLI `main.py`, and Streamlit `RAG_UI.py` with SHA-256 duplicate-book detection).
+
+#### 5. Runnables, Tools & Agents (`05_Runnables_Tools_Agents/`)
+- [`01_runnables/`](./05_GenerativeAI/05_Runnables_Tools_Agents/01_runnables/runnables.ipynb): Sequential (`|`), `RunnableParallel`, `RunnableLambda`, and `RunnablePassthrough` with `ChatGroq`.
+- [`02_tools/`](./05_GenerativeAI/05_Runnables_Tools_Agents/02_tools/tools_and_calling.ipynb): Custom `@tool`, `bind_tools` + `tool_calls`, and `TavilySearchResults` news summarizer.
+- [`03_agents/`](./05_GenerativeAI/05_Runnables_Tools_Agents/03_agents/city_agent.py): Interactive Weather + Tavily News agent with `@wrap_tool_call` human approval.
+
+#### 6. GenAI Mini-Projects (`projects/`)
+- [`01_chatmodels/`](./05_GenerativeAI/projects/01_chatmodels/chat_models.ipynb): `ChatGroq`, `HuggingFaceEndpoint`, local `HuggingFacePipeline`, short-term memory notes, and Streamlit `chatbot_ui.py`.
+- [`02_metadata_extractor/`](./05_GenerativeAI/projects/02_metadata_extractor/metadata_extractor.py): Streamlit structured movie metadata extractor (`PydanticOutputParser` + `ChatGroq`).
 - [`weather_agent/`](./05_GenerativeAI/projects/weather_agent): Tool-calling weather agent app (`app.py`, `main.py`).
 
 ---
