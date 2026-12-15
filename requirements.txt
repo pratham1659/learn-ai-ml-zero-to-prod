@@ -36,6 +36,7 @@ streamlit==1.67.0
 requests==2.32.5
 python-dotenv==1.2.4
 tavily-python==0.8.5
+langchain-tavily==0.2.18
 uv==0.13.10
 
 # Document Loaders & Extractors
