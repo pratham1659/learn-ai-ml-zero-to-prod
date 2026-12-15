@@ -18,8 +18,9 @@ DSA-In-Python-GenAI/
 │   ├── 03_Data_Representation/ # BoW, TF-IDF, Word2Vec & text classification
 │   ├── 04_Rag_Implementation/  # Loaders, Embeddings, Chroma/FAISS/Annoy, Retrievers & RAG apps
 │   ├── 05_Runnables_Tools_Agents/ # LCEL Runnables, @tool & Tavily search, City Agent
+│   ├── 06_LangChain_and_LCEL/  # LangChain (01–13), Prompts, RAG, Memory, LCEL & LangServe
 │   └── projects/               # 01_chatmodels, 02_metadata_extractor, weather_agent
-└── 06_AgenticAI/               # Agentic AI intro, LangChain (00–14) & LangGraph
+└── 06_AgenticAI/               # Agentic AI intro, Ecosystem, LangGraph & LangSmith
 ```
 
 ---
@@ -47,8 +48,8 @@ uv pip install -r requirements.txt
 | **2. Data Science** | `02_DataScience/` | Statistics, probability, NumPy, Pandas, Seaborn, Plotly, IPL Capstone |
 | **3. Machine Learning** | `03_MachineLearning/` | ML lifecycle, 6-step EDA, Heart Disease & Insurance prediction projects |
 | **4. Deep Learning** | `04_DeepLearning/` | ANNs, CNNs, RNNs *(in progress)* |
-| **5. Generative AI** | `05_GenerativeAI/` | Research papers, NLP, RAG (`Chroma`, `FAISS`, `Annoy`), Runnables, Tools & Agents |
-| **6. Agentic AI** | `06_AgenticAI/` | LangChain, LCEL, LangGraph agents, LangSmith & PDF Viva Q&A project |
+| **5. Generative AI** | `05_GenerativeAI/` | Research papers, NLP, RAG (`Chroma`, `FAISS`, `Annoy`), Runnables, Tools & LangChain |
+| **6. Agentic AI** | `06_AgenticAI/` | Agentic AI intro, Tavily tools, LangGraph agents & LangSmith |
 
 ---
 
@@ -60,7 +61,7 @@ uv pip install -r requirements.txt
 | **City Assistant Agent** | `05_GenerativeAI/05_Runnables_Tools_Agents/03_agents/city_agent.py` | Weather + Tavily News agent with human-in-the-loop approval |
 | **Mood AI Chatbot** | `05_GenerativeAI/projects/01_chatmodels/chatbot_ui.py` | Streamlit chatbot with personality modes (`ChatGroq`) |
 | **Movie Metadata Extractor** | `05_GenerativeAI/projects/02_metadata_extractor/metadata_extractor.py` | Extracts messy movie paragraphs into validated JSON (`PydanticOutputParser`) |
-| **PDF Viva Q&A Generator** | `06_AgenticAI/02_LangChain/14_langchain_project.ipynb` | Generates viva questions & answers from PDFs using FAISS & `ChatGroq` |
+| **PDF Viva Q&A Generator** | `05_GenerativeAI/06_LangChain_and_LCEL/04_viva_project/01_langchain_project.ipynb` | Generates viva questions & answers from PDFs using FAISS & `ChatGroq` |
 | **ML & Data Capstone Projects** | `03_MachineLearning/project/` & `02_DataScience/03_DataVisualization/` | Heart Disease prediction, Insurance Cost regression & IPL Data Analysis |
 
 ---
