@@ -1,21 +1,18 @@
-"""Interactive City Assistant Agent with Human-in-the-Loop Tool Approval.
+"""Streamlit City Assistant Agent with Tool Approval Controls.
 
 Tools:
-    - get_weather(city): Fetches live weather via OpenWeatherMap (OPENWEATHER_API_KEY).
+    - get_weather(city): Fetches live weather via Open-Meteo (free, no API key needed).
     - get_news(city): Searches latest city news via Tavily (TAVILY_API_KEY).
-
-Middleware:
-    - human_approval: Asks for yes/no confirmation before running any tool.
 
 How to Run:
     source venv/bin/activate
-    python 05_GenerativeAI/05_Runnables_Tools_Agents/03_agents/city_agent.py
+    streamlit run 05_GenerativeAI/05_Runnables_Tools_Agents/03_agents/city_agent.py
 """
 
 import os
 import requests
+import streamlit as st
 from dotenv import load_dotenv
-from rich import print
 from tavily import TavilyClient
 from langchain_groq import ChatGroq
 from langchain.tools import tool
@@ -32,16 +29,26 @@ tavily_client = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
 @tool
 def get_weather(city: str) -> str:
     """Get current weather of a city."""
-    api_key = os.getenv("OPENWEATHER_API_KEY")
-    url = f"http://api.openweathermap.org/data/2.5/weather?q={city},IN&appid={api_key}&units=metric"
-    data = requests.get(url, timeout=10).json()
+    geo = requests.get(
+        "https://geocoding-api.open-meteo.com/v1/search",
+        params={"name": city, "count": 1},
+        timeout=10
+    ).json()
 
-    if str(data.get("cod")) != "200":
-        return f"Error: {data.get('message', 'Could not fetch weather')}"
+    results = geo.get("results")
+    if not results:
+        return f"City '{city}' not found."
 
-    temp = data["main"]["temp"]
-    desc = data["weather"][0]["description"]
-    return f"Weather in {city}: {desc}, {temp}°C"
+    loc = results[0]
+    weather = requests.get(
+        "https://api.open-meteo.com/v1/forecast",
+        params={"latitude": loc["latitude"], "longitude": loc["longitude"], "current_weather": True},
+        timeout=10
+    ).json().get("current_weather", {})
+
+    temp = weather.get("temperature")
+    wind = weather.get("windspeed")
+    return f"Weather in {loc['name']}: {temp}°C, wind speed {wind} km/h"
 
 
 @tool
@@ -63,16 +70,33 @@ def get_news(city: str) -> str:
     return f"Latest news in {city}:\n\n" + "\n\n".join(news_list)
 
 
-# 3. Human-in-the-loop approval middleware
+# 3. Streamlit UI & Tool Approval Controls
+st.set_page_config(page_title="City Assistant Agent", page_icon="🌆", layout="centered")
+st.title("🌆 City Assistant Agent")
+st.caption("Ask for live weather or latest news in any city (powered by ChatGroq + Tavily).")
+
+with st.sidebar:
+    st.header("🔐 Tool Permissions")
+    allow_weather = st.checkbox("Allow Weather Tool (get_weather)", value=True)
+    allow_news = st.checkbox("Allow News Tool (get_news)", value=True)
+    if st.button("🔄 Reset Chat"):
+        st.session_state.chat_history = []
+        st.rerun()
+
+allowed_tools = set()
+if allow_weather:
+    allowed_tools.add("get_weather")
+if allow_news:
+    allowed_tools.add("get_news")
+
+
 @wrap_tool_call
 def human_approval(request, handler):
-    """Ask for human approval before every tool call."""
+    """Allow or block tool calls based on sidebar permissions."""
     tool_name = request.tool_call["name"]
-    confirm = input(f"Agent wants to call '{tool_name}'. Approve? (yes/no): ")
-
-    if confirm.lower() != "yes":
+    if tool_name not in allowed_tools:
         return ToolMessage(
-            content="Tool call denied by user.",
+            content=f"Tool '{tool_name}' was denied by user.",
             tool_call_id=request.tool_call["id"]
         )
     return handler(request)
@@ -88,11 +112,24 @@ agent = create_agent(
     middleware=[human_approval],
 )
 
-# 5. Interactive CLI loop
-print("City Agent ready! Type 'exit' to quit.")
-while True:
-    user_input = input("You: ")
-    if user_input.lower() == "exit":
-        break
-    result = agent.invoke({"messages": [{"role": "user", "content": user_input}]})
-    print("Bot:", result["messages"][-1].content)
+# 5. Chat history & input
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
+
+for msg in st.session_state.chat_history:
+    with st.chat_message(msg["role"]):
+        st.write(msg["content"])
+
+user_input = st.chat_input("Ask about weather or news in a city (e.g. Delhi, Mumbai)...")
+if user_input:
+    st.session_state.chat_history.append({"role": "user", "content": user_input})
+    with st.chat_message("user"):
+        st.write(user_input)
+
+    with st.spinner("Thinking..."):
+        result = agent.invoke({"messages": [{"role": "user", "content": user_input}]})
+        reply = result["messages"][-1].content
+
+    st.session_state.chat_history.append({"role": "assistant", "content": reply})
+    with st.chat_message("assistant"):
+        st.write(reply)
