@@ -1,12 +1,12 @@
 """Streamlit City Assistant Agent with Tool Approval Controls.
 
 Tools:
-    - get_weather(city): Fetches live weather via Open-Meteo (free, no API key needed).
+    - get_weather(city): Fetches live weather via OpenWeatherMap (OPENWEATHER_API_KEY).
     - get_news(city): Searches latest city news via Tavily (TAVILY_API_KEY).
 
 How to Run:
     source venv/bin/activate
-    streamlit run 05_GenerativeAI/05_Runnables_Tools_Agents/03_agents/city_agent.py
+    streamlit run 06_AgenticAI/projects/city_agent.py
 """
 
 import os
@@ -16,9 +16,11 @@ from dotenv import load_dotenv
 from tavily import TavilyClient
 from langchain_groq import ChatGroq
 from langchain.tools import tool
-from langchain_core.messages import ToolMessage
+from langchain_core.messages import ToolMessage, HumanMessage
+
 from langchain.agents import create_agent
 from langchain.agents.middleware import wrap_tool_call
+from rich import print
 
 # 1. Load environment variables
 load_dotenv()
@@ -29,26 +31,20 @@ tavily_client = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
 @tool
 def get_weather(city: str) -> str:
     """Get current weather of a city."""
-    geo = requests.get(
-        "https://geocoding-api.open-meteo.com/v1/search",
-        params={"name": city, "count": 1},
-        timeout=10
-    ).json()
+    api_key = os.getenv("OPENWEATHER_API_KEY")
+    url = f"http://api.openweathermap.org/data/2.5/weather?q={city},IN&appid={api_key}&units=metric"
 
-    results = geo.get("results")
-    if not results:
-        return f"City '{city}' not found."
+    response = requests.get(url, timeout=10)
+    data = response.json()
 
-    loc = results[0]
-    weather = requests.get(
-        "https://api.open-meteo.com/v1/forecast",
-        params={"latitude": loc["latitude"], "longitude": loc["longitude"], "current_weather": True},
-        timeout=10
-    ).json().get("current_weather", {})
+    if str(data.get("cod")) != "200":
+        return f"Error: {data.get('message', 'Could not fetch weather')}"
 
-    temp = weather.get("temperature")
-    wind = weather.get("windspeed")
-    return f"Weather in {loc['name']}: {temp}°C, wind speed {wind} km/h"
+    temp = data["main"]["temp"]
+    desc = data["weather"][0]["description"]
+    return f"Weather in {city}: {desc}, {temp}°C"
+
+print(get_weather.invoke("Bangalore"))
 
 
 @tool
@@ -68,6 +64,8 @@ def get_news(city: str) -> str:
         for r in results
     ]
     return f"Latest news in {city}:\n\n" + "\n\n".join(news_list)
+
+print(get_news.invoke("Bangalore"))
 
 
 # 3. Streamlit UI & Tool Approval Controls

@@ -58,7 +58,7 @@ uv pip install -r requirements.txt
 | Project | Location | What It Does |
 | :--- | :--- | :--- |
 | **RAG Book Assistant** | `05_GenerativeAI/04_Rag_Implementation/05_final_projects/` | CLI (`main.py`) & Streamlit (`RAG_UI.py`) PDF Q&A with ChromaDB, `ChatGroq` & duplicate-book detection |
-| **City Assistant Agent** | `05_GenerativeAI/05_Runnables_Tools_Agents/03_agents/city_agent.py` | Weather + Tavily News agent with human-in-the-loop approval |
+| **City Assistant Agent** | `06_AgenticAI/projects/city_agent.py` | Weather + Tavily News Streamlit agent with tool-permission controls |
 | **Mood AI Chatbot** | `05_GenerativeAI/projects/01_chatmodels/chatbot_ui.py` | Streamlit chatbot with personality modes (`ChatGroq`) |
 | **Movie Metadata Extractor** | `05_GenerativeAI/projects/02_metadata_extractor/metadata_extractor.py` | Extracts messy movie paragraphs into validated JSON (`PydanticOutputParser`) |
 | **PDF Viva Q&A Generator** | `05_GenerativeAI/06_LangChain_and_LCEL/04_viva_project/01_langchain_project.ipynb` | Generates viva questions & answers from PDFs using FAISS & `ChatGroq` |
