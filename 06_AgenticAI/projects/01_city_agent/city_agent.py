@@ -6,7 +6,7 @@ Tools:
 
 How to Run:
     source venv/bin/activate
-    python 06_AgenticAI/projects/city_agent.py
+    python 06_AgenticAI/projects/01_city_agent/city_agent.py
 """
 
 import os
