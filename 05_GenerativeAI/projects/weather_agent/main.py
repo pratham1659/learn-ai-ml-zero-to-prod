@@ -1,58 +1,36 @@
+"""CLI Search + Weather AI Assistant using create_agent, ChatGroq, and Rich Markdown.
+
+How to Run:
+    source venv/bin/activate
+    python 05_GenerativeAI/projects/weather_agent/main.py
+"""
+
 import os
-import certifi
-
-
+from pathlib import Path
 import requests
-
 from dotenv import load_dotenv
-
-from langchain_openai import ChatOpenAI
+from rich.console import Console
+from rich.markdown import Markdown
+from langchain_groq import ChatGroq
 from langchain.tools import tool
-from langchain_community.tools.tavily_search import TavilySearchResults
+from langchain.agents import create_agent
+from langchain_tavily import TavilySearch
 
-
-from langchain.agents import (
-    create_react_agent,
-    AgentExecutor
-)
-
-from langchain import hub
-
-# ==========================================
-# LOAD ENV VARIABLES
-# ==========================================
-os.environ["SSL_CERT_FILE"] = certifi.where()
-load_dotenv()
-
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
-
+# 1. Load environment variables (root .env + local weather_agent/.env)
+load_dotenv(Path(__file__).resolve().parents[3] / ".env")
+load_dotenv(Path(__file__).resolve().parent / ".env")
+console = Console()
 WEATHERSTACK_API_KEY = os.getenv("WEATHERSTACK_API_KEY")
 
-# ==========================================
-# SEARCH TOOL
-# ==========================================
+# 2. Define tools
+search_tool = TavilySearch(max_results=2)
 
-search_tool = TavilySearchResults(max_results=2)
-
-# ==========================================
-# WEATHER TOOL
-# ==========================================
 
 @tool
 def get_weather_data(city: str) -> str:
-    """
-    Fetch current weather information for a city.
-    """
-
-    url = (
-        f"https://api.weatherstack.com/current?"
-        f"access_key={WEATHERSTACK_API_KEY}&query={city}"
-    )
-
-    response = requests.get(url)
-
-    data = response.json()
+    """Fetch current weather information for a city."""
+    url = f"http://api.weatherstack.com/current?access_key={WEATHERSTACK_API_KEY}&query={city}"
+    data = requests.get(url, timeout=10).json()
 
     if "current" not in data:
         return f"Could not fetch weather data for {city}"
@@ -64,64 +42,27 @@ def get_weather_data(city: str) -> str:
         f"Humidity: {data['current']['humidity']}%"
     )
 
-# ==========================================
-# LLM
-# ==========================================
 
-llm = ChatOpenAI(
-    model="gpt-3.5-turbo",
-    temperature=0,
-    api_key=OPENAI_API_KEY
+# 3. Create agent with ChatGroq
+llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0)
+
+agent = create_agent(
+    llm,
+    tools=[search_tool, get_weather_data],
+    system_prompt="You are a helpful AI assistant with web search and weather tools.",
 )
 
-# ==========================================
-# PROMPT
-# ==========================================
+# 4. Interactive terminal loop (keeps running until 'exit' or '0')
+console.print("[bold green]Weather & Search Agent ready![/bold green] Type 'exit' or '0' to quit.")
+while True:
+    query = input("\nYou: ").strip()
+    if query.lower() in {"exit", "0"}:
+        break
+    if not query:
+        continue
 
-prompt = hub.pull("hwchase17/react")
+    with console.status("[bold green]Agent is thinking...", spinner="dots"):
+        result = agent.invoke({"messages": [{"role": "user", "content": query}]})
 
-# ==========================================
-# TOOLS
-# ==========================================
-
-tools = [
-    search_tool,
-    get_weather_data
-]
-
-# ==========================================
-# CREATE AGENT
-# ==========================================
-
-agent = create_react_agent(
-    llm=llm,
-    tools=tools,
-    prompt=prompt
-)
-
-# ==========================================
-# EXECUTOR
-# ==========================================
-
-agent_executor = AgentExecutor(
-    agent=agent,
-    tools=tools,
-    verbose=True
-)
-
-# ==========================================
-# RUN
-# ==========================================
-
-response = agent_executor.invoke({
-    "input": (
-        "Find the capital of India"
-        "and then find its current weather."
-    )
-})
-
-print("\n========================")
-print("FINAL OUTPUT")
-print("========================\n")
-
-print(response["output"])
+    console.rule("[bold cyan]Final Response[/bold cyan]")
+    console.print(Markdown(result["messages"][-1].content))
