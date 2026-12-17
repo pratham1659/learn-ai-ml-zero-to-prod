@@ -18,7 +18,7 @@ flowchart LR
     S -->|"Search Summary"| W["3. Writer Chain\n(ChatGroq + StrOutputParser)"]
     R -->|"Full Page Content"| W
     W -->|"Draft Report"| C["4. Critic Chain\n(Score X/10 + Feedback)"]
-    C -->|"Final Report + Review"| O["CLI / Streamlit UI"]
+    C -->|"Final Report + Review"| O["Terminal CLI (Rich Markdown)"]
 ```
 
 ---
@@ -76,8 +76,7 @@ sequenceDiagram
 | :--- | :--- | :--- |
 | `tools.py` | External tools | `@tool web_search` (Tavily) & `@tool scrape_url` (Requests + BeautifulSoup) |
 | `agents.py` | Agents & LCEL chains | `build_search_agent()`, `build_reader_agent()`, `writer_chain`, `critic_chain` (`ChatGroq`) |
-| `pipeline.py` | CLI orchestrator | `run_research_pipeline(topic)` — runs all 4 stages in terminal |
-| `app.py` | Streamlit Web UI | **ResearchMind** dark-themed UI showing live stage progress, report & critic score |
+| `pipeline.py` | CLI orchestrator | `run_research_pipeline(topic)` — runs all 4 stages with Rich spinners & Markdown |
 
 ---
 
@@ -85,13 +84,6 @@ sequenceDiagram
 
 Make sure `.env` in the project root contains `GROQ_API_KEY` and `TAVILY_API_KEY`.
 
-### Option 1: Streamlit Web UI (`app.py`)
-```bash
-source venv/bin/activate
-streamlit run 06_AgenticAI/projects/02_multi_agent_research/app.py
-```
-
-### Option 2: Terminal CLI (`pipeline.py`)
 ```bash
 source venv/bin/activate
 python 06_AgenticAI/projects/02_multi_agent_research/pipeline.py

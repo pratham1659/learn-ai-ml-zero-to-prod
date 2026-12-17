@@ -16,19 +16,21 @@ llm = ChatGroq(
 )
 
 
-#1st agent 
+# 1st agent
 def build_search_agent():
     return create_agent(
-        model = llm,
-        tools= [web_search]
+        model=llm,
+        tools=[web_search],
+        system_prompt="Call web_search once and return the top URLs and key findings concisely."
     )
 
-#2nd agent 
 
+# 2nd agent
 def build_reader_agent():
     return create_agent(
-        model = llm,
-        tools = [scrape_url]
+        model=llm,
+        tools=[scrape_url],
+        system_prompt="Pick ONE best URL, call scrape_url at most once, and return a concise summary. Do not retry multiple URLs."
     )
 
 
