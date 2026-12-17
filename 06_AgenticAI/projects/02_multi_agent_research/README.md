@@ -77,6 +77,7 @@ sequenceDiagram
 | `tools.py` | External tools | `@tool web_search` (Tavily) & `@tool scrape_url` (Requests + BeautifulSoup) |
 | `agents.py` | Agents & LCEL chains | `build_search_agent()`, `build_reader_agent()`, `writer_chain`, `critic_chain` (`ChatGroq`) |
 | `pipeline.py` | CLI orchestrator | `run_research_pipeline(topic)` — runs all 4 stages with Rich spinners & Markdown |
+| `app.py` | Streamlit Web UI | Live Claude Code-style `st.status` progress (thinking -> processing -> completed) |
 
 ---
 
@@ -84,6 +85,13 @@ sequenceDiagram
 
 Make sure `.env` in the project root contains `GROQ_API_KEY` and `TAVILY_API_KEY`.
 
+### Option 1: Streamlit Web UI (`app.py`)
+```bash
+source venv/bin/activate
+streamlit run 06_AgenticAI/projects/02_multi_agent_research/app.py
+```
+
+### Option 2: Terminal CLI (`pipeline.py`)
 ```bash
 source venv/bin/activate
 python 06_AgenticAI/projects/02_multi_agent_research/pipeline.py
