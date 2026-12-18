@@ -19,7 +19,7 @@ from rich.markdown import Markdown
 # 1. Load environment variables (GROQ_API_KEY), initialize Rich console and LLM
 load_dotenv()
 console = Console()
-llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0.7)
+llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.7)
 
 
 # 2. Define the shared State passed sequentially between nodes

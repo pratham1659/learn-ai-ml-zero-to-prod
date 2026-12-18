@@ -1,45 +1,49 @@
-import os 
-from typing import TypedDict, Annotated
-from langgraph.graph.message import add_messages
-from langgraph.graph import StateGraph, START, END
-from langgraph.prebuilt import ToolNode
+"""Iterative Tool-Calling LangGraph: LinkedIn Writer + Tavily Search + Reviewer Loop.
+
+Flow:
+    START -> writer --(tool_calls?)--> tools -------> reviewer
+                    --(no tools?)----> extract_draft -> reviewer
+    reviewer --(approved or max 3 attempts)--> END
+             --(rejected)--------------------> writer
+
+How to Run:
+    source venv/bin/activate
+    python 06_AgenticAI/03_LangGraph/06_iterative_tools.py
+"""
+
+from typing import Annotated, TypedDict
+
+from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langchain_openai import ChatOpenAI
 from langchain_tavily import TavilySearch
-from dotenv import load_dotenv
+from langgraph.graph import END, START, StateGraph
+from langgraph.graph.message import add_messages
+from langgraph.prebuilt import ToolNode
+from rich.console import Console
+from rich.markdown import Markdown
 
-
+# 1. Load environment variables, initialize Rich console, tools, and LLMs
 load_dotenv()
+console = Console()
 
-#tools 
-
-search_tool = TavilySearch(max_results = 3)
-
-
+search_tool = TavilySearch(max_results=3)
 tools = [search_tool]
 
-#llms 
-
-#writer
-writer_llm = ChatOpenAI(model= "gpt-4o-mini",temperature=0.7)
+writer_llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
 writer_llm_with_tools = writer_llm.bind_tools(tools)
+reviewer_llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.2)
 
-#reviewer
 
-reviewer_llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0.2)
-
-#state building 
-
+# 2. Define shared State
 class State(TypedDict):
-    topic : str 
-    messages : Annotated[list,add_messages]
-    draft : str 
-    review_feedback : str
-    is_approved : bool 
-    attempt : int
+    topic: str
+    messages: Annotated[list, add_messages]
+    draft: str
+    review_feedback: str
+    is_approved: bool
+    attempt: int
 
-
-#nodes 
 
 WRITER_SYSTEM_PROMPT = (
     "You are an expert LinkedIn content writer. Your job is to write "
@@ -50,46 +54,9 @@ WRITER_SYSTEM_PROMPT = (
     "previous draft, carefully address every point in the new draft. "
     "Rules for good LinkedIn posts: strong hook in the first line, "
     "1 clear takeaway, easy to skim (short paragraphs), around "
-    "150–200 words, ends with a question or call-to-action to invite "
+    "150-200 words, ends with a question or call-to-action to invite "
     "engagement. Do not use hashtags."
 )
-
-
-def writer_node(state : State) -> dict:
-    """Writes (or rewrites) the LinkedIn post. Can call Tavily to search first."""
-    attempt = state.get("attempt",0) + 1 
-    topic = state["topic"]
-    previous_feedback = state['review_feedback']
-
-    if attempt == 1:
-        user_message = (
-            f"Write a LinkedIn post on this topic {topic}"
-            f"if you need current info search the web first "
-        )
-    else:
-        user_message = (
-            f"your previous draft on '{topic}' was rejected"
-            f"Here is the reviewer's feedback \n\n {previous_feedback}\n\n"
-            f"Write a new, improved draft that fixes every issue mentiond"
-            f"do not repeat the same mistake"
-        )
-    messages = [("system",WRITER_SYSTEM_PROMPT),("human",user_message)]
-    response = writer_llm_with_tools.invoke(messages)
-
-    return {
-        "messages" : [("human",user_message),response],
-        "attempt" : attempt
-    }
-
-tool_node = ToolNode(tools)
-
-def extract_draft_node(state:State) -> dict:
-    """After the writer finishes tool calls, pulls the final text out as the draft."""
-    last_message = state['messages'][-1]
-    draft = last_message.content 
-    print(f"\n\n generated post \n {draft} \n ")
-    return {"draft" : draft}
-    
 
 REVIEWER_SYSTEM_PROMPT = (
     "You are a strict LinkedIn content reviewer. You judge whether a "
@@ -108,108 +75,124 @@ REVIEWER_SYSTEM_PROMPT = (
     "criteria. Reject if even one criterion is clearly missing."
 )
 
-def reviewer_node(state:State) -> dict:
-    """Reviews the draft and decides: approve or reject with feedback."""
-    draft = state['draft']
 
-    prompt = (
-        f"review this LinkedIn post draft : \n"
-        f"{draft}\n"
-        f"give your reviews"
-    )
-    response = reviewer_llm.invoke(
-        [("system",REVIEWER_SYSTEM_PROMPT),("human",prompt)]
-    )
-    review_text = response.content.strip()
-    
-    is_approved = "APPROVED" in review_text.upper().split("FEEDBACK")[0]
+# 3. Define writer, tool, draft-extractor, and reviewer nodes
+def writer_node(state: State) -> dict:
+    """Writes (or rewrites) the LinkedIn post; may invoke Tavily search first."""
+    attempt = state.get("attempt", 0) + 1
+    topic = state["topic"]
+    previous_feedback = state["review_feedback"]
 
-    if "FEEDBACK:" in review_text:
-        feedback = review_text.split("FEEDBACK:", 1)[1].strip()
+    console.print(f"\n[bold cyan][Attempt {attempt}] Calling Writer Node...[/bold cyan]")
+    if attempt == 1:
+        user_message = (
+            f"Write a LinkedIn post on this topic: {topic}. "
+            "If you need current info, search the web first."
+        )
     else:
-        feedback = review_text
+        user_message = (
+            f"Your previous draft on '{topic}' was rejected.\n\n"
+            f"Reviewer feedback:\n{previous_feedback}\n\n"
+            "Write a new, improved draft that fixes every issue mentioned."
+        )
 
-    verdict = "APPROVED" if is_approved else "REJECTED"
-    print(f"[Verdict: {verdict}]")
-    print(f"[Feedback: {feedback}]")
+    messages = [("system", WRITER_SYSTEM_PROMPT), ("human", user_message)]
+    with console.status("[bold green]Writer is drafting post...", spinner="dots"):
+        response = writer_llm_with_tools.invoke(messages)
+    console.print("[green]✓ Writer Node completed.[/green]")
 
     return {
-        "review_feedback": feedback,
-        "is_approved": is_approved,
+        "messages": [("human", user_message), response],
+        "attempt": attempt,
     }
 
-#router function 
 
-def should_use_tool(state:State):
-    last_message = state['messages'][-1]
+tool_node = ToolNode(tools)
 
-    if getattr(last_message,'tool_calls',None):
+
+def extract_draft_node(state: State) -> dict:
+    """Pulls the final writer text out of messages into state['draft']."""
+    draft = state["messages"][-1].content
+    return {"draft": draft}
+
+
+def reviewer_node(state: State) -> dict:
+    """Reviews the draft and returns approval status + actionable feedback."""
+    console.print("\n[bold cyan]Calling Reviewer Node...[/bold cyan]")
+    prompt = f"Review this LinkedIn post draft:\n{state['draft']}\nGive your review."
+
+    with console.status("[bold green]Reviewer is evaluating draft...", spinner="dots"):
+        review_text = reviewer_llm.invoke(
+            [("system", REVIEWER_SYSTEM_PROMPT), ("human", prompt)]
+        ).content.strip()
+
+    is_approved = "APPROVED" in review_text.upper().split("FEEDBACK")[0]
+    feedback = (
+        review_text.split("FEEDBACK:", 1)[1].strip()
+        if "FEEDBACK:" in review_text
+        else review_text
+    )
+
+    verdict_style = "green" if is_approved else "yellow"
+    verdict_label = "APPROVED" if is_approved else "REJECTED"
+    console.print(f"[{verdict_style}]Verdict: {verdict_label}[/{verdict_style}] — {feedback}")
+
+    return {"review_feedback": feedback, "is_approved": is_approved}
+
+
+# 4. Define conditional routing functions
+def should_use_tool(state: State) -> str:
+    last_message = state["messages"][-1]
+    if getattr(last_message, "tool_calls", None):
+        console.print("[dim]→ Routing to Tavily Search ToolNode...[/dim]")
         return "tools"
     return "extract_draft"
 
-def should_stop_looping(state:State):
-    if state['is_approved']:
-        print("post haas been approved \n")
+
+def should_stop_looping(state: State) -> str:
+    if state["is_approved"]:
+        console.print("[green]✓ Post approved. Finishing workflow.[/green]")
         return END
-    if state['attempt'] >= 3:
-        print("reached max attempts")
-        return END 
+    if state["attempt"] >= 3:
+        console.print("[yellow]Reached max 3 attempts. Finishing workflow.[/yellow]")
+        return END
     return "writer"
 
-#build the graph 
+
+# 5. Build and compile the StateGraph
 graph = StateGraph(State)
+graph.add_node("writer", writer_node)
+graph.add_node("tools", tool_node)
+graph.add_node("extract_draft", extract_draft_node)
+graph.add_node("reviewer", reviewer_node)
 
-graph.add_node("writer",writer_node)
-graph.add_node("tools",tool_node)
-graph.add_node("extract_draft",extract_draft_node)
-graph.add_node("reviewer",reviewer_node)
-
-graph.add_edge(START,"writer")
-
-graph.add_conditional_edges(
-    "writer",should_use_tool,
-)
-
-graph.add_edge("tools","reviewer")
+graph.add_edge(START, "writer")
+graph.add_conditional_edges("writer", should_use_tool)
+graph.add_edge("tools", "reviewer")
 graph.add_edge("extract_draft", "reviewer")
-
-graph.add_conditional_edges(
-    "reviewer",should_stop_looping
-)
+graph.add_conditional_edges("reviewer", should_stop_looping)
 
 app = graph.compile()
 
+# 6. Run the interactive CLI workflow
+if __name__ == "__main__":
+    console.print("[bold magenta]LinkedIn Post Generator (Writer + Search + Reviewer)[/bold magenta]")
+    topic = console.input("\n[bold]What topic do you want a LinkedIn post about?[/bold] ").strip()
 
-print("=" * 55)
-print("Welcome to the LinkedIn Post Generator")
-print("=" * 55)
-print("\nThis tool will draft a LinkedIn post for you, review it")
-print("itself, and iterate until it's publish-ready.")
+    if not topic:
+        console.print("[yellow]No topic given. Exiting.[/yellow]")
+    else:
+        final_state = app.invoke({
+            "topic": topic,
+            "messages": [],
+            "draft": "",
+            "review_feedback": "",
+            "is_approved": False,
+            "attempt": 0,
+        })
 
-print("=" * 55)
-
-topic = input("\nWhat topic do you want a LinkedIn post about?\n> ").strip()
-
-if not topic:
-    print("\nNo topic given. Exiting.")
-else:
-    print("\nStarting generation...\n")
-
-    initial_state = {
-        "topic": topic,
-        "messages": [],
-        "draft": "",
-        "review_feedback": "",
-        "is_approved": False,
-        "attempt": 0,
-    }
-
-    final_state = app.invoke(initial_state)
-
-    print("\n" + "=" * 55)
-    print("FINAL LINKEDIN POST")
-    print("=" * 55)
-    print(final_state["draft"])
-    print("=" * 55)
-    print(f"Total attempts: {final_state['attempt']}")
-    print(f"Approved: {final_state['is_approved']}")
+        console.print(
+            f"\n[bold magenta]Final LinkedIn Post[/bold magenta] "
+            f"(Attempts: {final_state['attempt']} | Approved: {final_state['is_approved']})\n"
+        )
+        console.print(Markdown(final_state["draft"]))
