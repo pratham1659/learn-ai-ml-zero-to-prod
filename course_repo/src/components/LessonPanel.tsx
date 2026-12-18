@@ -1,0 +1,188 @@
+import { Check, Code2, Copy, HelpCircle, Sparkles, Table2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import type { Lesson } from '../types/course';
+
+type TabId = 'takeaways' | 'code' | 'compare' | 'quiz';
+
+interface LessonPanelProps {
+  lesson: Lesson;
+  isCompleted: boolean;
+  onPassQuiz: () => void;
+}
+
+export function LessonPanel({ lesson, isCompleted, onPassQuiz }: LessonPanelProps) {
+  const [tab, setTab] = useState<TabId>('code');
+  const [copied, setCopied] = useState(false);
+  const [picked, setPicked] = useState<number | null>(null);
+
+  useEffect(() => {
+    setPicked(null);
+    setCopied(false);
+    setTab('code');
+  }, [lesson.id]);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(lesson.code.snippet);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* clipboard may be blocked in insecure contexts */
+    }
+  };
+
+  const handlePick = (idx: number) => {
+    setPicked(idx);
+    if (idx === lesson.quiz.correctIndex) {
+      onPassQuiz();
+    }
+  };
+
+  return (
+    <section className="detail-card" aria-label="Lesson reference">
+      <div className="tabs-bar" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'code'}
+          className={`tab-btn ${tab === 'code' ? 'is-active' : ''}`}
+          onClick={() => setTab('code')}
+        >
+          <Code2 size={14} /> Python Pattern
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'takeaways'}
+          className={`tab-btn ${tab === 'takeaways' ? 'is-active' : ''}`}
+          onClick={() => setTab('takeaways')}
+        >
+          <Sparkles size={14} /> Key Takeaways
+        </button>
+
+        {lesson.comparison && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'compare'}
+            className={`tab-btn ${tab === 'compare' ? 'is-active' : ''}`}
+            onClick={() => setTab('compare')}
+          >
+            <Table2 size={14} /> Compare
+          </button>
+        )}
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'quiz'}
+          className={`tab-btn ${tab === 'quiz' ? 'is-active' : ''}`}
+          onClick={() => setTab('quiz')}
+        >
+          <HelpCircle size={14} /> Quick Check
+          {isCompleted && <Check size={13} color="var(--ok-ink)" />}
+        </button>
+      </div>
+
+      <div className="tab-body">
+        {tab === 'code' && (
+          <div>
+            <div className="code-wrap">
+              <div className="code-header">
+                <span>{lesson.code.filename}</span>
+                <button type="button" className="copy-btn" onClick={handleCopy}>
+                  {copied ? <Check size={12} /> : <Copy size={12} />}
+                  {copied ? 'Copied' : 'Copy'}
+                </button>
+              </div>
+              <pre className="code-pre">
+                <code>{lesson.code.snippet}</code>
+              </pre>
+            </div>
+            {lesson.code.note && <p className="code-note">{lesson.code.note}</p>}
+          </div>
+        )}
+
+        {tab === 'takeaways' && (
+          <ul className="takeaways">
+            {lesson.keyTakeaways.map((point, idx) => (
+              <li key={idx} className="takeaway-item">
+                <span className="takeaway-bullet">{idx + 1}</span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {tab === 'compare' && lesson.comparison && (
+          <div className="compare-table-wrap">
+            <table className="compare-table">
+              <thead>
+                <tr>
+                  {lesson.comparison.headers.filter(Boolean).map((h, i) => (
+                    <th key={i}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {lesson.comparison.rows.map((row, rIdx) => (
+                  <tr key={rIdx}>
+                    {row.filter((c): c is string => c !== undefined).map((cell, cIdx) => (
+                      <td key={cIdx}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {tab === 'quiz' && (
+          <div>
+            <p className="quiz-question">{lesson.quiz.question}</p>
+            <div className="quiz-options">
+              {lesson.quiz.options.map((opt, idx) => {
+                const isSelected = picked === idx;
+                const isCorrect = idx === lesson.quiz.correctIndex;
+                let cls = 'quiz-option';
+                if (picked !== null) {
+                  if (isCorrect) cls += ' is-correct';
+                  else if (isSelected) cls += ' is-wrong';
+                }
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    className={cls}
+                    onClick={() => handlePick(idx)}
+                  >
+                    <span
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: 11,
+                        fontWeight: 700,
+                        opacity: 0.7,
+                      }}
+                    >
+                      {String.fromCharCode(65 + idx)}.
+                    </span>
+                    <span>{opt}</span>
+                  </button>
+                );
+              })}
+            </div>
+            {picked !== null && (
+              <div className="quiz-feedback">
+                <strong>
+                  {picked === lesson.quiz.correctIndex ? 'Correct — lesson marked complete. ' : 'Not quite. '}
+                </strong>
+                {lesson.quiz.explanation}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
