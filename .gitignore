@@ -22,7 +22,10 @@ chroma_db/
 Thumbs.db
 
 
+# Course Webapp (course_repo)
 node_modules/
 dist/
 .vercel/
+.vite/
+course_repo/runner/.lab_env/
 *.local

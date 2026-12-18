@@ -307,6 +307,138 @@ app = g.compile(checkpointer=MemorySaver())`,
         correctIndex: 0,
         explanation: 'Conditional routing isolates high-risk releases, interrupt() pauses before deploy_prod, and the checkpointer persists state until Command(resume=...).',
       },
+      lab: {
+        title: 'Interactive Deploy-Approval Lab',
+        description:
+          'Run each section step by step like a notebook. Works offline in Preview Mode, or connect the local uv runner to execute real Python and LangGraph on your machine.',
+        filename: 'deploy_capstone.py',
+        uvPackages: ['langgraph', 'pydantic', 'python-dotenv'],
+        envVars: [
+          {
+            key: 'GROQ_API_KEY',
+            placeholder: 'gsk_... (optional)',
+            hint: 'Optional: only needed if you extend nodes with live LLM calls.',
+          },
+          {
+            key: 'LANGSMITH_API_KEY',
+            placeholder: 'lsv2_... (optional)',
+            hint: 'Optional: enables LangSmith trace logging when running locally.',
+          },
+          {
+            key: 'DEPLOY_TARGET_SERVICE',
+            placeholder: 'payments-api',
+            hint: 'Service name tested by the capstone graph (default: payments-api).',
+          },
+        ],
+        cells: [
+          {
+            id: 'cell-1-state',
+            title: '1. Define Typed State & Reducer',
+            explanation:
+              'Start with a Pydantic BaseModel schema. checks uses Annotated[list[str], operator.add] so parallel security and load-test nodes append safely instead of colliding.',
+            code: `import operator
+import os
+from typing import Annotated, Literal
+from pydantic import BaseModel
+from langgraph.checkpoint.memory import MemorySaver
+from langgraph.graph import StateGraph, START, END
+from langgraph.types import Command, interrupt
+
+class ReleaseState(BaseModel):
+    service: str
+    checks: Annotated[list[str], operator.add] = []
+    risk: Literal["low", "high"] = "low"
+    approved: bool = False
+    deployed: bool = False
+    status: str = "pending"
+
+service_name = os.getenv("DEPLOY_TARGET_SERVICE") or "payments-api"
+print("Schema ready for:", service_name)`,
+            simulatedOutput: 'Schema ready for: payments-api',
+          },
+          {
+            id: 'cell-2-parallel',
+            title: '2. Parallel Check Nodes (Fan-Out)',
+            explanation:
+              'Each check returns a partial patch with its own list item. Because both run in the same superstep, the operator.add reducer merges them into checks[] automatically.',
+            code: `def sec_scan(state: ReleaseState) -> dict:
+    print(f"[sec_scan] scanning {state.service}...")
+    return {"checks": ["sec:0-vulns"]}
+
+def load_test(state: ReleaseState) -> dict:
+    print(f"[load_test] testing {state.service}...")
+    return {"checks": ["load:p95-42ms"]}
+
+def score_risk(state: ReleaseState) -> dict:
+    high_risk = any(k in state.service for k in ("pay", "auth", "billing"))
+    risk = "high" if high_risk else "low"
+    print(f"[score_risk] checks={state.checks} -> risk={risk}")
+    return {"risk": risk}`,
+            simulatedOutput: 'Defined nodes: sec_scan, load_test, score_risk',
+          },
+          {
+            id: 'cell-3-hitl',
+            title: '3. HITL Gate, Deploy & Router',
+            explanation:
+              'sre_approve freezes execution with interrupt() before any production mutation runs. route_risk sends high-risk services through the gate and low-risk ones straight to deploy_prod.',
+            code: `def sre_approve(state: ReleaseState) -> dict:
+    decision = interrupt(f"Approve prod rollout for {state.service}?")
+    return {"approved": str(decision).lower() in ("yes", "y", "approve")}
+
+def deploy_prod(state: ReleaseState) -> dict:
+    if state.risk == "high" and not state.approved:
+        print("[abort] release rejected by SRE")
+        return {"deployed": False, "status": "aborted"}
+    print(f"[deploy_prod] rolling out {state.service}")
+    return {"deployed": True, "status": "healthy"}
+
+def route_risk(state: ReleaseState) -> str:
+    return "sre_approve" if state.risk == "high" else "deploy_prod"`,
+            simulatedOutput: 'Defined HITL gate & conditional router',
+          },
+          {
+            id: 'cell-4-compile',
+            title: '4. Wire StateGraph & Pause at interrupt()',
+            explanation:
+              'Compile the graph with MemorySaver() so checkpoints persist per thread_id. Running invoke() fans out both checks, merges results, and pauses right at sre_approve.',
+            code: `builder = StateGraph(ReleaseState)
+builder.add_node("sec_scan", sec_scan)
+builder.add_node("load_test", load_test)
+builder.add_node("score_risk", score_risk)
+builder.add_node("sre_approve", sre_approve)
+builder.add_node("deploy_prod", deploy_prod)
+
+builder.add_edge(START, "sec_scan")
+builder.add_edge(START, "load_test")
+builder.add_edge(["sec_scan", "load_test"], "score_risk")
+builder.add_conditional_edges("score_risk", route_risk)
+builder.add_edge("sre_approve", "deploy_prod")
+builder.add_edge("deploy_prod", END)
+
+app = builder.compile(checkpointer=MemorySaver())
+cfg = {"configurable": {"thread_id": "release-42"}}
+paused = app.invoke({"service": service_name}, config=cfg)
+print("Paused interrupt:", paused.get("__interrupt__"))`,
+            simulatedOutput: `[sec_scan] scanning payments-api...
+[load_test] testing payments-api...
+[score_risk] checks=['sec:0-vulns', 'load:p95-42ms'] -> risk=high
+Paused interrupt: [Interrupt(value='Approve prod rollout for payments-api?')]`,
+          },
+          {
+            id: 'cell-5-resume',
+            title: '5. Resume with Command(resume=decision)',
+            explanation:
+              'Choose Approve or Reject below to send Command(resume=...) back into the exact same thread_id. Notice how no check re-runs—LangGraph resumes straight from the checkpoint.',
+            isHitl: true,
+            hitlPrompt: 'Approve prod rollout for payments-api?',
+            code: `decision = os.getenv("HITL_DECISION", "yes")
+final_state = app.invoke(Command(resume=decision), config=cfg)
+print("Final state:", final_state)`,
+            simulatedOutput: `[deploy_prod] rolling out payments-api
+Final state: {'service': 'payments-api', 'checks': ['sec:0-vulns', 'load:p95-42ms'], 'risk': 'high', 'approved': True, 'deployed': True, 'status': 'healthy'}`,
+          },
+        ],
+      },
     },
   ],
 };

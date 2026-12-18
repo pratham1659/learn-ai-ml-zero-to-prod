@@ -37,6 +37,16 @@ npm run build
 npm run preview
 ```
 
+## Optional Local `uv` Runner (for Capstone Lab Execution)
+
+The **Run Lab** tab works offline in Preview Mode on Vercel. To execute real Python and LangGraph cells locally with your own env vars and `uv`:
+
+```bash
+uv run course_repo/runner/local_runner.py
+```
+
+Runs strictly on `http://127.0.0.1:8765` (stdlib only, API keys stay in memory and are never written to disk).
+
 ## Deploy to Vercel (from this monorepo)
 
 1. Import this GitHub repository in Vercel.

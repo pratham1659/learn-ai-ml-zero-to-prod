@@ -1,8 +1,10 @@
-import { Check, Code2, Copy, HelpCircle, Sparkles, Table2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Check, Code2, Copy, HelpCircle, Play, Sparkles, Table2 } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Lesson } from '../types/course';
+import { tokenizePython } from '../utils/highlightPython';
+import { CapstoneLab } from './CapstoneLab';
 
-type TabId = 'takeaways' | 'code' | 'compare' | 'quiz';
+type TabId = 'takeaways' | 'code' | 'compare' | 'quiz' | 'lab';
 
 interface LessonPanelProps {
   lesson: Lesson;
@@ -14,12 +16,13 @@ export function LessonPanel({ lesson, isCompleted, onPassQuiz }: LessonPanelProp
   const [tab, setTab] = useState<TabId>('code');
   const [copied, setCopied] = useState(false);
   const [picked, setPicked] = useState<number | null>(null);
+  const codeTokens = useMemo(() => tokenizePython(lesson.code.snippet), [lesson.code.snippet]);
 
   useEffect(() => {
     setPicked(null);
     setCopied(false);
-    setTab('code');
-  }, [lesson.id]);
+    setTab(lesson.lab ? 'lab' : 'code');
+  }, [lesson.id, lesson.lab]);
 
   const handleCopy = async () => {
     try {
@@ -41,6 +44,18 @@ export function LessonPanel({ lesson, isCompleted, onPassQuiz }: LessonPanelProp
   return (
     <section className="detail-card" aria-label="Lesson reference">
       <div className="tabs-bar" role="tablist">
+        {lesson.lab && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'lab'}
+            className={`tab-btn ${tab === 'lab' ? 'is-active' : ''}`}
+            onClick={() => setTab('lab')}
+          >
+            <Play size={14} /> Run Lab
+          </button>
+        )}
+
         <button
           type="button"
           role="tab"
@@ -86,6 +101,8 @@ export function LessonPanel({ lesson, isCompleted, onPassQuiz }: LessonPanelProp
       </div>
 
       <div className="tab-body">
+        {tab === 'lab' && lesson.lab && <CapstoneLab lab={lesson.lab} />}
+
         {tab === 'code' && (
           <div>
             <div className="code-wrap">
@@ -97,7 +114,17 @@ export function LessonPanel({ lesson, isCompleted, onPassQuiz }: LessonPanelProp
                 </button>
               </div>
               <pre className="code-pre">
-                <code>{lesson.code.snippet}</code>
+                <code>
+                  {codeTokens.map((tok, i) =>
+                    tok.type === 'plain' ? (
+                      tok.text
+                    ) : (
+                      <span key={i} className={`tok-${tok.type}`}>
+                        {tok.text}
+                      </span>
+                    )
+                  )}
+                </code>
               </pre>
             </div>
             {lesson.code.note && <p className="code-note">{lesson.code.note}</p>}
