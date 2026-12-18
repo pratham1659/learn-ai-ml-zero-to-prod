@@ -1,10 +1,15 @@
 """Iterative Tool-Calling LangGraph: LinkedIn Writer + Tavily Search + Reviewer Loop.
 
-Flow:
-    START -> writer --(tool_calls?)--> tools -------> reviewer
-                    --(no tools?)----> extract_draft -> reviewer
-    reviewer --(approved or max 3 attempts)--> END
-             --(rejected)--------------------> writer
+Problem Statement:
+    So I want to post high-quality LinkedIn content, but a single LLM draft is
+    often generic or outdated. I will build a loop where a Writer searches the
+    web when needed and a strict Reviewer critiques until the post is ready.
+
+Ideation:
+    Topic ──> Writer Node ──(tool_calls?)──> Tavily Search ──> Reviewer Node
+    [START]       ▲                                                │
+                  └──────────────(rejected, attempt < 3)───────────┘
+                                                                   └──(approved)──> [END]
 
 How to Run:
     source venv/bin/activate

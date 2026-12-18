@@ -1,9 +1,14 @@
 """Human-in-the-Loop (HITL) LangGraph: LinkedIn Writer + Interrupt Approval Gate.
 
-Flow:
-    START -> writer -> human_review (interrupt) --(approved / max 3)--> END
-                ▲                 │
-                └───(feedback)────┘
+Problem Statement:
+    So I want AI to draft my LinkedIn posts, but I do not want it to publish
+    without my approval. I will pause the graph before finishing so I can
+    review the draft and either approve it or send feedback for a rewrite.
+
+Ideation:
+    Topic ──> Writer Node ──> Human Review [interrupt()] ──(approved / max 3)──> [END]
+    [START]       ▲                     │
+                  └─────(feedback)──────┘
 
 How to Run:
     source venv/bin/activate

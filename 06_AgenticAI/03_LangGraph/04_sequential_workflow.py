@@ -1,7 +1,14 @@
 """Sequential LangGraph Pipeline: Copyeditor -> Scriptwriter -> Hinglish Translator.
 
-Flow:
-    START -> editor -> scriptwriter -> translator -> END
+Problem Statement:
+    So I am a content creator and I write scripts, but the raw script is not as
+    good as I want, so I will create a multi-stage content pipeline to generate
+    a good script.
+
+Ideation:
+    Raw Data ──> Editor Node ──> Scriptwriter Node ──> Hinglish Node ──> Output
+    [START]      (Cleans up      (Formats into an      (Converts it      [END]
+                  grammar)        engaging script)      into Hinglish)
 
 How to Run:
     source venv/bin/activate
