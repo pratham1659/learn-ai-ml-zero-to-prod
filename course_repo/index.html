@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Learn AI/ML — Interactive Courses (v1.0)</title>
+    <meta
+      name="description"
+      content="Learn AI/ML interactively with animated step-by-step diagrams. Live courses: Generative AI and Agentic AI (LangGraph). Coming soon: Python & DSA, Data Science, Machine Learning, and Deep Learning."
+    />
+    <meta name="theme-color" content="#f7f1e8" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f7f1e8'/%3E%3Cpath d='M10 10 L22 10 L16 23 Z' fill='none' stroke='%231d1b18' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='10' cy='10' r='3.6' fill='%23d97757' stroke='%231d1b18' stroke-width='1.8'/%3E%3Ccircle cx='22' cy='10' r='3.6' fill='%23cfe3b2' stroke='%231d1b18' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='23' r='3.6' fill='%23e3daf3' stroke='%231d1b18' stroke-width='1.8'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        var t = JSON.parse(localStorage.getItem('lgc:theme'));
+        if (t === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#141413');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

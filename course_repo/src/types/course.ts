@@ -1,0 +1,129 @@
+export type NodeTone =
+  | 'sage'
+  | 'lavender'
+  | 'sky'
+  | 'amber'
+  | 'coral'
+  | 'mint'
+  | 'stone'
+  | 'accent';
+
+export type NodeKind = 'terminal' | 'node' | 'router' | 'tool' | 'human' | 'store' | 'subgraph';
+
+export interface DiagramNode {
+  id: string;
+  label: string;
+  sublabel?: string;
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  tone: NodeTone;
+  kind?: NodeKind;
+}
+
+export interface DiagramEdge {
+  id: string;
+  from: string;
+  to: string;
+  label?: string;
+  dashed?: boolean;
+  /** Optional quadratic/cubic control offset to curve parallel or loop edges */
+  curve?: number;
+  /** For self-loops or loop-back routing below/above */
+  route?: 'auto' | 'loop-top' | 'loop-bottom' | 'elbow-h' | 'elbow-v';
+  /** Custom label shift */
+  labelOffsetX?: number;
+  labelOffsetY?: number;
+}
+
+export interface DiagramPacket {
+  edgeId: string;
+  label: string;
+  tone?: NodeTone;
+}
+
+export interface DiagramStep {
+  title: string;
+  caption: string;
+  activeNodes: string[];
+  visitedNodes?: string[];
+  activeEdges?: string[];
+  pausedNode?: string;
+  packet?: DiagramPacket;
+  /** Optional parallel packets shown together */
+  packets?: DiagramPacket[];
+  /** Snapshot of the LangGraph State at this step */
+  state: Record<string, unknown>;
+  /** Top-level keys added or updated at this step */
+  changedKeys?: string[];
+  /** Optional small badge shown in the top-right of the stage */
+  badge?: string;
+}
+
+export interface ComparisonTable {
+  headers: string[];
+  rows: string[][];
+}
+
+export interface QuizQuestion {
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+export interface Lesson {
+  id: string;
+  moduleId: string;
+  order: number;
+  title: string;
+  shortTitle: string;
+  duration: string;
+  tagline: string;
+  analogy: {
+    title: string;
+    body: string;
+  };
+  keyTakeaways: string[];
+  /** SVG diagram coordinate space (default 760x360) */
+  viewBox?: [number, number];
+  nodes: DiagramNode[];
+  edges: DiagramEdge[];
+  steps: DiagramStep[];
+  code: {
+    filename: string;
+    snippet: string;
+    note?: string;
+  };
+  comparison?: ComparisonTable;
+  quiz: QuizQuestion;
+  sourceRef?: string;
+}
+
+export interface Module {
+  id: string;
+  order: number;
+  title: string;
+  shortTitle: string;
+  description: string;
+  tone: NodeTone;
+  lessons: Lesson[];
+}
+
+export type CourseStatus = 'live' | 'coming-soon';
+
+export interface Course {
+  id: string;
+  order: number;
+  folderName: string;
+  title: string;
+  shortTitle: string;
+  description: string;
+  tone: NodeTone;
+  status: CourseStatus;
+  version: string;
+  /** Shown on coming-soon cards so users see the upcoming folder sections */
+  plannedSections?: string[];
+  modules: Module[];
+}
