@@ -73,6 +73,34 @@ export interface QuizQuestion {
   explanation: string;
 }
 
+export interface LabEnvVar {
+  key: string;
+  placeholder: string;
+  hint: string;
+  required?: boolean;
+}
+
+export interface LabCell {
+  id: string;
+  title: string;
+  explanation: string;
+  code: string;
+  /** Output shown in Preview Mode when local uv runner is not started */
+  simulatedOutput: string;
+  /** Marks the cell that pauses for human input (shows Approve / Reject UI) */
+  isHitl?: boolean;
+  hitlPrompt?: string;
+}
+
+export interface LessonLab {
+  title: string;
+  description: string;
+  filename: string;
+  uvPackages: string[];
+  envVars: LabEnvVar[];
+  cells: LabCell[];
+}
+
 export interface Lesson {
   id: string;
   moduleId: string;
@@ -98,6 +126,7 @@ export interface Lesson {
   };
   comparison?: ComparisonTable;
   quiz: QuizQuestion;
+  lab?: LessonLab;
   sourceRef?: string;
 }
 
