@@ -4,14 +4,23 @@ Visual, step-by-step interactive courses organized to mirror the repository fold
 
 ## Courses (`v1.0`)
 
-| # | Folder | Course | Status | Content |
+| Track | Course | Level | Status | Content |
 | --- | --- | --- | --- | --- |
-| 01 | `01_PythonTutorial` | **Python & DSA** | Coming Soon | Basic Python, DSA Patterns & Sorting, Advance Python & OOP |
-| 02 | `02_DataScience` | **Data Science** | Coming Soon | Statistics & Probability, NumPy, Visualization, Pandas |
-| 03 | `03_MachineLearning` | **Machine Learning** | Coming Soon | Foundations & EDA, Supervised Algorithms, End-to-End Models |
-| 04 | `04_DeepLearning` | **Deep Learning** | Coming Soon | Perceptrons & MLPs, Backpropagation, CNNs & Sequences |
-| 05 | `05_GenerativeAI` | **Generative AI** | **Live · v1.0** | 6 modules · 12 interactive lessons |
-| 06 | `06_AgenticAI` | **Agentic AI** | **Live · v1.0** | 7 modules · 21 interactive LangGraph lessons |
+| 1 | **Python & DSA** | Beginner | Coming Soon | Basic Python, DSA Patterns & Sorting, Advance Python & OOP |
+| 2 | **SQL & Databases** | Beginner | Coming Soon | Joins & Indexing, Postgres & Transactions, Redis & Vector Stores |
+| 3 | **FastAPI** | Beginner | Coming Soon | Routing & Pydantic, Async & Dependencies, Auth, Testing & Deploy |
+| 4 | **Cloud & Containers** | Intermediate | Coming Soon | Docker & Images, Kubernetes & Helm, GitHub Actions & GPUs |
+| 5 | **System Design** | Intermediate | Coming Soon | Core Scaling & LB, Caching, Queues & Sharding, Distributed Architectures |
+| 6 | **Math for AI/ML** | Beginner | Coming Soon | Linear Algebra & Matrices, Calculus & Gradients, Optimization Basics |
+| 7 | **Data Science** | Beginner | Coming Soon | Statistics & Probability, NumPy, Visualization, Pandas |
+| 8 | **Machine Learning** | Intermediate | Coming Soon | Foundations & EDA, Supervised Algorithms, End-to-End Models |
+| 9 | **Deep Learning** | Intermediate | Coming Soon | Perceptrons & MLPs, Backpropagation, CNNs & Sequences |
+| 10 | **Computer Vision & Multimodal** | Intermediate | Coming Soon | Image Models & CNNs, Vision-Language Models, Audio & Video Pipelines |
+| 11 | **Generative AI** | Intermediate | **Live · v1.0** | 6 modules · 12 interactive lessons |
+| 12 | **Fine-Tuning & Serving** | Advanced | Coming Soon | LoRA & QLoRA, SFT & DPO Alignment, Quantization & vLLM |
+| 13 | **Agentic AI** | Advanced | **Live · v1.0** | 7 modules · 21 interactive LangGraph lessons |
+| 14 | **MLOps & LLMOps** | Advanced | Coming Soon | Evals & Guardrails, Tracing & Observability, Cost, Latency & Rollouts |
+| 15 | **Forward Deployed Engineer** | Final | Coming Soon | Discovery & Scoping, Rapid AI Prototyping, Integrations & Rollout |
 
 ## Local Development
 

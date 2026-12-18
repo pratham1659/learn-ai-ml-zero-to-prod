@@ -1,5 +1,5 @@
-import { Heart, Terminal } from 'lucide-react';
-import { APP_VERSION } from '../data/courses';
+import { Calendar, Heart, Terminal } from 'lucide-react';
+import { APP_VERSION, LAST_UPDATED } from '../data/courses';
 
 export function Footer() {
   return (
@@ -8,6 +8,10 @@ export function Footer() {
         <Terminal size={13} className="hub-footer__icon" aria-hidden="true" />
         <strong>Learn AI/ML</strong>
         <span className="version-tag">{APP_VERSION}</span>
+        <span className="hub-footer__meta">
+          <Calendar size={11} aria-hidden="true" />
+          Last updated: {LAST_UPDATED}
+        </span>
       </span>
 
       <span className="hub-footer__credit">

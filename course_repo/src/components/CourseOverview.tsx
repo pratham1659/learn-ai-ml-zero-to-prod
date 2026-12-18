@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Award, Check } from 'lucide-react';
 import type { Course } from '../types/course';
 import { Footer } from './Footer';
 
@@ -36,6 +36,10 @@ export function CourseOverview({
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginBottom: 12 }}>
           <span className={`module-badge tone-${course.tone}`}>
             Track {course.order}
+          </span>
+          <span className={`level-badge level-badge--${course.difficulty.toLowerCase()}`}>
+            {course.difficulty === 'Final' && <Award size={10} aria-hidden="true" />}
+            {course.difficulty}
           </span>
           <span className="status-badge status-badge--live">Live · {course.version}</span>
           <span className="roadmap__meta">

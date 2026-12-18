@@ -10,7 +10,7 @@ import { Sidebar } from './components/Sidebar';
 import { StateInspector } from './components/StateInspector';
 import { StepControls } from './components/StepControls';
 import { TopBar } from './components/TopBar';
-import { ALL_COURSE_LESSONS, COURSES, LIVE_COURSES } from './data/courses';
+import { ALL_COURSE_LESSONS, APP_VERSION, COURSES, LIVE_COURSES } from './data/courses';
 import { useProgress } from './hooks/useProgress';
 
 export function App() {
@@ -20,10 +20,17 @@ export function App() {
     setLastLessonId,
     markComplete,
     toggleComplete,
+    exportProgress,
+    importProgress,
     resetProgress,
     theme,
     toggleTheme,
   } = useProgress();
+
+  const validLessonIds = useMemo(
+    () => new Set(ALL_COURSE_LESSONS.map((x) => x.lesson.id)),
+    []
+  );
 
   const [mode, setMode] = useState<'hub' | 'course' | 'lesson'>('hub');
   const [activeCourseId, setActiveCourseId] = useState<string>(LIVE_COURSES[0].id);
@@ -170,6 +177,8 @@ export function App() {
           lastLessonId={lastLessonId}
           onSelectCourse={openCourse}
           onContinueLast={() => selectLesson(lastLessonId ?? ALL_COURSE_LESSONS[0].lesson.id)}
+          onExportProgress={() => exportProgress(APP_VERSION)}
+          onImportProgress={(text) => importProgress(text, validLessonIds)}
           onResetProgress={resetProgress}
         />
       )}

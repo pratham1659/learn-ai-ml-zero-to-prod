@@ -112,6 +112,7 @@ export interface Module {
 }
 
 export type CourseStatus = 'live' | 'coming-soon';
+export type DifficultyLevel = 'Beginner' | 'Intermediate' | 'Advanced' | 'Final';
 
 export interface Course {
   id: string;
@@ -122,6 +123,7 @@ export interface Course {
   description: string;
   tone: NodeTone;
   status: CourseStatus;
+  difficulty: DifficultyLevel;
   version: string;
   /** Shown on coming-soon cards so users see the upcoming folder sections */
   plannedSections?: string[];

@@ -1,7 +1,9 @@
-import { ArrowRight, Check, Clock, Play, RotateCcw } from 'lucide-react';
+import { Archive, ArrowRight, Award, Check, Clock, Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { APP_VERSION } from '../data/courses';
+import type { ImportResult } from '../hooks/useProgress';
 import type { Course, DiagramEdge, DiagramNode, DiagramStep } from '../types/course';
+import { BackupDialog } from './BackupDialog';
 import { DiagramStage } from './DiagramStage';
 import { Footer } from './Footer';
 
@@ -11,6 +13,8 @@ interface LandingHeroProps {
   lastLessonId: string | null;
   onSelectCourse: (courseId: string) => void;
   onContinueLast: () => void;
+  onExportProgress: () => void;
+  onImportProgress: (jsonText: string) => ImportResult;
   onResetProgress: () => void;
 }
 
@@ -65,9 +69,12 @@ export function LandingHero({
   lastLessonId,
   onSelectCourse,
   onContinueLast,
+  onExportProgress,
+  onImportProgress,
   onResetProgress,
 }: LandingHeroProps) {
   const [previewStep, setPreviewStep] = useState(0);
+  const [backupOpen, setBackupOpen] = useState(false);
   const doneSet = new Set(completedIds);
 
   const liveCourses = courses.filter((c) => c.status === 'live');
@@ -121,17 +128,15 @@ export function LandingHero({
               Open Agentic AI
             </button>
 
-            {completedIds.length > 0 && (
-              <button
-                type="button"
-                className="btn-secondary"
-                style={{ height: 42 }}
-                onClick={onResetProgress}
-                title="Reset saved progress"
-              >
-                <RotateCcw size={14} /> Reset
-              </button>
-            )}
+            <button
+              type="button"
+              className="btn-secondary"
+              style={{ height: 42 }}
+              onClick={() => setBackupOpen(true)}
+              title="Export or import progress backup"
+            >
+              <Archive size={14} /> Backup
+            </button>
           </div>
 
           <div className="hero__stats">
@@ -204,9 +209,15 @@ export function LandingHero({
                 className={`module-card ${isLive ? 'course-card--live' : 'course-card--soon'}`}
               >
                 <div className="module-card__top">
-                  <span className={`module-badge tone-${course.tone}`}>
-                    Track {course.order}
-                  </span>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                    <span className={`module-badge tone-${course.tone}`}>
+                      Track {course.order}
+                    </span>
+                    <span className={`level-badge level-badge--${course.difficulty.toLowerCase()}`}>
+                      {course.difficulty === 'Final' && <Award size={10} aria-hidden="true" />}
+                      {course.difficulty}
+                    </span>
+                  </div>
                   {isLive ? (
                     <span className="status-badge status-badge--live">Live · {course.version}</span>
                   ) : (
@@ -284,6 +295,15 @@ export function LandingHero({
       </section>
 
       <Footer />
+
+      <BackupDialog
+        open={backupOpen}
+        completedCount={completedIds.length}
+        onClose={() => setBackupOpen(false)}
+        onExport={onExportProgress}
+        onImport={onImportProgress}
+        onReset={onResetProgress}
+      />
     </main>
   );
 }
