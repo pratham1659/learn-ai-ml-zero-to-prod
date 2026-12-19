@@ -1,4 +1,4 @@
-"""Conditional RAG College Assistant (Streamlit UI).
+"""Conditional RAG College Assistant (CLI with Rich Console, Markdown & Persistent ChromaDB).
 
 Problem Statement:
     So let's say there are 3 branches in our college: BCA, BBA, and B.Com.
@@ -19,55 +19,76 @@ Ideation:
 
 How to Run:
     source venv/bin/activate
-    streamlit run 06_AgenticAI/projects/05_college_rag_assistant/app.py
+    python 06_AgenticAI/projects/05_college_rag_assistant/app.py
 """
 
+import logging
 import os
+import warnings
 from typing import Annotated, TypedDict
 
-import streamlit as st
+warnings.filterwarnings("ignore", category=DeprecationWarning)
+os.environ["HF_HUB_DISABLE_PROGRESS_BARS"] = "1"
+os.environ["TRANSFORMERS_NO_ADVISORY_WARNINGS"] = "1"
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+os.environ["TQDM_DISABLE"] = "1"
+logging.getLogger("sentence_transformers").setLevel(logging.ERROR)
+logging.getLogger("transformers").setLevel(logging.ERROR)
+
 from dotenv import load_dotenv
+from langchain_chroma import Chroma
 from langchain_community.document_loaders import PyPDFLoader
-from langchain_community.vectorstores import FAISS
 from langchain_groq import ChatGroq
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
+from rich.console import Console
+from rich.markdown import Markdown
 
+# 1. Load environment variables and initialize Rich console
 load_dotenv()
-
-# 1. Page config
-st.set_page_config(
-    page_title="College Assistant",
-    page_icon="🎓",
-    layout="centered",
-)
+console = Console()
 
 
-# 2. Build and cache FAISS RAG retrievers + LLM
-@st.cache_resource(show_spinner="Loading knowledge base...")
+# 2. Load existing ChromaDB collections or build them once from PDFs
 def load_resources():
     embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
-
-    def build_retriver(pdf_path: str):
-        loader = PyPDFLoader(pdf_path)
-        document = loader.load()
-
-        splitter = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=100)
-        chunks = splitter.split_documents(document)
-        vectorstore = FAISS.from_documents(chunks, embeddings)
-        return vectorstore.as_retriever(search_kwargs={"k": 4})
-
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    acedemic_retriever = build_retriver(os.path.join(base_dir, "academics_handbook.pdf"))
-    fee_retriever = build_retriver(os.path.join(base_dir, "fee_structure.pdf"))
+    chroma_dir = os.path.join(base_dir, "chroma_db")
+
+    def build_retriever(pdf_path: str, collection_name: str):
+        vectorstore = Chroma(
+            collection_name=collection_name,
+            embedding_function=embeddings,
+            persist_directory=chroma_dir,
+        )
+        if vectorstore._collection.count() == 0:
+            loader = PyPDFLoader(pdf_path)
+            document = loader.load()
+            splitter = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=100)
+            chunks = splitter.split_documents(document)
+            vectorstore.add_documents(chunks)
+            status = f"created ({len(chunks)} chunks)"
+        else:
+            status = f"loaded existing ({vectorstore._collection.count()} chunks)"
+        return vectorstore.as_retriever(search_kwargs={"k": 4}), status
+
+    academic_retriever, academic_status = build_retriever(
+        os.path.join(base_dir, "academics_handbook.pdf"), "academics_handbook"
+    )
+    fee_retriever, fee_status = build_retriever(
+        os.path.join(base_dir, "fee_structure.pdf"), "fee_structure"
+    )
     llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.4)
 
-    return acedemic_retriever, fee_retriever, llm
+    return academic_retriever, fee_retriever, llm, academic_status, fee_status
 
 
-acedemic_retriever, fee_retriever, llm = load_resources()
+with console.status("[bold green]Loading chroma_db...", spinner="dots"):
+    academic_retriever, fee_retriever, llm, academic_status, fee_status = load_resources()
+
+console.print(f"[green]✓ chroma_db ready:[/green] academics={academic_status} | fee={fee_status}")
 
 
 # 3. Define shared State
@@ -110,7 +131,7 @@ def classifier_node(state: State) -> dict:
 def academic_rag_node(state: State) -> dict:
     """Retrieve relevant chunks from the academics handbook."""
     query = state["messages"][-1].content
-    docs = acedemic_retriever.invoke(query)
+    docs = academic_retriever.invoke(query)
     context = "\n\n".join([doc.page_content for doc in docs])
     return {"retrieved_context": context}
 
@@ -154,7 +175,7 @@ def response_node(state: State) -> dict:
     return {"messages": [("ai", response.content.strip())]}
 
 
-# 5. Define conditional router and compile cached StateGraph
+# 5. Define conditional router and compile StateGraph
 def route_query(state: State) -> str:
     if state["query_type"] == "academic":
         return "academic_rag"
@@ -163,134 +184,60 @@ def route_query(state: State) -> str:
     return "general"
 
 
-@st.cache_resource(show_spinner=False)
-def build_graph():
-    graph = StateGraph(State)
-    graph.add_node("classifier", classifier_node)
-    graph.add_node("academic_rag", academic_rag_node)
-    graph.add_node("fee_rag", fee_rag_node)
-    graph.add_node("general", general_node)
-    graph.add_node("response", response_node)
+graph = StateGraph(State)
+graph.add_node("classifier", classifier_node)
+graph.add_node("academic_rag", academic_rag_node)
+graph.add_node("fee_rag", fee_rag_node)
+graph.add_node("general", general_node)
+graph.add_node("response", response_node)
 
-    graph.add_edge(START, "classifier")
-    graph.add_conditional_edges("classifier", route_query)
-    graph.add_edge("academic_rag", "response")
-    graph.add_edge("fee_rag", "response")
-    graph.add_edge("general", "response")
-    graph.add_edge("response", END)
+graph.add_edge(START, "classifier")
+graph.add_conditional_edges("classifier", route_query)
+graph.add_edge("academic_rag", "response")
+graph.add_edge("fee_rag", "response")
+graph.add_edge("general", "response")
+graph.add_edge("response", END)
 
-    return graph.compile()
+app = graph.compile()
 
+# 6. Run the interactive terminal chat loop
+if __name__ == "__main__":
+    console.print("\n[bold cyan]College Assistant[/bold cyan] (type 'exit' or 'quit' to stop)\n")
+    console.print("Select your programme:")
+    console.print("  [bold]1.[/bold] BCA")
+    console.print("  [bold]2.[/bold] BBA")
+    console.print("  [bold]3.[/bold] B.Com (H)")
 
-app = build_graph()
+    choice = console.input("\n[bold]Enter 1, 2 or 3:[/bold] ").strip()
+    programme_map = {"1": "BCA", "2": "BBA", "3": "B.Com (H)"}
+    student_programme = programme_map.get(choice, "BCA")
 
-# 6. Streamlit UI styling and header
-st.markdown("""
-<style>
-.main-header {
-    text-align: center;
-    padding: 1rem 0 0.5rem 0;
-}
-.main-header h1 {
-    font-size: 2.2rem;
-    margin-bottom: 0.2rem;
-}
-.main-header p {
-    color: #888;
-    font-size: 0.95rem;
-}
-.stChatMessage {
-    border-radius: 12px;
-}
-div[data-testid="stChatInput"] {
-    border-radius: 12px;
-}
-.query-badge {
-    display: inline-block;
-    padding: 2px 10px;
-    border-radius: 999px;
-    font-size: 0.7rem;
-    font-weight: 600;
-    margin-bottom: 4px;
-}
-.badge-academic { background-color: #1f3a5f; color: #93c5fd; }
-.badge-fee { background-color: #4a3110; color: #fcd34d; }
-.badge-general { background-color: #1f4a2e; color: #86efac; }
-</style>
-""", unsafe_allow_html=True)
+    console.print(f"\n[green]✓ Set as {student_programme} student.[/green]\n")
 
-st.markdown("""
-<div class="main-header">
-    <h1>🎓 College Assistant</h1>
-    <p>Ask me about academics, fees, or anything else campus-related</p>
-</div>
-""", unsafe_allow_html=True)
+    badge_colors = {"academic": "blue", "fee": "yellow", "general": "green"}
+    lc_messages = []
 
-# 7. Sidebar programme selector and chat history
-with st.sidebar:
-    st.header("⚙️ Setup")
-    programme_map = {"BCA": "BCA", "BBA": "BBA", "B.Com (H)": "B.Com (H)"}
-    student_programme = st.selectbox("Select your programme", options=list(programme_map.keys()), index=0)
+    while True:
+        user_query = console.input("[bold cyan]You:[/bold cyan] ").strip()
+        if not user_query:
+            continue
+        if user_query.lower() in {"exit", "quit"}:
+            console.print("[dim]Goodbye![/dim]")
+            break
 
-    st.markdown("---")
-    st.caption(f"📌 Currently set as: **{student_programme}** student")
+        lc_messages.append(("human", user_query))
 
-    if st.button("🗑️ Clear Chat", use_container_width=True):
-        st.session_state.messages = []
-        st.session_state.lc_messages = []
-        st.rerun()
-
-    st.markdown("---")
-    st.caption("Routes queries to:")
-    st.caption("📘 Academic Handbook (RAG)")
-    st.caption("💰 Fee Structure (RAG)")
-    st.caption("💬 General Knowledge")
-
-if "messages" not in st.session_state:
-    st.session_state.messages = []
-if "lc_messages" not in st.session_state:
-    st.session_state.lc_messages = []
-
-for msg in st.session_state.messages:
-    avatar = "🧑‍🎓" if msg["role"] == "user" else "🎓"
-    with st.chat_message(msg["role"], avatar=avatar):
-        if msg["role"] == "assistant" and msg.get("query_type"):
-            badge_class = f"badge-{msg['query_type']}"
-            st.markdown(
-                f'<span class="query-badge {badge_class}">{msg["query_type"].upper()}</span>',
-                unsafe_allow_html=True,
-            )
-        st.markdown(msg["content"])
-
-user_query = st.chat_input("Type your question here...")
-
-if user_query:
-    st.session_state.messages.append({"role": "user", "content": user_query})
-    with st.chat_message("user", avatar="🧑‍🎓"):
-        st.markdown(user_query)
-
-    st.session_state.lc_messages.append(("human", user_query))
-
-    with st.chat_message("assistant", avatar="🎓"):
-        with st.spinner("Thinking..."):
+        with console.status("[bold green]Thinking...", spinner="dots"):
             result = app.invoke({
                 "programme": student_programme,
-                "messages": st.session_state.lc_messages,
+                "messages": lc_messages,
             })
 
-            ai_response = result["messages"][-1].content
-            query_type = result.get("query_type", "general")
+        lc_messages = result["messages"]
+        query_type = result.get("query_type", "general")
+        ai_response = result["messages"][-1].content
+        color = badge_colors.get(query_type, "white")
 
-            badge_class = f"badge-{query_type}"
-            st.markdown(
-                f'<span class="query-badge {badge_class}">{query_type.upper()}</span>',
-                unsafe_allow_html=True,
-            )
-            st.markdown(ai_response)
-
-    st.session_state.lc_messages = result["messages"]
-    st.session_state.messages.append({
-        "role": "assistant",
-        "content": ai_response,
-        "query_type": query_type,
-    })
+        console.print(f"\n[bold {color}][{query_type.upper()}][/bold {color}] [bold magenta]Assistant:[/bold magenta]")
+        console.print(Markdown(ai_response))
+        console.print()
