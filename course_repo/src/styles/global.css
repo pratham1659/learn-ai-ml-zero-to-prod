@@ -2459,26 +2459,39 @@ ol {
   padding: 10px 0;
 }
 
+.sql-code-pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+}
+
 .sql-line {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
-  padding: 1px 14px 1px 0;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: baseline;
+  padding: 2px 14px 2px 0;
   border-left: 3px solid transparent;
   transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.sql-code-pre.has-exec .sql-line:not(.is-active) {
+  opacity: 0.92;
 }
 
 .sql-line.is-active {
   background: var(--code-hl);
   border-left-color: var(--accent);
+  opacity: 1;
 }
 
 .sql-line-num {
   text-align: right;
-  padding-right: 10px;
+  padding-right: 12px;
   color: var(--code-muted);
-  opacity: 0.55;
+  opacity: 0.65;
   user-select: none;
-  font-size: 11px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 
 .sql-line.is-active .sql-line-num {
@@ -2539,7 +2552,7 @@ ol {
   gap: 10px;
   padding: 8px 11px;
   border-bottom: 1px solid var(--line-soft);
-  animation: pop-in 0.25s ease-out both;
+  animation: pop-in 0.55s ease-out both;
 }
 
 .sql-app-item:last-child {
@@ -2637,6 +2650,13 @@ ol {
   .wsq-row-cascade,
   .wsq-narrative-in,
   .wsq-tl-line-fill,
+  .wsq-exec-live-dot,
+  .wsq-wire-pill--req,
+  .wsq-wire-pill--res,
+  .wsq-wire-lane.is-req .wsq-wire-track,
+  .wsq-wire-lane.is-res .wsq-wire-track,
+  .wsq-mini-card,
+  .wsq-not-on-page,
   .wsq-tl-chip.is-playing .wsq-tl-num,
   .sql-row--new,
   .sql-row--scan td,
@@ -2672,7 +2692,7 @@ ol {
   min-height: 0;
   height: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 336px;
+  grid-template-columns: minmax(0, 1fr) 356px;
   gap: 12px;
   align-items: stretch;
 }
@@ -2798,10 +2818,36 @@ ol {
 .wsq-sql-side .code-pre {
   overflow-x: auto;
   overflow-y: auto;
-  min-height: 92px;
-  max-height: 220px;
+  min-height: 96px;
+  max-height: 174px;
+  font-size: 12px;
+  line-height: 1.64;
+  padding: 8px 0;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: rgba(235, 229, 217, 0.25) transparent;
+  scrollbar-color: rgba(235, 229, 217, 0.28) transparent;
+}
+
+.wsq-sql-side .code-pre::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.wsq-sql-side .code-pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.wsq-sql-side .code-pre::-webkit-scrollbar-thumb {
+  background: rgba(235, 229, 217, 0.24);
+  border-radius: 99px;
+}
+
+.wsq-sql-side .code-pre::-webkit-scrollbar-thumb:hover {
+  background: rgba(235, 229, 217, 0.42);
+}
+
+.wsq-sql-side .code-pre::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 .wsq-sql-side .wsq-exec-order {
@@ -2849,6 +2895,12 @@ ol {
   color: var(--muted);
 }
 
+.wsq-exec-idle {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--muted);
+}
+
 .wsq-exec-chip-wrap {
   display: inline-flex;
   align-items: center;
@@ -2867,6 +2919,49 @@ ol {
   color: var(--ink);
   font-size: 10.5px;
   font-weight: 600;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.wsq-exec-chip.is-executing {
+  background: var(--role-a-soft);
+  border-color: var(--accent);
+  color: var(--role-a-ink);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.wsq-exec-chip.is-done {
+  background: var(--ok-bg);
+  border-color: color-mix(in srgb, var(--ok-ink) 38%, transparent);
+  color: var(--ok-ink);
+}
+
+.wsq-exec-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--role-a-soft);
+  color: var(--role-a-ink);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.wsq-exec-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  animation: execPulse 1.3s ease-in-out infinite;
+}
+
+@keyframes execPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.75); opacity: 0.5; }
 }
 
 @media (max-width: 1080px) {
@@ -3006,12 +3101,6 @@ ol {
   border-radius: var(--radius-lg);
   border: 1.5px solid var(--line-strong);
   background-color: var(--surface);
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(rgba(31, 29, 26, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(31, 29, 26, 0.09) 1px, transparent 1px);
-  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -3021,7 +3110,21 @@ ol {
   box-shadow: var(--card-shadow);
 }
 
-:root[data-theme='dark'] .wsq-canvas {
+.wsq-grid-bg {
+  position: absolute;
+  inset: -120px;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(rgba(31, 29, 26, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 29, 26, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+}
+
+:root[data-theme='dark'] .wsq-grid-bg {
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
@@ -3075,6 +3178,8 @@ ol {
 .wsq-swatch--ink { background: var(--face); }
 
 .wsq-scene-clip {
+  position: relative;
+  z-index: 2;
   flex: 1;
   display: flex;
   align-items: center;
@@ -3087,7 +3192,154 @@ ol {
   width: 100%;
   max-width: 960px;
   transform-origin: center center;
-  transition: transform 0.12s ease-out;
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Overhead query/response wire pill connecting APP <-> DATABASE */
+.wsq-wire-lane {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 6% 16px;
+  pointer-events: none;
+}
+
+.wsq-wire-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--muted) 42%, transparent) 0 8px,
+    transparent 8px 16px
+  );
+  background-size: 16px 2px;
+}
+
+.wsq-wire-lane.is-req .wsq-wire-track {
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent) 65%, transparent) 0 8px,
+    transparent 8px 16px
+  );
+  animation: wireDashLeft 1.6s linear infinite;
+}
+
+.wsq-wire-lane.is-res .wsq-wire-track {
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--role-b) 65%, transparent) 0 8px,
+    transparent 8px 16px
+  );
+  animation: wireDashRight 1.6s linear infinite;
+}
+
+.wsq-wire-pill {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 3px;
+  border-radius: 999px;
+  background: #221f1c;
+  color: #f6f3ed;
+  border: 1px solid #35302b;
+  box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.16);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+  max-width: 100%;
+}
+
+.wsq-wire-pill--req {
+  will-change: transform, opacity;
+  animation: wireReqSlide 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.wsq-wire-pill--res {
+  background: var(--card);
+  color: var(--ink);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: 0 6px 14px -10px rgba(31, 29, 26, 0.28);
+  will-change: transform, opacity;
+  animation: wireResSlide 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.wsq-wire-pill__icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #fff;
+}
+
+.wsq-wire-pill--req .wsq-wire-pill__icon {
+  background: var(--accent);
+}
+
+.wsq-wire-pill--res .wsq-wire-pill__icon {
+  background: var(--role-b);
+}
+
+.wsq-wire-pill__text {
+  white-space: normal;
+  word-break: break-word;
+}
+
+@keyframes wireReqSlide {
+  from { opacity: 0; transform: translate3d(28px, 0, 0) scale(0.98); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes wireResSlide {
+  from { opacity: 0; transform: translate3d(-28px, 0, 0) scale(0.98); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes wireDashLeft {
+  from { background-position: 0 0; }
+  to   { background-position: -16px 0; }
+}
+
+@keyframes wireDashRight {
+  from { background-position: 0 0; }
+  to   { background-position: 16px 0; }
+}
+
+.wsq-not-on-page-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.wsq-not-on-page {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 12px -4px rgba(232, 113, 79, 0.55);
+  animation: narrativeSlide 0.25s ease-out both;
 }
 
 .wsq-canvas.is-dragging .wsq-scene {
@@ -3109,6 +3361,7 @@ ol {
   padding: 20px 12px 14px;
   background: color-mix(in srgb, var(--surface) 45%, transparent);
   min-height: 320px;
+  contain: layout style;
 }
 
 .wsq-slot-label {
@@ -3223,7 +3476,13 @@ ol {
 }
 
 .wsq-row-cascade {
-  animation: rowDealIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  animation: smoothGlideIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes smoothGlideIn {
+  from { opacity: 0; transform: translate3d(-8px, 4px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 .wsq-pipes-svg {
@@ -3265,7 +3524,7 @@ ol {
   inset: 0;
   background: var(--accent);
   transform-origin: left center;
-  animation: bar-grow 2.4s linear both;
+  animation: bar-grow 4.2s linear both;
 }
 
 .wsq-tl-chip.is-playing .wsq-tl-num {
@@ -3360,13 +3619,16 @@ ol {
 .wsq-row--dim { opacity: 0.34; transform: scale(0.985); }
 .wsq-row--dropped { opacity: 0.28; text-decoration: line-through; border-color: var(--err-ink); transform: translateX(-3px); }
 .wsq-row--new { background: var(--ok-bg); border-color: var(--ok-ink); animation: rowDealIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.wsq-row--scan { animation: scanSweep 0.65s ease-out both; }
+.wsq-row--scan {
+  will-change: transform, opacity;
+  animation: scanSweep 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
 .wsq-row--shake { background: var(--err-bg); border-color: var(--err-ink); animation: gh-shake 0.34s ease-in-out both; }
 
 @keyframes scanSweep {
-  0% { background: var(--row-idle); transform: translateX(0); }
-  35% { background: var(--role-c-soft); border-color: var(--role-c); transform: translateX(3px); }
-  100% { background: var(--row-idle); transform: translateX(0); }
+  0%   { opacity: 0.78; transform: translate3d(0, 0, 0); }
+  45%  { opacity: 1; transform: translate3d(3px, 0, 0); background: var(--role-a-soft); border-color: var(--accent); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 .wsq-empty-pill {
@@ -3492,7 +3754,8 @@ ol {
   border-radius: 8px;
   border: 1.4px solid var(--ink);
   background: var(--face);
-  animation: pop-in 0.25s ease-out both;
+  will-change: transform, opacity;
+  animation: smoothGlideIn 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .wsq-mini-avatar {
@@ -3539,6 +3802,7 @@ ol {
   position: absolute;
   bottom: 14px;
   left: 16px;
+  z-index: 4;
   font-family: var(--font-mono);
   font-size: 10.5px;
   color: var(--muted);

@@ -53,4 +53,4 @@ Rather than executing arbitrary raw SQL against a server (keeping `course_repo/`
 - **Controls**: `Prev` · `Play / Pause` · `Next` · `Replay` · clickable step dots.
 - **Shortcuts**: `←` previous step, `→` next step, `Space` play/pause/replay.
 - **Active SQL Line Sync**: clicking any step highlights the corresponding line range(s) in the SQL panel with `--code-hl` and a crisp terracotta left accent border (`border-left: 3px solid var(--accent)`).
-- **Copy-Only Standard** (per `course_repo/CLAUDE.md`): SQL blocks include a proper **Copy filename** pill (`.sql`) and **Copy** button; no backend database or in-browser server runner is required.
+- **Copy-Only Standard** (per `course_repo/AGENTS.md`): SQL blocks include a proper **Copy filename** pill (`.sql`) and **Copy** button; no backend database or in-browser server runner is required.
