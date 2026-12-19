@@ -3014,8 +3014,9 @@ ol {
 .collapsed-pill {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 5px 14px 5px 5px;
+  height: 34px;
+  gap: 8px;
+  padding: 0 13px 0 4px;
   border-radius: 999px;
   border: 1.5px solid var(--ink);
   background: var(--card);
@@ -3042,9 +3043,9 @@ ol {
 }
 
 .collapsed-pill__icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
   background: var(--ink);
   color: var(--paper);
   display: inline-flex;

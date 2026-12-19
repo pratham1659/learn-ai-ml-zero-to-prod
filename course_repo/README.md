@@ -7,7 +7,7 @@ Visual, step-by-step interactive courses organized to mirror the repository fold
 | Track | Course | Level | Status | Content |
 | --- | --- | --- | --- | --- |
 | 1 | **Python & DSA** | Beginner | Coming Soon | Basic Python, DSA Patterns & Sorting, Advance Python & OOP |
-| 2 | **SQL & Databases** | Beginner | **Live · v1.0** | 5 modules · 21 interactive animated SQL lessons |
+| 2 | **SQL & Databases** | Beginner | **Live · v1.0** | 9 modules · 37 interactive animated SQL lessons |
 | 3 | **FastAPI** | Beginner | Coming Soon | Routing & Pydantic, Async & Dependencies, Auth, Testing & Deploy |
 | 4 | **Cloud & Containers** | Intermediate | Coming Soon | Docker & Images, Kubernetes & Helm, GitHub Actions & GPUs |
 | 5 | **System Design** | Intermediate | Coming Soon | Core Scaling & LB, Caching, Queues & Sharding, Distributed Architectures |

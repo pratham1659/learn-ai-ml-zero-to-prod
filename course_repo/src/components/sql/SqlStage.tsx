@@ -43,11 +43,15 @@ interface SqlStageProps {
 }
 
 const EXEC_LINE_RULES: { label: string; re: RegExp }[] = [
-  { label: 'CREATE', re: /^CREATE\s+TABLE\b/ },
+  { label: 'BEGIN', re: /^BEGIN\b/ },
+  { label: 'EXPLAIN', re: /^EXPLAIN\b/ },
+  { label: 'WITH', re: /^WITH\b/ },
+  { label: 'CREATE', re: /^CREATE\s+(?:TABLE|INDEX)\b/ },
   { label: 'INSERT', re: /^INSERT\s+INTO\b/ },
   { label: 'VALUES', re: /^VALUES\b/ },
   { label: 'UPDATE', re: /^UPDATE\b/ },
   { label: 'DELETE', re: /^DELETE\s+FROM\b/ },
+  { label: 'LOCK', re: /^FOR\s+UPDATE\b/ },
   { label: 'ON CONFLICT', re: /^ON\s+CONFLICT\b/ },
   { label: 'SET', re: /^(?:DO\s+UPDATE\s+)?SET\b/ },
   { label: 'SELECT', re: /^SELECT\b/ },
@@ -59,9 +63,14 @@ const EXEC_LINE_RULES: { label: string; re: RegExp }[] = [
   { label: 'ORDER BY', re: /^ORDER\s+BY\b/ },
   { label: 'LIMIT', re: /^LIMIT\b/ },
   { label: 'RETURNING', re: /^RETURNING\b/ },
+  { label: 'COMMIT', re: /^COMMIT\b/ },
+  { label: 'ROLLBACK', re: /^ROLLBACK\b/ },
 ];
 
 const EXEC_PRIORITY = [
+  'BEGIN',
+  'EXPLAIN',
+  'WITH',
   'CREATE',
   'INSERT',
   'VALUES',
@@ -70,6 +79,7 @@ const EXEC_PRIORITY = [
   'FROM',
   'JOIN',
   'WHERE',
+  'LOCK',
   'GROUP BY',
   'HAVING',
   'ON CONFLICT',
@@ -78,6 +88,8 @@ const EXEC_PRIORITY = [
   'ORDER BY',
   'LIMIT',
   'RETURNING',
+  'COMMIT',
+  'ROLLBACK',
 ];
 
 function analyzeSqlExecution(lines: string[]) {

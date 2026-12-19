@@ -244,7 +244,7 @@ export function App() {
               aria-label="Expand sidebar"
             >
               <span className="collapsed-pill__icon" aria-hidden="true">
-                <PanelLeftOpen size={15} />
+                <PanelLeftOpen size={13} />
               </span>
               <span className="collapsed-pill__num">
                 {String(activeModule.order).padStart(2, '0')}
