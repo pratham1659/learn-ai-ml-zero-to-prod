@@ -7,17 +7,21 @@ import {
   Copy,
   Database,
   FileCode2,
+  Focus,
   Globe,
+  Lock,
   Maximize2,
   Minus,
+  PanelLeftOpen,
   Pause,
   Play,
   Plus,
   RefreshCw,
   RotateCcw,
   Table2,
+  Unlock,
 } from 'lucide-react';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { SqlCellValue, SqlStageData, SqlStageStep } from '../../types/sql';
 import { tokenizeSql } from '../../utils/highlightSql';
 
@@ -40,6 +44,7 @@ interface SqlStageProps {
   onResetSteps: () => void;
   onPrevLesson: () => void;
   onNextLesson: () => void;
+  onToggleSidebar?: () => void;
 }
 
 const EXEC_LINE_RULES: { label: string; re: RegExp }[] = [
@@ -180,13 +185,17 @@ export function SqlStage({
   onResetSteps,
   onPrevLesson,
   onNextLesson,
+  onToggleSidebar,
 }: SqlStageProps) {
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
+  const [locked, setLocked] = useState(true);
   const [copiedSql, setCopiedSql] = useState(false);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
+  const sceneClipRef = useRef<HTMLDivElement>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
   const dragStart = useRef<{ x: number; y: number; px: number; py: number; active: boolean; moved: boolean }>({
     x: 0,
     y: 0,
@@ -196,10 +205,10 @@ export function SqlStage({
     moved: false,
   });
 
-  // Smooth wheel / trackpad pinch zoom (non-passive so page doesn't scroll)
+  // Smooth wheel / trackpad pinch zoom (disabled when locked so page scrolls normally)
   useEffect(() => {
     const el = canvasRef.current;
-    if (!el) return;
+    if (!el || locked) return;
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       if (e.ctrlKey || Math.abs(e.deltaY) >= Math.abs(e.deltaX)) {
@@ -211,7 +220,7 @@ export function SqlStage({
     };
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
-  }, []);
+  }, [locked]);
 
   // Build normalized token matcher so clicking a row in ANY view spotlights it everywhere
   const toggleSpotlight = (label: string) => {
@@ -288,12 +297,20 @@ export function SqlStage({
     [execOrder, activeExecStages]
   );
 
-  // Scroll the first executing SQL line into view when stepping
+  // Scroll only the internal SQL code box so the active line stays visible
+  // without scrolling the whole page down (especially on mobile).
   useEffect(() => {
     const pre = sqlPreRef.current;
     if (!pre || !hasActiveLines) return;
     const activeEl = pre.querySelector('.sql-line.is-active') as HTMLElement | null;
-    activeEl?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (!activeEl) return;
+    const top = activeEl.offsetTop;
+    const bottom = top + activeEl.offsetHeight;
+    if (top < pre.scrollTop) {
+      pre.scrollTo({ top: Math.max(0, top - 8), behavior: 'smooth' });
+    } else if (bottom > pre.scrollTop + pre.clientHeight) {
+      pre.scrollTo({ top: bottom - pre.clientHeight + 8, behavior: 'smooth' });
+    }
   }, [stepIndex, sqlLab.filename, hasActiveLines]);
 
   const copySql = async () => {
@@ -316,11 +333,59 @@ export function SqlStage({
   const modNum = String(moduleOrder).padStart(2, '0');
   const stepBadgeText = step.badge ?? (stepIndex === 0 ? 'SCAN' : stepIndex === totalSteps - 1 ? 'QUERY' : 'RUN');
 
-  // Reset pan/zoom cleanly when lesson changes
+  const autoAdjustView = useCallback((maxScale = 1.15) => {
+    const clip = sceneClipRef.current;
+    const scene = sceneRef.current;
+    if (!clip || !scene) {
+      setZoom(1);
+      setPan({ x: 0, y: 0 });
+      return;
+    }
+    const dockEl = canvasRef.current?.querySelector('.wsq-dock') as HTMLElement | null;
+    const clipRect = clip.getBoundingClientRect();
+    const dockRect = dockEl?.getBoundingClientRect();
+    const dockOverlap = dockRect ? Math.max(0, clipRect.bottom - dockRect.top) + 10 : 54;
+
+    const style = window.getComputedStyle(clip);
+    const padLeft = parseFloat(style.paddingLeft) || 0;
+    const padRight = parseFloat(style.paddingRight) || 0;
+    const padTop = Math.max(parseFloat(style.paddingTop) || 0, 8);
+    const padBottom = Math.max(parseFloat(style.paddingBottom) || 0, dockOverlap);
+
+    const availW = Math.max(120, clip.clientWidth - padLeft - padRight);
+    const availH = Math.max(120, clip.clientHeight - padTop - padBottom);
+    const sceneW = Math.max(1, scene.offsetWidth);
+    const sceneH = Math.max(1, scene.offsetHeight);
+    const nextZoom = Math.min(
+      maxScale,
+      Math.max(0.45, Number(Math.min(availW / sceneW, availH / sceneH).toFixed(3)))
+    );
+
+    const targetCenterY = padTop + availH / 2;
+    const unscaledCenterY = scene.offsetTop + sceneH / 2;
+    const nextY = Math.round(targetCenterY - unscaledCenterY);
+
+    setZoom(nextZoom);
+    setPan({ x: 0, y: nextY });
+  }, []);
+
+  // Auto-fit & center the content by default on load, lesson switch, and resize
   useEffect(() => {
-    setZoom(1);
-    setPan({ x: 0, y: 0 });
-  }, [sqlLab.filename]);
+    const raf = window.requestAnimationFrame(() => autoAdjustView(1));
+    const onResize = () => autoAdjustView(1);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [sqlLab.filename, autoAdjustView]);
+
+  // Keep mobile content neatly fitted inside the canvas when step rows change (while locked)
+  useEffect(() => {
+    if (!locked || window.innerWidth > 820) return;
+    const raf = window.requestAnimationFrame(() => autoAdjustView(1));
+    return () => window.cancelAnimationFrame(raf);
+  }, [stepIndex, locked, autoAdjustView]);
 
   const setRowRef = (tableId: string, rowId: string) => (el: HTMLDivElement | null) => {
     const key = `${tableId}:${rowId}`;
@@ -400,7 +465,7 @@ export function SqlStage({
   }, [step.joinLinks, stepIndex, zoom]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
+    if (locked || e.button !== 0) return;
     const target = e.target as HTMLElement;
     if (target.closest('button') || target.closest('.wsq-dock') || target.closest('.wsq-canvas-top')) return;
     dragStart.current = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y, active: true, moved: false };
@@ -437,12 +502,18 @@ export function SqlStage({
   };
 
   const fitView = () => {
-    setZoom(1);
-    setPan({ x: 0, y: 0 });
+    if (locked) return;
+    autoAdjustView(1);
   };
 
-  const zoomOut = () => setZoom((z) => Math.max(0.5, Number((z - 0.15).toFixed(2))));
-  const zoomIn = () => setZoom((z) => Math.min(2.2, Number((z + 0.15).toFixed(2))));
+  const zoomOut = () => {
+    if (locked) return;
+    setZoom((z) => Math.max(0.5, Number((z - 0.15).toFixed(2))));
+  };
+  const zoomIn = () => {
+    if (locked) return;
+    setZoom((z) => Math.min(2.2, Number((z + 0.15).toFixed(2))));
+  };
 
   const appItems = step.app?.items ?? step.result.rows.slice(0, 6).map((r) => ({
     title: String(r.cells[0] ?? 'row'),
@@ -457,7 +528,7 @@ export function SqlStage({
       <div className="wsq-workspace">
         <div
           ref={canvasRef}
-          className={`wsq-canvas ${dragging ? 'is-dragging' : ''}`}
+          className={`wsq-canvas ${dragging ? 'is-dragging' : ''} ${locked ? 'is-locked' : ''}`}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
@@ -474,7 +545,27 @@ export function SqlStage({
           />
           {/* Floating Top Bar: Lesson Context + Color Legend */}
           <div className="wsq-canvas-top">
-            <div className="collapsed-pill collapsed-pill--static">
+            <div
+              className="collapsed-pill collapsed-pill--static"
+              onClick={() => {
+                if (onToggleSidebar && window.innerWidth <= 820) onToggleSidebar();
+              }}
+              role={onToggleSidebar ? 'button' : undefined}
+              tabIndex={onToggleSidebar ? 0 : undefined}
+              aria-label={onToggleSidebar ? 'Toggle course sidebar' : undefined}
+              title={onToggleSidebar ? 'Open course menu' : undefined}
+              onKeyDown={(e) => {
+                if (onToggleSidebar && window.innerWidth <= 820 && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault();
+                  onToggleSidebar();
+                }
+              }}
+            >
+              {onToggleSidebar && (
+                <span className="collapsed-pill__icon collapsed-pill__mobile-toggle" aria-hidden="true">
+                  <PanelLeftOpen size={11} />
+                </span>
+              )}
               <span className="collapsed-pill__num">{modNum}</span>
               <span className="collapsed-pill__mod">{moduleTitle}</span>
               <ChevronRight size={13} className="collapsed-pill__sep" aria-hidden="true" />
@@ -500,8 +591,9 @@ export function SqlStage({
           </div>
 
           {/* Pan/Zoom Inner Blueprint Scene */}
-          <div className="wsq-scene-clip">
+          <div ref={sceneClipRef} className="wsq-scene-clip">
             <div
+              ref={sceneRef}
               className="wsq-scene"
               style={{ transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})` }}
             >
@@ -810,9 +902,13 @@ export function SqlStage({
             </div>
           </div>
 
-          <span className="wsq-pan-hint">drag to pan · scroll to zoom · double-click to fit</span>
+          <span className="wsq-pan-hint">
+            {locked
+              ? 'pan & zoom locked · click lock icon to unlock'
+              : 'drag to pan · scroll to zoom · double-click to fit'}
+          </span>
 
-          {/* Floating Bottom-Right Play / Zoom Dock */}
+          {/* Floating Bottom-Right Play / Zoom / Lock Dock */}
           <div className="wsq-dock" role="toolbar" aria-label="Canvas playback and zoom controls">
             <button
               type="button"
@@ -832,12 +928,21 @@ export function SqlStage({
             >
               <RotateCcw size={13} />
             </button>
+            <button
+              type="button"
+              className="wsq-dock-btn"
+              onClick={() => autoAdjustView(1.15)}
+              title="Auto-adjust view to fit"
+              aria-label="Auto-adjust view to fit"
+            >
+              <Focus size={14} />
+            </button>
             <span className="wsq-dock-sep" aria-hidden="true" />
             <button
               type="button"
               className="wsq-dock-btn"
               onClick={zoomOut}
-              disabled={zoom <= 0.5}
+              disabled={locked || zoom <= 0.5}
               title="Zoom out"
               aria-label="Zoom out"
             >
@@ -847,6 +952,7 @@ export function SqlStage({
               type="button"
               className="wsq-dock-pct"
               onClick={fitView}
+              disabled={locked}
               title="Reset zoom & position (100%)"
               aria-label="Reset zoom to 100%"
             >
@@ -856,6 +962,7 @@ export function SqlStage({
               type="button"
               className="wsq-dock-btn"
               onClick={fitView}
+              disabled={locked}
               title="Fit view"
               aria-label="Fit view"
             >
@@ -865,11 +972,21 @@ export function SqlStage({
               type="button"
               className="wsq-dock-btn"
               onClick={zoomIn}
-              disabled={zoom >= 2.2}
+              disabled={locked || zoom >= 2.2}
               title="Zoom in"
               aria-label="Zoom in"
             >
               <Plus size={14} />
+            </button>
+            <button
+              type="button"
+              className={`wsq-dock-btn ${locked ? 'is-locked' : ''}`}
+              onClick={() => setLocked((l) => !l)}
+              aria-pressed={locked}
+              title={locked ? 'Unlock pan & zoom' : 'Lock pan & zoom'}
+              aria-label={locked ? 'Unlock pan & zoom' : 'Lock pan & zoom'}
+            >
+              {locked ? <Lock size={13} /> : <Unlock size={13} />}
             </button>
           </div>
         </div>

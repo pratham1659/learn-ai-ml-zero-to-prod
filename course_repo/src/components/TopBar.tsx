@@ -9,6 +9,7 @@ interface TopBarProps {
   completedCount: number;
   totalCount: number;
   theme: Theme;
+  hideMobileMenu?: boolean;
   onGoHome: () => void;
   onGoCourse?: () => void;
   onOpenSearch: () => void;
@@ -24,6 +25,7 @@ export function TopBar({
   completedCount,
   totalCount,
   theme,
+  hideMobileMenu = false,
   onGoHome,
   onGoCourse,
   onOpenSearch,
@@ -34,7 +36,7 @@ export function TopBar({
 
   return (
     <header className="topbar">
-      {mode === 'lesson' && (
+      {mode === 'lesson' && !hideMobileMenu && (
         <button
           type="button"
           className="btn-icon mobile-menu-btn"
@@ -108,9 +110,15 @@ export function TopBar({
       </button>
 
       {mode !== 'hub' && (
-        <button type="button" className="btn-secondary" onClick={onGoHome}>
+        <button
+          type="button"
+          className="btn-secondary topbar__courses-btn"
+          onClick={onGoHome}
+          aria-label="All courses"
+          title="All courses"
+        >
           <BookOpen size={14} />
-          Courses
+          <span className="topbar__courses-label">Courses</span>
         </button>
       )}
 

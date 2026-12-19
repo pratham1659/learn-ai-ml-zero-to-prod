@@ -123,15 +123,6 @@ export function LandingHero({
               type="button"
               className="btn-secondary"
               style={{ height: 42 }}
-              onClick={() => onSelectCourse('agentic-ai')}
-            >
-              Open Agentic AI
-            </button>
-
-            <button
-              type="button"
-              className="btn-secondary"
-              style={{ height: 42 }}
               onClick={() => setBackupOpen(true)}
               title="Export or import progress backup"
             >

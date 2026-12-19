@@ -1,16 +1,14 @@
-import { ArrowLeft, ArrowRight, Check, Lightbulb, PanelLeftOpen, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Lightbulb, PanelLeftOpen } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CommandPalette } from './components/CommandPalette';
 import { CourseOverview } from './components/CourseOverview';
-import { DiagramStage } from './components/DiagramStage';
 import { Footer } from './components/Footer';
+import { InteractiveDiagramPane } from './components/InteractiveDiagramPane';
 import { LandingHero } from './components/LandingHero';
 import { LessonPanel } from './components/LessonPanel';
 import { RobotLoader } from './components/RobotLoader';
 import { Sidebar } from './components/Sidebar';
 import { SqlStage } from './components/sql/SqlStage';
-import { StateInspector } from './components/StateInspector';
-import { StepControls } from './components/StepControls';
 import { TopBar } from './components/TopBar';
 import { ALL_COURSE_LESSONS, APP_VERSION, COURSES, LIVE_COURSES } from './data/courses';
 import { useProgress } from './hooks/useProgress';
@@ -97,11 +95,6 @@ export function App() {
   const clampedStepIdx = Math.min(stepIndex, Math.max(0, totalSteps - 1));
   const currentStep = lesson.steps[Math.min(stepIndex, lesson.steps.length - 1)];
   const currentSqlStep = sqlLab ? sqlLab.steps[clampedStepIdx] : null;
-  const activeStepTitle = currentSqlStep ? currentSqlStep.title : currentStep.title;
-  const activeStepCaption = currentSqlStep ? currentSqlStep.caption : currentStep.caption;
-  const activeStepBadge = currentSqlStep ? currentSqlStep.badge : currentStep.badge;
-  const activeStepState = currentSqlStep ? currentSqlStep.state : currentStep.state;
-  const activeStepChanged = currentSqlStep ? currentSqlStep.changedKeys : currentStep.changedKeys;
   const isCompleted = completedIds.includes(lesson.id);
 
   const selectLesson = useCallback(
@@ -177,6 +170,46 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [mode, searchOpen, totalSteps, stepIndex]);
 
+  // Double-click / double-tap outside the sidebar collapses it automatically
+  useEffect(() => {
+    if (mode !== 'lesson' || sidebarCollapsed || searchOpen) return;
+
+    const shouldIgnore = (target: EventTarget | null) => {
+      const el = target as HTMLElement | null;
+      if (!el?.closest) return true;
+      return Boolean(
+        el.closest(
+          '.sidebar, .topbar, .wsq-canvas, .wsq-dock, .cmd-overlay, .backup-dialog, button, a, input, textarea, select, pre, code'
+        )
+      );
+    };
+
+    const onDblClick = (e: MouseEvent) => {
+      if (window.innerWidth <= 900 || shouldIgnore(e.target)) return;
+      setSidebarCollapsed(true);
+    };
+
+    let lastTap = 0;
+    const onTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length > 0 || shouldIgnore(e.target)) return;
+      const now = Date.now();
+      if (now - lastTap > 0 && now - lastTap < 300) {
+        if (window.innerWidth <= 900) setSidebarOpen(false);
+        else setSidebarCollapsed(true);
+        lastTap = 0;
+      } else {
+        lastTap = now;
+      }
+    };
+
+    window.addEventListener('dblclick', onDblClick);
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    return () => {
+      window.removeEventListener('dblclick', onDblClick);
+      window.removeEventListener('touchend', onTouchEnd);
+    };
+  }, [mode, sidebarCollapsed, searchOpen]);
+
   const goHub = () => {
     flashLoader('Back to All Courses...', 360);
     setIsPlaying(false);
@@ -194,6 +227,7 @@ export function App() {
         completedCount={completedIds.length}
         totalCount={ALL_COURSE_LESSONS.length}
         theme={theme}
+        hideMobileMenu={Boolean(sqlLab)}
         onGoHome={goHub}
         onGoCourse={() => openCourse(lessonCourse.id)}
         onOpenSearch={() => setSearchOpen(true)}
@@ -238,20 +272,24 @@ export function App() {
           {sidebarCollapsed && (
             <button
               type="button"
-              className="collapsed-pill collapsed-pill--floating"
+              className={`collapsed-pill collapsed-pill--floating ${!sqlLab ? 'collapsed-pill--icon-only' : ''}`}
               onClick={() => setSidebarCollapsed(false)}
               title="Expand sidebar"
               aria-label="Expand sidebar"
             >
               <span className="collapsed-pill__icon" aria-hidden="true">
-                <PanelLeftOpen size={13} />
+                <PanelLeftOpen size={sqlLab ? 13 : 15} />
               </span>
-              <span className="collapsed-pill__num">
-                {String(activeModule.order).padStart(2, '0')}
-              </span>
-              <span className="collapsed-pill__mod">{activeModule.shortTitle}</span>
-              <span className="collapsed-pill__sep" aria-hidden="true">›</span>
-              <span className="collapsed-pill__lesson">{lesson.shortTitle}</span>
+              {sqlLab && (
+                <>
+                  <span className="collapsed-pill__num">
+                    {String(activeModule.order).padStart(2, '0')}
+                  </span>
+                  <span className="collapsed-pill__mod">{activeModule.shortTitle}</span>
+                  <span className="collapsed-pill__sep" aria-hidden="true">›</span>
+                  <span className="collapsed-pill__lesson">{lesson.shortTitle}</span>
+                </>
+              )}
             </button>
           )}
 
@@ -268,12 +306,6 @@ export function App() {
                     </span>
                     <span>·</span>
                     <span>{lesson.duration}</span>
-                    {lesson.sourceRef && (
-                      <>
-                        <span>·</span>
-                        <span title="Synced from your repository">{lesson.sourceRef.split('/').pop()}</span>
-                      </>
-                    )}
                   </div>
                   <h1 className="lesson-title">{lesson.title}</h1>
                   <p className="lesson-tagline">{lesson.tagline}</p>
@@ -324,67 +356,36 @@ export function App() {
                   markComplete(lesson.id);
                   if (nextLesson) selectLesson(nextLesson.id);
                 }}
+                onToggleSidebar={() => setSidebarOpen((o) => !o)}
               />
             ) : (
-              <section className="stage-card" aria-label="Interactive diagram">
-                <div className="stage-card__top">
-                  <span className="stage-card__label">
-                    <Play size={12} /> Interactive Walkthrough
-                  </span>
-                  {activeStepBadge && (
-                    <span className="stage-card__badge">{activeStepBadge}</span>
-                  )}
-                </div>
-
-                <div className="stage-canvas">
-                  <DiagramStage
-                    nodes={lesson.nodes}
-                    edges={lesson.edges}
-                    step={currentStep}
-                    stepIndex={clampedStepIdx}
-                    viewBox={lesson.viewBox}
-                  />
-                </div>
-
-                <div className="step-narration">
-                  <div>
-                    <div className="step-narration__head">
-                      <span className="step-pill">
-                        {clampedStepIdx + 1}/{totalSteps}
-                      </span>
-                      <h2 className="step-narration__title">{activeStepTitle}</h2>
-                    </div>
-                    <p className="step-narration__body">{activeStepCaption}</p>
-                  </div>
-
-                  {activeStepState && (
-                    <StateInspector state={activeStepState} changedKeys={activeStepChanged} />
-                  )}
-                </div>
-
-                <StepControls
-                  current={clampedStepIdx}
-                  total={totalSteps}
-                  isPlaying={isPlaying}
-                  onPrev={() => {
-                    setIsPlaying(false);
-                    setStepIndex((s) => Math.max(0, s - 1));
-                  }}
-                  onNext={() => {
-                    setIsPlaying(false);
-                    setStepIndex((s) => Math.min(totalSteps - 1, s + 1));
-                  }}
-                  onTogglePlay={() => setIsPlaying((p) => !p)}
-                  onJump={(idx) => {
-                    setIsPlaying(false);
-                    setStepIndex(idx);
-                  }}
-                  onReset={() => {
-                    setStepIndex(0);
-                    setIsPlaying(true);
-                  }}
-                />
-              </section>
+              <InteractiveDiagramPane
+                lessonKey={lesson.id}
+                nodes={lesson.nodes}
+                edges={lesson.edges}
+                steps={lesson.steps}
+                step={currentStep}
+                stepIndex={clampedStepIdx}
+                viewBox={lesson.viewBox}
+                isPlaying={isPlaying}
+                onPrev={() => {
+                  setIsPlaying(false);
+                  setStepIndex((s) => Math.max(0, s - 1));
+                }}
+                onNext={() => {
+                  setIsPlaying(false);
+                  setStepIndex((s) => Math.min(totalSteps - 1, s + 1));
+                }}
+                onJump={(idx) => {
+                  setIsPlaying(false);
+                  setStepIndex(idx);
+                }}
+                onTogglePlay={() => setIsPlaying((p) => !p)}
+                onReset={() => {
+                  setStepIndex(0);
+                  setIsPlaying(true);
+                }}
+              />
             )}
 
             {sqlLab && (
