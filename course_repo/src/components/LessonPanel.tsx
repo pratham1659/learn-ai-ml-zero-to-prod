@@ -2,6 +2,7 @@ import { Check, Code2, Copy, FileCode2, FileText, HelpCircle, Sparkles, Table2 }
 import { useEffect, useMemo, useState } from 'react';
 import type { Lesson } from '../types/course';
 import { tokenizePython } from '../utils/highlightPython';
+import { tokenizeSql } from '../utils/highlightSql';
 import { CodeGuide } from './CodeGuide';
 
 type TabId = 'takeaways' | 'code' | 'compare' | 'quiz' | 'lab';
@@ -17,7 +18,11 @@ export function LessonPanel({ lesson, isCompleted, onPassQuiz }: LessonPanelProp
   const [copied, setCopied] = useState(false);
   const [copiedFile, setCopiedFile] = useState(false);
   const [picked, setPicked] = useState<number | null>(null);
-  const codeTokens = useMemo(() => tokenizePython(lesson.code.snippet), [lesson.code.snippet]);
+  const isSql = lesson.code.filename.toLowerCase().endsWith('.sql');
+  const codeTokens = useMemo(
+    () => (isSql ? tokenizeSql(lesson.code.snippet) : tokenizePython(lesson.code.snippet)),
+    [isSql, lesson.code.snippet]
+  );
 
   useEffect(() => {
     setPicked(null);
@@ -75,7 +80,7 @@ export function LessonPanel({ lesson, isCompleted, onPassQuiz }: LessonPanelProp
           className={`tab-btn ${tab === 'code' ? 'is-active' : ''}`}
           onClick={() => setTab('code')}
         >
-          <Code2 size={14} /> Python Pattern
+          <Code2 size={14} /> {isSql ? 'SQL Pattern' : 'Python Pattern'}
         </button>
 
         <button

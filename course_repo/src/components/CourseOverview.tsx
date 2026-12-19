@@ -5,14 +5,12 @@ import { Footer } from './Footer';
 interface CourseOverviewProps {
   course: Course;
   completedIds: string[];
-  onBackToHub: () => void;
   onSelectLesson: (lessonId: string) => void;
 }
 
 export function CourseOverview({
   course,
   completedIds,
-  onBackToHub,
   onSelectLesson,
 }: CourseOverviewProps) {
   const doneSet = new Set(completedIds);
@@ -21,17 +19,7 @@ export function CourseOverview({
   const firstIncomplete = allLessons.find((l) => !doneSet.has(l.id)) ?? allLessons[0];
 
   return (
-    <main className="landing">
-      <nav aria-label="Breadcrumb" className="breadcrumbs">
-        <button type="button" className="breadcrumb__link" onClick={onBackToHub}>
-          All Courses
-        </button>
-        <span className="breadcrumb__sep" aria-hidden="true">/</span>
-        <span className="breadcrumb__current" aria-current="page">
-          {course.title}
-        </span>
-      </nav>
-
+    <main className="landing course-overview">
       <header style={{ marginBottom: 32 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginBottom: 12 }}>
           <span className={`module-badge tone-${course.tone}`}>

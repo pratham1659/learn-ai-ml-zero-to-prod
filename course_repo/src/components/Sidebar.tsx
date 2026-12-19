@@ -1,35 +1,60 @@
-import { Check, ChevronDown, ChevronRight, Grid } from 'lucide-react';
-import { useState } from 'react';
+import {
+  Check,
+  ChevronDown,
+  ChevronRight,
+  File,
+  Folder,
+  PanelLeftClose,
+} from 'lucide-react';
+import { useEffect, useState } from 'react';
 import type { Course } from '../types/course';
 
 interface SidebarProps {
   course: Course;
-  liveCourses: Course[];
   activeLessonId: string;
   completedIds: string[];
   open: boolean;
+  collapsed: boolean;
   onSelectLesson: (lessonId: string) => void;
-  onSwitchCourse: (courseId: string) => void;
-  onGoHome: () => void;
+  onCollapseDesktop: () => void;
   onCloseMobile: () => void;
 }
 
 export function Sidebar({
   course,
-  liveCourses,
   activeLessonId,
   completedIds,
   open,
+  collapsed,
   onSelectLesson,
-  onSwitchCourse,
-  onGoHome,
+  onCollapseDesktop,
   onCloseMobile,
 }: SidebarProps) {
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const activeModId =
+    course.modules.find((m) => m.lessons.some((l) => l.id === activeLessonId))?.id ??
+    course.modules[0]?.id;
+
+  const [expanded, setExpanded] = useState<Record<string, boolean>>(() =>
+    activeModId ? { [activeModId]: true } : {}
+  );
+
+  // Keep the module holding the active lesson open whenever lesson/course changes
+  useEffect(() => {
+    if (activeModId) {
+      setExpanded((prev) => (prev[activeModId] ? prev : { ...prev, [activeModId]: true }));
+    }
+  }, [activeModId]);
+
   const doneSet = new Set(completedIds);
+  const totalLessons = course.modules.reduce((acc, m) => acc + m.lessons.length, 0);
+  const doneLessons = course.modules.reduce(
+    (acc, m) => acc + m.lessons.filter((l) => doneSet.has(l.id)).length,
+    0
+  );
+  const pct = totalLessons > 0 ? Math.round((doneLessons / totalLessons) * 100) : 0;
 
   const toggleMod = (id: string) => {
-    setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }));
+    setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   return (
@@ -39,86 +64,125 @@ export function Sidebar({
         onClick={onCloseMobile}
         aria-hidden="true"
       />
-      <aside className={`sidebar ${open ? 'is-open' : ''}`} aria-label="Course curriculum">
+      <aside
+        className={`sidebar ${open ? 'is-open' : ''} ${collapsed ? 'is-collapsed' : ''}`}
+        aria-label="Course curriculum"
+      >
         <div className="sidebar__header">
-          <span>
-            {course.shortTitle} · {course.version}
-          </span>
+          <div className="sidebar__header-left">
+            <Folder size={17} strokeWidth={1.9} color="var(--ink)" aria-hidden="true" />
+            <span className="sidebar__course-title">Course</span>
+            <span className="sidebar__lesson-total">{totalLessons} lessons</span>
+          </div>
+
           <button
             type="button"
-            className="btn-secondary"
-            style={{ height: 26, padding: '0 8px', fontSize: 11 }}
-            onClick={onGoHome}
+            className="sidebar__collapse-btn"
+            onClick={() => {
+              if (open) onCloseMobile();
+              else onCollapseDesktop();
+            }}
+            title="Collapse sidebar"
+            aria-label="Collapse sidebar"
           >
-            <Grid size={12} /> All
+            <PanelLeftClose size={15} />
           </button>
         </div>
 
-        <div className="sidebar__switcher" role="tablist" aria-label="Switch live course">
-          {liveCourses.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              role="tab"
-              aria-selected={c.id === course.id}
-              className={`switcher-pill ${c.id === course.id ? 'is-active' : ''}`}
-              onClick={() => onSwitchCourse(c.id)}
-            >
-              {c.shortTitle}
-            </button>
-          ))}
+        <div className="sidebar__scroll">
+          {course.modules.map((mod) => {
+            const isOpen = Boolean(expanded[mod.id]);
+            const isActiveMod = mod.id === activeModId;
+            const doneInMod = mod.lessons.filter((l) => doneSet.has(l.id)).length;
+            const modNum = String(mod.order).padStart(2, '0');
+
+            return (
+              <div key={mod.id} className="sidebar__group">
+                <button
+                  type="button"
+                  className={`sidebar__module-btn ${isActiveMod ? 'is-current-mod' : ''}`}
+                  onClick={() => toggleMod(mod.id)}
+                  aria-expanded={isOpen}
+                >
+                  <span className="sidebar__mod-left">
+                    {isOpen ? (
+                      <ChevronDown size={14} className="sidebar__chev" />
+                    ) : (
+                      <ChevronRight size={14} className="sidebar__chev" />
+                    )}
+                    <Folder
+                      size={16}
+                      className="sidebar__folder-icon"
+                      fill={isActiveMod ? 'var(--accent)' : 'none'}
+                      stroke={isActiveMod ? 'var(--accent)' : 'var(--ink-2)'}
+                      strokeWidth={1.9}
+                    />
+                    <span className="sidebar__mod-title">
+                      {modNum}. {mod.shortTitle}
+                    </span>
+                  </span>
+                  <span className="sidebar__mod-count">
+                    {doneInMod}/{mod.lessons.length}
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <ul className="sidebar__list">
+                    {mod.lessons.map((lesson) => {
+                      const isActive = lesson.id === activeLessonId;
+                      const isDone = doneSet.has(lesson.id);
+
+                      return (
+                        <li key={lesson.id}>
+                          <button
+                            type="button"
+                            className={`sidebar__item ${isActive ? 'is-active' : ''} ${
+                              isDone ? 'is-done' : ''
+                            }`}
+                            onClick={() => {
+                              onSelectLesson(lesson.id);
+                              onCloseMobile();
+                            }}
+                          >
+                            <span className="sidebar__item-icon" aria-hidden="true">
+                              {isDone ? (
+                                <Check
+                                  size={14}
+                                  strokeWidth={2.4}
+                                  color={isActive ? 'var(--accent-ink)' : 'var(--accent)'}
+                                />
+                              ) : (
+                                <File
+                                  size={14}
+                                  strokeWidth={1.8}
+                                  color={isActive ? 'var(--accent-ink)' : 'var(--muted)'}
+                                />
+                              )}
+                            </span>
+                            <span className="sidebar__item-label">{lesson.shortTitle}</span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
         </div>
 
-        {course.modules.map((mod) => {
-          const isCollapsed = Boolean(collapsed[mod.id]);
-          const doneInMod = mod.lessons.filter((l) => doneSet.has(l.id)).length;
-
-          return (
-            <div key={mod.id} className="sidebar__group">
-              <button
-                type="button"
-                className="sidebar__module-btn"
-                onClick={() => toggleMod(mod.id)}
-                aria-expanded={!isCollapsed}
-              >
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                  {isCollapsed ? <ChevronRight size={13} /> : <ChevronDown size={13} />}
-                  {mod.order}. {mod.shortTitle}
-                </span>
-                <span>
-                  {doneInMod}/{mod.lessons.length}
-                </span>
-              </button>
-
-              {!isCollapsed && (
-                <ul className="sidebar__list">
-                  {mod.lessons.map((lesson) => {
-                    const isActive = lesson.id === activeLessonId;
-                    const isDone = doneSet.has(lesson.id);
-
-                    return (
-                      <li key={lesson.id}>
-                        <button
-                          type="button"
-                          className={`sidebar__item ${isActive ? 'is-active' : ''}`}
-                          onClick={() => {
-                            onSelectLesson(lesson.id);
-                            onCloseMobile();
-                          }}
-                        >
-                          <span className={`sidebar__dot ${isDone ? 'is-done' : ''}`}>
-                            {isDone ? <Check size={10} strokeWidth={3} /> : lesson.order}
-                          </span>
-                          <span>{lesson.shortTitle}</span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </div>
-          );
-        })}
+        <div className="sidebar__progress-card">
+          <span className="sidebar__progress-label">Progress</span>
+          <div className="sidebar__progress-track" aria-hidden="true">
+            <div
+              className="sidebar__progress-fill"
+              style={{ width: `${pct}%`, minWidth: doneLessons > 0 ? 6 : 0 }}
+            />
+          </div>
+          <span className="sidebar__progress-count">
+            {doneLessons} / {totalLessons}
+          </span>
+        </div>
       </aside>
     </>
   );

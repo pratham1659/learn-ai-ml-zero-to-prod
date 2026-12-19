@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Check, Lightbulb, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Lightbulb, PanelLeftOpen, Play } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CommandPalette } from './components/CommandPalette';
 import { CourseOverview } from './components/CourseOverview';
@@ -8,6 +8,7 @@ import { LandingHero } from './components/LandingHero';
 import { LessonPanel } from './components/LessonPanel';
 import { RobotLoader } from './components/RobotLoader';
 import { Sidebar } from './components/Sidebar';
+import { SqlStage } from './components/sql/SqlStage';
 import { StateInspector } from './components/StateInspector';
 import { StepControls } from './components/StepControls';
 import { TopBar } from './components/TopBar';
@@ -42,6 +43,7 @@ export function App() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [loading, setLoading] = useState<{ visible: boolean; label: string }>({
     visible: true,
     label: 'Warming up Learn AI/ML...',
@@ -90,7 +92,16 @@ export function App() {
       ? courseLessons[idxInCourse + 1]
       : null;
 
+  const sqlLab = lesson.sqlLab;
+  const totalSteps = sqlLab ? sqlLab.steps.length : lesson.steps.length;
+  const clampedStepIdx = Math.min(stepIndex, Math.max(0, totalSteps - 1));
   const currentStep = lesson.steps[Math.min(stepIndex, lesson.steps.length - 1)];
+  const currentSqlStep = sqlLab ? sqlLab.steps[clampedStepIdx] : null;
+  const activeStepTitle = currentSqlStep ? currentSqlStep.title : currentStep.title;
+  const activeStepCaption = currentSqlStep ? currentSqlStep.caption : currentStep.caption;
+  const activeStepBadge = currentSqlStep ? currentSqlStep.badge : currentStep.badge;
+  const activeStepState = currentSqlStep ? currentSqlStep.state : currentStep.state;
+  const activeStepChanged = currentSqlStep ? currentSqlStep.changedKeys : currentStep.changedKeys;
   const isCompleted = completedIds.includes(lesson.id);
 
   const selectLesson = useCallback(
@@ -121,27 +132,17 @@ export function App() {
     [flashLoader]
   );
 
-  const switchCourseInSidebar = useCallback(
-    (courseId: string) => {
-      const target = LIVE_COURSES.find((c) => c.id === courseId);
-      if (!target) return;
-      const firstLesson = target.modules[0]?.lessons[0];
-      if (firstLesson) selectLesson(firstLesson.id);
-    },
-    [selectLesson]
-  );
-
   useEffect(() => {
     if (!isPlaying || mode !== 'lesson') return;
-    if (stepIndex >= lesson.steps.length - 1) {
+    if (stepIndex >= totalSteps - 1) {
       setIsPlaying(false);
       return;
     }
     const id = window.setTimeout(() => {
-      setStepIndex((s) => Math.min(lesson.steps.length - 1, s + 1));
-    }, 2200);
+      setStepIndex((s) => Math.min(totalSteps - 1, s + 1));
+    }, 2400);
     return () => window.clearTimeout(id);
-  }, [isPlaying, mode, stepIndex, lesson.steps.length]);
+  }, [isPlaying, mode, stepIndex, totalSteps]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -157,14 +158,14 @@ export function App() {
       if (e.key === 'ArrowRight') {
         e.preventDefault();
         setIsPlaying(false);
-        setStepIndex((s) => Math.min(lesson.steps.length - 1, s + 1));
+        setStepIndex((s) => Math.min(totalSteps - 1, s + 1));
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         setIsPlaying(false);
         setStepIndex((s) => Math.max(0, s - 1));
       } else if (e.key === ' ') {
         e.preventDefault();
-        if (stepIndex >= lesson.steps.length - 1) {
+        if (stepIndex >= totalSteps - 1) {
           setStepIndex(0);
           setIsPlaying(true);
         } else {
@@ -174,7 +175,7 @@ export function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [mode, searchOpen, lesson.steps.length, stepIndex]);
+  }, [mode, searchOpen, totalSteps, stepIndex]);
 
   const goHub = () => {
     flashLoader('Back to All Courses...', 360);
@@ -189,6 +190,7 @@ export function App() {
         mode={mode}
         activeCourseTitle={mode === 'lesson' ? lessonCourse.shortTitle : selectedCourse.shortTitle}
         activeModuleTitle={mode === 'lesson' ? activeModule.shortTitle : undefined}
+        activeLessonTitle={mode === 'lesson' ? lesson.shortTitle : undefined}
         completedCount={completedIds.length}
         totalCount={ALL_COURSE_LESSONS.length}
         theme={theme}
@@ -216,191 +218,296 @@ export function App() {
         <CourseOverview
           course={selectedCourse}
           completedIds={completedIds}
-          onBackToHub={goHub}
           onSelectLesson={selectLesson}
         />
       )}
 
       {mode === 'lesson' && (
-        <div className="workbench">
+        <div className={`workbench ${sidebarCollapsed ? 'is-sidebar-collapsed' : ''}`}>
           <Sidebar
             course={lessonCourse}
-            liveCourses={LIVE_COURSES}
             activeLessonId={lesson.id}
             completedIds={completedIds}
             open={sidebarOpen}
+            collapsed={sidebarCollapsed}
             onSelectLesson={selectLesson}
-            onSwitchCourse={switchCourseInSidebar}
-            onGoHome={goHub}
+            onCollapseDesktop={() => setSidebarCollapsed(true)}
             onCloseMobile={() => setSidebarOpen(false)}
           />
 
-          <main className="lesson-main">
-            <header className="lesson-header">
-              <nav aria-label="Breadcrumb" className="breadcrumbs breadcrumbs--compact">
-                <button type="button" className="breadcrumb__link" onClick={goHub}>
-                  All Courses
-                </button>
-                <span className="breadcrumb__sep" aria-hidden="true">/</span>
-                <button
-                  type="button"
-                  className="breadcrumb__link"
-                  onClick={() => openCourse(lessonCourse.id)}
-                >
-                  {lessonCourse.title}
-                </button>
-                <span className="breadcrumb__sep" aria-hidden="true">/</span>
-                <button
-                  type="button"
-                  className="breadcrumb__link"
-                  onClick={() => openCourse(lessonCourse.id)}
-                >
-                  Module {activeModule.order} · {activeModule.shortTitle}
-                </button>
-                <span className="breadcrumb__sep" aria-hidden="true">/</span>
-                <span className="breadcrumb__current" aria-current="page">
-                  {lesson.shortTitle}
-                </span>
-              </nav>
-              <div className="lesson-meta">
-                <span className={`module-badge tone-${activeModule.tone}`}>
-                  {lessonCourse.shortTitle} · M{activeModule.order}
-                </span>
-                <span>
-                  Lesson {idxInCourse + 1} of {courseLessons.length}
-                </span>
-                <span>·</span>
-                <span>{lesson.duration}</span>
-                {lesson.sourceRef && (
-                  <>
-                    <span>·</span>
-                    <span title="Synced from your repository">{lesson.sourceRef.split('/').pop()}</span>
-                  </>
-                )}
-              </div>
-              <h1 className="lesson-title">{lesson.title}</h1>
-              <p className="lesson-tagline">{lesson.tagline}</p>
-            </header>
+          {sidebarCollapsed && (
+            <button
+              type="button"
+              className="collapsed-pill collapsed-pill--floating"
+              onClick={() => setSidebarCollapsed(false)}
+              title="Expand sidebar"
+              aria-label="Expand sidebar"
+            >
+              <span className="collapsed-pill__icon" aria-hidden="true">
+                <PanelLeftOpen size={15} />
+              </span>
+              <span className="collapsed-pill__num">
+                {String(activeModule.order).padStart(2, '0')}
+              </span>
+              <span className="collapsed-pill__mod">{activeModule.shortTitle}</span>
+              <span className="collapsed-pill__sep" aria-hidden="true">›</span>
+              <span className="collapsed-pill__lesson">{lesson.shortTitle}</span>
+            </button>
+          )}
 
-            <div className="analogy-strip">
-              <Lightbulb size={18} className="analogy-strip__icon" />
-              <div>
-                <div className="analogy-strip__label">Analogy · {lesson.analogy.title}</div>
-                <p className="analogy-strip__text">{lesson.analogy.body}</p>
-              </div>
-            </div>
-
-            <section className="stage-card" aria-label="Interactive diagram">
-              <div className="stage-card__top">
-                <span className="stage-card__label">
-                  <Play size={12} /> Interactive Walkthrough
-                </span>
-                {currentStep.badge && (
-                  <span className="stage-card__badge">{currentStep.badge}</span>
-                )}
-              </div>
-
-              <div className="stage-canvas">
-                <DiagramStage
-                  nodes={lesson.nodes}
-                  edges={lesson.edges}
-                  step={currentStep}
-                  stepIndex={stepIndex}
-                  viewBox={lesson.viewBox}
-                />
-              </div>
-
-              <div className="step-narration">
-                <div>
-                  <div className="step-narration__head">
-                    <span className="step-pill">
-                      {stepIndex + 1}/{lesson.steps.length}
+          <main className={`lesson-main ${sqlLab ? 'is-sql-full' : ''} ${sidebarCollapsed ? 'has-collapsed-pill' : ''}`}>
+            {!sqlLab && (
+              <>
+                <header className="lesson-header">
+                  <div className="lesson-meta">
+                    <span className={`module-badge tone-${activeModule.tone}`}>
+                      {lessonCourse.shortTitle} · M{activeModule.order}
                     </span>
-                    <h2 className="step-narration__title">{currentStep.title}</h2>
+                    <span>
+                      Lesson {idxInCourse + 1} of {courseLessons.length}
+                    </span>
+                    <span>·</span>
+                    <span>{lesson.duration}</span>
+                    {lesson.sourceRef && (
+                      <>
+                        <span>·</span>
+                        <span title="Synced from your repository">{lesson.sourceRef.split('/').pop()}</span>
+                      </>
+                    )}
                   </div>
-                  <p className="step-narration__body">{currentStep.caption}</p>
+                  <h1 className="lesson-title">{lesson.title}</h1>
+                  <p className="lesson-tagline">{lesson.tagline}</p>
+                </header>
+
+                <div className="analogy-strip">
+                  <Lightbulb size={18} className="analogy-strip__icon" />
+                  <div>
+                    <div className="analogy-strip__label">Analogy · {lesson.analogy.title}</div>
+                    <p className="analogy-strip__text">{lesson.analogy.body}</p>
+                  </div>
                 </div>
+              </>
+            )}
 
-                <StateInspector state={currentStep.state} changedKeys={currentStep.changedKeys} />
-              </div>
-
-              <StepControls
-                current={stepIndex}
-                total={lesson.steps.length}
+            {sqlLab && currentSqlStep ? (
+              <SqlStage
+                moduleOrder={activeModule.order}
+                moduleTitle={activeModule.shortTitle}
+                lessonTitle={lesson.shortTitle}
+                sqlLab={sqlLab}
+                step={currentSqlStep}
+                stepIndex={clampedStepIdx}
+                totalSteps={totalSteps}
                 isPlaying={isPlaying}
-                onPrev={() => {
+                hasPrevLesson={Boolean(prevLesson)}
+                hasNextLesson={Boolean(nextLesson)}
+                nextLessonTitle={nextLesson?.shortTitle}
+                onPrevStep={() => {
                   setIsPlaying(false);
                   setStepIndex((s) => Math.max(0, s - 1));
                 }}
-                onNext={() => {
+                onNextStep={() => {
                   setIsPlaying(false);
-                  setStepIndex((s) => Math.min(lesson.steps.length - 1, s + 1));
+                  setStepIndex((s) => Math.min(totalSteps - 1, s + 1));
                 }}
-                onTogglePlay={() => setIsPlaying((p) => !p)}
-                onJump={(idx) => {
+                onJumpStep={(idx) => {
                   setIsPlaying(false);
                   setStepIndex(idx);
                 }}
-                onReset={() => {
+                onTogglePlay={() => setIsPlaying((p) => !p)}
+                onResetSteps={() => {
                   setStepIndex(0);
                   setIsPlaying(true);
                 }}
+                onPrevLesson={() => prevLesson && selectLesson(prevLesson.id)}
+                onNextLesson={() => {
+                  markComplete(lesson.id);
+                  if (nextLesson) selectLesson(nextLesson.id);
+                }}
               />
-            </section>
+            ) : (
+              <section className="stage-card" aria-label="Interactive diagram">
+                <div className="stage-card__top">
+                  <span className="stage-card__label">
+                    <Play size={12} /> Interactive Walkthrough
+                  </span>
+                  {activeStepBadge && (
+                    <span className="stage-card__badge">{activeStepBadge}</span>
+                  )}
+                </div>
 
-            <LessonPanel
-              lesson={lesson}
-              isCompleted={isCompleted}
-              onPassQuiz={() => markComplete(lesson.id)}
-            />
+                <div className="stage-canvas">
+                  <DiagramStage
+                    nodes={lesson.nodes}
+                    edges={lesson.edges}
+                    step={currentStep}
+                    stepIndex={clampedStepIdx}
+                    viewBox={lesson.viewBox}
+                  />
+                </div>
 
-            <footer className="lesson-footer">
-              <button
-                type="button"
-                className={`done-toggle ${isCompleted ? 'is-done' : ''}`}
-                onClick={() => toggleComplete(lesson.id)}
-              >
-                <Check size={15} />
-                {isCompleted ? 'Completed' : 'Mark Complete'}
-              </button>
+                <div className="step-narration">
+                  <div>
+                    <div className="step-narration__head">
+                      <span className="step-pill">
+                        {clampedStepIdx + 1}/{totalSteps}
+                      </span>
+                      <h2 className="step-narration__title">{activeStepTitle}</h2>
+                    </div>
+                    <p className="step-narration__body">{activeStepCaption}</p>
+                  </div>
 
-              <div className="lesson-footer__nav">
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  disabled={!prevLesson}
-                  onClick={() => prevLesson && selectLesson(prevLesson.id)}
-                >
-                  <ArrowLeft size={14} /> Previous
-                </button>
-                {nextLesson ? (
+                  {activeStepState && (
+                    <StateInspector state={activeStepState} changedKeys={activeStepChanged} />
+                  )}
+                </div>
+
+                <StepControls
+                  current={clampedStepIdx}
+                  total={totalSteps}
+                  isPlaying={isPlaying}
+                  onPrev={() => {
+                    setIsPlaying(false);
+                    setStepIndex((s) => Math.max(0, s - 1));
+                  }}
+                  onNext={() => {
+                    setIsPlaying(false);
+                    setStepIndex((s) => Math.min(totalSteps - 1, s + 1));
+                  }}
+                  onTogglePlay={() => setIsPlaying((p) => !p)}
+                  onJump={(idx) => {
+                    setIsPlaying(false);
+                    setStepIndex(idx);
+                  }}
+                  onReset={() => {
+                    setStepIndex(0);
+                    setIsPlaying(true);
+                  }}
+                />
+              </section>
+            )}
+
+            {sqlLab && (
+              <div className="sql-below-fold">
+                <div className="analogy-strip">
+                  <Lightbulb size={18} className="analogy-strip__icon" />
+                  <div>
+                    <div className="analogy-strip__label">Analogy · {lesson.analogy.title}</div>
+                    <p className="analogy-strip__text">{lesson.analogy.body}</p>
+                  </div>
+                </div>
+                <LessonPanel
+                  lesson={lesson}
+                  isCompleted={isCompleted}
+                  onPassQuiz={() => markComplete(lesson.id)}
+                />
+                <footer className="lesson-footer">
                   <button
                     type="button"
-                    className="btn-primary"
-                    style={{ height: 36, fontSize: 13 }}
-                    onClick={() => {
-                      markComplete(lesson.id);
-                      selectLesson(nextLesson.id);
-                    }}
+                    className={`done-toggle ${isCompleted ? 'is-done' : ''}`}
+                    onClick={() => toggleComplete(lesson.id)}
                   >
-                    Next Lesson <ArrowRight size={14} />
+                    <Check size={15} />
+                    {isCompleted ? 'Completed' : 'Mark Complete'}
                   </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="btn-primary"
-                    style={{ height: 36, fontSize: 13 }}
-                    onClick={() => {
-                      markComplete(lesson.id);
-                      openCourse(lessonCourse.id);
-                    }}
-                  >
-                    Finish {lessonCourse.shortTitle} <Check size={14} />
-                  </button>
-                )}
+
+                  <div className="lesson-footer__nav">
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      disabled={!prevLesson}
+                      onClick={() => prevLesson && selectLesson(prevLesson.id)}
+                    >
+                      <ArrowLeft size={14} /> Previous
+                    </button>
+                    {nextLesson ? (
+                      <button
+                        type="button"
+                        className="btn-primary"
+                        style={{ height: 36, fontSize: 13 }}
+                        onClick={() => {
+                          markComplete(lesson.id);
+                          selectLesson(nextLesson.id);
+                        }}
+                      >
+                        Next Lesson <ArrowRight size={14} />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className="btn-primary"
+                        style={{ height: 36, fontSize: 13 }}
+                        onClick={() => {
+                          markComplete(lesson.id);
+                          openCourse(lessonCourse.id);
+                        }}
+                      >
+                        Finish {lessonCourse.shortTitle} <Check size={14} />
+                      </button>
+                    )}
+                  </div>
+                </footer>
+                <Footer />
               </div>
-            </footer>
-            <Footer />
+            )}
+
+            {!sqlLab && (
+              <>
+                <LessonPanel
+                  lesson={lesson}
+                  isCompleted={isCompleted}
+                  onPassQuiz={() => markComplete(lesson.id)}
+                />
+
+                <footer className="lesson-footer">
+                  <button
+                    type="button"
+                    className={`done-toggle ${isCompleted ? 'is-done' : ''}`}
+                    onClick={() => toggleComplete(lesson.id)}
+                  >
+                    <Check size={15} />
+                    {isCompleted ? 'Completed' : 'Mark Complete'}
+                  </button>
+
+                  <div className="lesson-footer__nav">
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      disabled={!prevLesson}
+                      onClick={() => prevLesson && selectLesson(prevLesson.id)}
+                    >
+                      <ArrowLeft size={14} /> Previous
+                    </button>
+                    {nextLesson ? (
+                      <button
+                        type="button"
+                        className="btn-primary"
+                        style={{ height: 36, fontSize: 13 }}
+                        onClick={() => {
+                          markComplete(lesson.id);
+                          selectLesson(nextLesson.id);
+                        }}
+                      >
+                        Next Lesson <ArrowRight size={14} />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className="btn-primary"
+                        style={{ height: 36, fontSize: 13 }}
+                        onClick={() => {
+                          markComplete(lesson.id);
+                          openCourse(lessonCourse.id);
+                        }}
+                      >
+                        Finish {lessonCourse.shortTitle} <Check size={14} />
+                      </button>
+                    )}
+                  </div>
+                </footer>
+                <Footer />
+              </>
+            )}
           </main>
         </div>
       )}
