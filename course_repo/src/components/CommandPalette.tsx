@@ -98,7 +98,7 @@ export function CommandPalette({
           <input
             ref={inputRef}
             className="palette__input"
-            placeholder="Search Generative AI & Agentic AI lessons..."
+            placeholder="Search SQL, Generative AI & Agentic AI lessons..."
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);

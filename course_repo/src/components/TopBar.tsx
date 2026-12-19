@@ -1,11 +1,11 @@
 import { BookOpen, Menu, Moon, Search, Sun } from 'lucide-react';
-import { APP_VERSION } from '../data/courses';
 import type { Theme } from '../hooks/useProgress';
 
 interface TopBarProps {
   mode: 'hub' | 'course' | 'lesson';
   activeCourseTitle?: string;
   activeModuleTitle?: string;
+  activeLessonTitle?: string;
   completedCount: number;
   totalCount: number;
   theme: Theme;
@@ -20,6 +20,7 @@ export function TopBar({
   mode,
   activeCourseTitle,
   activeModuleTitle,
+  activeLessonTitle,
   completedCount,
   totalCount,
   theme,
@@ -54,7 +55,6 @@ export function TopBar({
           </svg>
         </span>
         <span className="brand__title">Learn AI/ML</span>
-        <span className="brand__pill">{APP_VERSION}</span>
       </button>
 
       {activeCourseTitle && mode !== 'hub' && (
@@ -74,7 +74,21 @@ export function TopBar({
           {mode === 'lesson' && activeModuleTitle && (
             <>
               <span className="breadcrumb__sep" aria-hidden="true">/</span>
-              <span className="breadcrumb__current">{activeModuleTitle}</span>
+              {onGoCourse ? (
+                <button type="button" className="breadcrumb__link" onClick={onGoCourse}>
+                  {activeModuleTitle}
+                </button>
+              ) : (
+                <span>{activeModuleTitle}</span>
+              )}
+            </>
+          )}
+          {mode === 'lesson' && activeLessonTitle && (
+            <>
+              <span className="breadcrumb__sep" aria-hidden="true">/</span>
+              <span className="breadcrumb__current" aria-current="page">
+                {activeLessonTitle}
+              </span>
             </>
           )}
         </nav>

@@ -2,29 +2,30 @@
 
 ## Code Block & Terminal Color Standard (Mandatory)
 
-All code snippets and terminal displays in this webapp **MUST** use the **VS Code Dark Modern** color palette below, implemented via the lossless zero-dependency tokenizer in `src/utils/highlightPython.ts` and `.tok-*` styles in `src/styles/global.css`. Never render raw unhighlighted code blocks or use `dangerouslySetInnerHTML`.
+All code blocks (Python **and** SQL) and terminal displays in this webapp **MUST** use the **WSQ warm charcoal** surface tokens (`src/styles/tokens.css`) paired with lossless zero-dependency tokenizers (`src/utils/highlightPython.ts` and `src/utils/highlightSql.ts`). Never render raw unhighlighted code blocks or use `dangerouslySetInnerHTML`.
 
-| Token / Element | Hex Color | CSS Class |
-| --- | --- | --- |
-| Code background | `#1a1a1a` | `.code-wrap`, `.code-pre` |
-| Header bar background | `#141414` | `.code-header` |
-| Border | `#2e2e2e` | `.code-wrap` |
-| Default text / punctuation | `#d4d4d4` | `.tok-punct` |
-| Control keywords (`from`, `import`, `if`, `else`, `for`, `return`, `raise`, `try`, `except`, `with`) | `#c586c0` | `.tok-keyword-ctrl` |
-| Declaration keywords (`class`, `def`, `async`, `await`, `lambda`, `True`, `False`, `None`) | `#569cd6` | `.tok-keyword-def` |
-| Types, classes & modules (`BaseModel`, `str`, `int`, `ValueError`, `classmethod`) | `#4ec9b0` | `.tok-type` |
-| Functions & decorators (`@field_validator`, `score_positive`, calls) | `#dcdcaa` | `.tok-function`, `.tok-decorator` |
-| Strings (`"..."`, `'...'`, `f"..."`) | `#ce9178` | `.tok-string` |
-| Variables & parameters | `#9cdcfe` | `.tok-variable` |
-| Numbers | `#b5cea8` | `.tok-number` |
-| Comments (italic) | `#6a9955` | `.tok-comment` |
-| Brackets (`()`, `[]`, `{}`) | `#ffd700` | `.tok-bracket` |
+| Token / Element | Light Theme | Dark Theme | CSS Variable / Class |
+| --- | --- | --- | --- |
+| Code background | `#24221f` | `#0f0e0d` | `--code-bg` (`.code-wrap`, `.code-pre`) |
+| Header bar background | `#1d1b18` | `#161513` | `--code-header-bg` (`.code-header`) |
+| Border / divider | `#2f2c28` | `#1b1a18` | `--code-line` |
+| Active SQL line highlight | `#4a2a24` | `#3a1f1a` | `--code-hl` (`.sql-line.is-active`) |
+| Default text / identifiers / brackets | `#ebe5d9` | `#ebe5d9` | `--code-ink` (`.tok-variable`, `.tok-bracket`) |
+| Keywords (`CREATE`, `TABLE`, `PRIMARY KEY`, `SELECT`, `FROM`, `WHERE`, `def`, `class`, `import`) | `#f39a7d` | `#f39a7d` | `.tok-keyword-ctrl`, `.tok-keyword-def` |
+| Types (`INT`, `TEXT`, `NUMERIC`, `BaseModel`, `str`, `int`) | `#7eb6e6` | `#7eb6e6` | `.tok-type` |
+| Functions & decorators (`COUNT`, `SUM`, `@tool`) | `#f0c26a` | `#f0c26a` | `.tok-function`, `.tok-decorator` |
+| Strings (`'...'`, `"..."`) | `#9bd4a8` | `#9bd4a8` | `.tok-string` |
+| Numbers | `#f0c26a` | `#f0c26a` | `.tok-number` |
+| Comments (italic) | `#8d877b` | `#8d877b` | `.tok-comment` |
+| Punctuation | `#cbc5b9` | `#cbc5b9` | `.tok-punct` |
 
-- **Code font stack**: `'Menlo', 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Monaco, monospace` at `13px`, `line-height: 1.58`, `font-weight: 400`, ligatures disabled (`liga 0`, `calt 0`).
+- **Code font stack**: `'JetBrains Mono', 'Menlo', 'SF Mono', ui-monospace, SFMono-Regular, Monaco, monospace` at `13px`, `line-height: 1.58`, `font-weight: 400`, ligatures disabled (`liga 0`, `calt 0`).
+- **Heading / UI font stack**: `Newsreader` editorial serif headings + `Inter` UI + `JetBrains Mono` data/SQL/badges.
 
 ## Course & UI Rules
 
-- Keep the Claude warm parchment theme (`src/styles/tokens.css`) with light & dark modes.
+- Keep the warm parchment palette (`#f3f0e9` light / `#141311` dark) with semantic **Role A** (coral `#e8714f`), **Role B** (teal `#2e9387`), and **Role C** (amber `#e0a030`) colors for SQL tables & animations.
+- Keep tactile **ink-bordered offset-shadow buttons** (`1.5px solid var(--ink)` + `var(--pop-shadow-sm)`) consistent everywhere, including the SQL stage dock, collapsed pill, and timeline controls. Use **Inter sans** for SQL lesson headings and **Course Overview** (`CourseOverview`) page headings.
 - Keep `course_repo/` 100% backend-free and copy-only (no in-browser code execution or local runners); users copy code/filenames into local files. Progress uses `localStorage` + `BackupDialog` timestamped `.zip` export/import.
 - Do not reintroduce `01_` / folder-name prefixes in the UI; use `Track <n>` and clickable breadcrumbs.
 - Keep track `15` (`Forward Deployed Engineer`) marked with the gold achievement `Final` badge.

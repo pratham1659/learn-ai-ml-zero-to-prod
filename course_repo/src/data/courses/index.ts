@@ -1,9 +1,10 @@
 import type { Course, Lesson, Module } from '../../types/course';
 import { COURSE_MODULES as AGENTIC_MODULES } from '../modules';
 import { GENAI_MODULES } from './genai';
+import { SQL_MODULES } from './sql';
 
 export const APP_VERSION = 'v1.0';
-export const LAST_UPDATED = 'Dec 18, 2026';
+export const LAST_UPDATED = 'Dec 20, 2026';
 
 export const COURSES: Course[] = [
   {
@@ -26,13 +27,12 @@ export const COURSES: Course[] = [
     folderName: 'SQLDatabases',
     title: 'SQL & Databases',
     shortTitle: 'SQL & DBs',
-    description: 'Relational modeling, joins, indexing, Postgres, Redis caching, and vector stores like pgvector & Chroma.',
+    description: 'Watch SQL run step by step: tables, SELECT filters, writes, marching PK↔FK joins, GROUP BY, and live app previews.',
     tone: 'sky',
-    status: 'coming-soon',
+    status: 'live',
     difficulty: 'Beginner',
     version: APP_VERSION,
-    plannedSections: ['Joins & Indexing', 'Postgres & Transactions', 'Redis & Vector Stores'],
-    modules: [],
+    modules: SQL_MODULES,
   },
   {
     id: 'fastapi',

@@ -1,3 +1,5 @@
+import type { SqlStageData } from './sql';
+
 export type NodeTone =
   | 'sage'
   | 'lavender'
@@ -121,6 +123,7 @@ export interface Lesson {
   comparison?: ComparisonTable;
   quiz: QuizQuestion;
   lab?: LessonLab;
+  sqlLab?: SqlStageData;
   sourceRef?: string;
 }
 
