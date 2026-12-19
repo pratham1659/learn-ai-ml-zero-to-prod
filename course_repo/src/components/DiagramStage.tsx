@@ -7,6 +7,8 @@ interface DiagramStageProps {
   stepIndex: number;
   viewBox?: [number, number];
   compact?: boolean;
+  selectedNodeId?: string | null;
+  onSelectNode?: (nodeId: string) => void;
 }
 
 const TONE_FILL: Record<NodeTone, string> = {
@@ -178,12 +180,28 @@ export function DiagramStage({
   stepIndex,
   viewBox = [760, 320],
   compact = false,
+  selectedNodeId = null,
+  onSelectNode,
 }: DiagramStageProps) {
   const [vbW, vbH] = viewBox;
   const nodeMap = new Map(nodes.map((n) => [n.id, n]));
   const activeNodeSet = new Set(step.activeNodes);
   const visitedNodeSet = new Set(step.visitedNodes ?? []);
   const activeEdgeSet = new Set(step.activeEdges ?? []);
+
+  // Click-to-spotlight neighbor set
+  const spotNeighbors = new Set<string>();
+  const spotEdges = new Set<string>();
+  if (selectedNodeId) {
+    spotNeighbors.add(selectedNodeId);
+    for (const edge of edges) {
+      if (edge.from === selectedNodeId || edge.to === selectedNodeId) {
+        spotEdges.add(edge.id);
+        spotNeighbors.add(edge.from);
+        spotNeighbors.add(edge.to);
+      }
+    }
+  }
 
   const packets: DiagramPacket[] = step.packets
     ? step.packets
@@ -237,21 +255,23 @@ export function DiagramStage({
           const info = pathMap.get(edge.id);
           if (!info?.d) return null;
           const isActive = activeEdgeSet.has(edge.id);
-          const stroke = isActive ? 'var(--wire-active)' : 'var(--wire)';
+          const isEdgeSpot = spotEdges.has(edge.id);
+          const isEdgeSpotDim = Boolean(selectedNodeId) && !isEdgeSpot;
+          const stroke = isActive || isEdgeSpot ? 'var(--wire-active)' : 'var(--wire)';
           const labelW = edge.label ? Math.max(46, edge.label.length * 6.8 + 14) : 0;
 
           return (
-            <g key={edge.id}>
+            <g key={edge.id} opacity={isEdgeSpotDim ? 0.2 : 1} style={{ transition: 'opacity 0.2s ease' }}>
               <path
                 d={info.d}
                 fill="none"
                 stroke={stroke}
-                strokeWidth={isActive ? 2.6 : 1.75}
-                strokeDasharray={edge.dashed && !isActive ? '5 4' : undefined}
+                strokeWidth={isActive || isEdgeSpot ? 2.6 : 1.75}
+                strokeDasharray={edge.dashed && !isActive && !isEdgeSpot ? '5 4' : undefined}
                 strokeLinecap="round"
-                className={isActive ? 'edge-active-flow' : undefined}
-                markerEnd={`url(#${isActive ? markerActiveId : markerId})`}
-                opacity={isActive ? 1 : 0.72}
+                className={isActive || isEdgeSpot ? 'edge-active-flow' : undefined}
+                markerEnd={`url(#${isActive || isEdgeSpot ? markerActiveId : markerId})`}
+                opacity={isActive || isEdgeSpot ? 1 : 0.72}
               />
               {edge.label && (
                 <g transform={`translate(${info.lx}, ${info.ly})`}>
@@ -289,6 +309,8 @@ export function DiagramStage({
           const x = node.x - w / 2;
           const y = node.y - h / 2;
           const isActive = activeNodeSet.has(node.id);
+          const isSpotActive = spotNeighbors.has(node.id);
+          const isSpotDim = Boolean(selectedNodeId) && !isSpotActive;
           const isVisited = visitedNodeSet.has(node.id);
           const isPaused = step.pausedNode === node.id;
           const isTerminal = node.kind === 'terminal';
@@ -296,7 +318,7 @@ export function DiagramStage({
           const fill = TONE_FILL[node.tone];
           const highlightStroke = isPaused
             ? 'var(--warn-ink)'
-            : isActive
+            : isActive || (selectedNodeId === node.id)
               ? 'var(--accent)'
               : isVisited
                 ? TONE_EDGE[node.tone]
@@ -306,8 +328,30 @@ export function DiagramStage({
           return (
             <g
               key={node.id}
-              style={{ transition: 'opacity 0.2s ease' }}
-              opacity={!isActive && !isVisited && activeNodeSet.size > 0 && !isTerminal ? 0.78 : 1}
+              style={{
+                transition: 'opacity 0.2s ease',
+                cursor: onSelectNode ? 'pointer' : 'default',
+              }}
+              opacity={
+                isSpotDim
+                  ? 0.24
+                  : !isActive && !isVisited && activeNodeSet.size > 0 && !isTerminal
+                    ? 0.78
+                    : 1
+              }
+              onClick={onSelectNode ? () => onSelectNode(node.id) : undefined}
+              role={onSelectNode ? 'button' : undefined}
+              tabIndex={onSelectNode ? 0 : undefined}
+              onKeyDown={
+                onSelectNode
+                  ? (e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onSelectNode(node.id);
+                      }
+                    }
+                  : undefined
+              }
             >
               {/* Tactile offset shadow */}
               <rect
