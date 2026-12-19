@@ -308,21 +308,21 @@ app = g.compile(checkpointer=MemorySaver())`,
         explanation: 'Conditional routing isolates high-risk releases, interrupt() pauses before deploy_prod, and the checkpointer persists state until Command(resume=...).',
       },
       lab: {
-        title: 'Interactive Deploy-Approval Lab',
+        title: 'Deploy-Approval Code Walkthrough',
         description:
-          'Run each section step by step like a notebook. Works offline in Preview Mode, or connect the local uv runner to execute real Python and LangGraph on your machine.',
+          'Copy each section into your local deploy_capstone.py file (or download the full script) and run it with uv from your terminal.',
         filename: 'deploy_capstone.py',
         uvPackages: ['langgraph', 'pydantic', 'python-dotenv'],
         envVars: [
           {
             key: 'GROQ_API_KEY',
-            placeholder: 'gsk_... (optional)',
+            placeholder: 'gsk_your_key_here',
             hint: 'Optional: only needed if you extend nodes with live LLM calls.',
           },
           {
             key: 'LANGSMITH_API_KEY',
-            placeholder: 'lsv2_... (optional)',
-            hint: 'Optional: enables LangSmith trace logging when running locally.',
+            placeholder: 'lsv2_your_key_here',
+            hint: 'Optional: enables LangSmith trace logging locally.',
           },
           {
             key: 'DEPLOY_TARGET_SERVICE',
@@ -354,7 +354,6 @@ class ReleaseState(BaseModel):
 
 service_name = os.getenv("DEPLOY_TARGET_SERVICE") or "payments-api"
 print("Schema ready for:", service_name)`,
-            simulatedOutput: 'Schema ready for: payments-api',
           },
           {
             id: 'cell-2-parallel',
@@ -374,7 +373,6 @@ def score_risk(state: ReleaseState) -> dict:
     risk = "high" if high_risk else "low"
     print(f"[score_risk] checks={state.checks} -> risk={risk}")
     return {"risk": risk}`,
-            simulatedOutput: 'Defined nodes: sec_scan, load_test, score_risk',
           },
           {
             id: 'cell-3-hitl',
@@ -394,7 +392,6 @@ def deploy_prod(state: ReleaseState) -> dict:
 
 def route_risk(state: ReleaseState) -> str:
     return "sre_approve" if state.risk == "high" else "deploy_prod"`,
-            simulatedOutput: 'Defined HITL gate & conditional router',
           },
           {
             id: 'cell-4-compile',
@@ -419,23 +416,15 @@ app = builder.compile(checkpointer=MemorySaver())
 cfg = {"configurable": {"thread_id": "release-42"}}
 paused = app.invoke({"service": service_name}, config=cfg)
 print("Paused interrupt:", paused.get("__interrupt__"))`,
-            simulatedOutput: `[sec_scan] scanning payments-api...
-[load_test] testing payments-api...
-[score_risk] checks=['sec:0-vulns', 'load:p95-42ms'] -> risk=high
-Paused interrupt: [Interrupt(value='Approve prod rollout for payments-api?')]`,
           },
           {
             id: 'cell-5-resume',
             title: '5. Resume with Command(resume=decision)',
             explanation:
-              'Choose Approve or Reject below to send Command(resume=...) back into the exact same thread_id. Notice how no check re-runs—LangGraph resumes straight from the checkpoint.',
-            isHitl: true,
-            hitlPrompt: 'Approve prod rollout for payments-api?',
+              'Send Command(resume=...) back into the exact same thread_id. Try setting HITL_DECISION=yes or HITL_DECISION=no in your terminal to test both branches.',
             code: `decision = os.getenv("HITL_DECISION", "yes")
 final_state = app.invoke(Command(resume=decision), config=cfg)
 print("Final state:", final_state)`,
-            simulatedOutput: `[deploy_prod] rolling out payments-api
-Final state: {'service': 'payments-api', 'checks': ['sec:0-vulns', 'load:p95-42ms'], 'risk': 'high', 'approved': True, 'deployed': True, 'status': 'healthy'}`,
           },
         ],
       },

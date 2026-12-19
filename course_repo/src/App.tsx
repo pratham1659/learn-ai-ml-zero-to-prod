@@ -1,11 +1,12 @@
 import { ArrowLeft, ArrowRight, Check, Lightbulb, Play } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CommandPalette } from './components/CommandPalette';
 import { CourseOverview } from './components/CourseOverview';
 import { DiagramStage } from './components/DiagramStage';
 import { Footer } from './components/Footer';
 import { LandingHero } from './components/LandingHero';
 import { LessonPanel } from './components/LessonPanel';
+import { RobotLoader } from './components/RobotLoader';
 import { Sidebar } from './components/Sidebar';
 import { StateInspector } from './components/StateInspector';
 import { StepControls } from './components/StepControls';
@@ -41,6 +42,28 @@ export function App() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [loading, setLoading] = useState<{ visible: boolean; label: string }>({
+    visible: true,
+    label: 'Warming up Learn AI/ML...',
+  });
+  const loaderTimerRef = useRef<number | null>(null);
+
+  const flashLoader = useCallback((label: string, ms = 420) => {
+    if (loaderTimerRef.current) window.clearTimeout(loaderTimerRef.current);
+    setLoading({ visible: true, label });
+    loaderTimerRef.current = window.setTimeout(() => {
+      setLoading((prev) => ({ ...prev, visible: false }));
+    }, ms);
+  }, []);
+
+  useEffect(() => {
+    loaderTimerRef.current = window.setTimeout(() => {
+      setLoading((prev) => ({ ...prev, visible: false }));
+    }, 580);
+    return () => {
+      if (loaderTimerRef.current) window.clearTimeout(loaderTimerRef.current);
+    };
+  }, []);
 
   const flatIndex = useMemo(() => {
     const found = ALL_COURSE_LESSONS.findIndex((x) => x.lesson.id === activeLessonId);
@@ -73,6 +96,7 @@ export function App() {
   const selectLesson = useCallback(
     (lessonId: string) => {
       const entry = ALL_COURSE_LESSONS.find((x) => x.lesson.id === lessonId) ?? ALL_COURSE_LESSONS[0];
+      flashLoader(`Opening ${entry.lesson.shortTitle}...`, 380);
       setActiveCourseId(entry.course.id);
       setActiveLessonId(entry.lesson.id);
       setLastLessonId(entry.lesson.id);
@@ -81,17 +105,21 @@ export function App() {
       setMode('lesson');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [setLastLessonId]
+    [setLastLessonId, flashLoader]
   );
 
-  const openCourse = useCallback((courseId: string) => {
-    const target = LIVE_COURSES.find((c) => c.id === courseId);
-    if (!target) return;
-    setActiveCourseId(target.id);
-    setIsPlaying(false);
-    setMode('course');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const openCourse = useCallback(
+    (courseId: string) => {
+      const target = LIVE_COURSES.find((c) => c.id === courseId);
+      if (!target) return;
+      flashLoader(`Loading ${target.title}...`, 420);
+      setActiveCourseId(target.id);
+      setIsPlaying(false);
+      setMode('course');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [flashLoader]
+  );
 
   const switchCourseInSidebar = useCallback(
     (courseId: string) => {
@@ -149,6 +177,7 @@ export function App() {
   }, [mode, searchOpen, lesson.steps.length, stepIndex]);
 
   const goHub = () => {
+    flashLoader('Back to All Courses...', 360);
     setIsPlaying(false);
     setMode('hub');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -383,6 +412,8 @@ export function App() {
         onClose={() => setSearchOpen(false)}
         onSelectLesson={selectLesson}
       />
+
+      <RobotLoader visible={loading.visible} label={loading.label} />
     </div>
   );
 }
