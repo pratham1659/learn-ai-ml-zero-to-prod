@@ -9,7 +9,7 @@ Original design-system notes synthesized from inspecting the public styling of [
 | **UI & Headings** | `'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif` | `400–700` | Titles, prose, buttons, table headers |
 | **SQL, Data & Badges** | `'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace` | `400–700` | SQL lines, row cells, IDs, PK/FK badges |
 
-> **Compatibility note with `course_repo/CLAUDE.md`:** Existing Python code blocks currently enforce `'Menlo', 'SF Mono', 'JetBrains Mono'` and VS Code Dark Modern colors (`#1a1a1a`). Before switching global fonts or code block palettes, confirm whether to keep Dark Modern inside Python code blocks and apply the warm SQL colors specifically to the **SQL stage**, or unify both.
+> **Compatibility note with `course_repo/AGENTS.md`:** Existing Python code blocks currently enforce `'Menlo', 'SF Mono', 'JetBrains Mono'` and VS Code Dark Modern colors (`#1a1a1a`). Before switching global fonts or code block palettes, confirm whether to keep Dark Modern inside Python code blocks and apply the warm SQL colors specifically to the **SQL stage**, or unify both.
 
 ## 2. Color Tokens — Light Theme
 

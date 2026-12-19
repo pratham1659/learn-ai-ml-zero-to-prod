@@ -26,6 +26,7 @@ All code blocks (Python **and** SQL) and terminal displays in this webapp **MUST
 
 - Keep the warm parchment palette (`#f3f0e9` light / `#141311` dark) with semantic **Role A** (coral `#e8714f`), **Role B** (teal `#2e9387`), and **Role C** (amber `#e0a030`) colors for SQL tables & animations.
 - Keep tactile **ink-bordered offset-shadow buttons** (`1.5px solid var(--ink)` + `var(--pop-shadow-sm)`) consistent everywhere, including the SQL stage dock, collapsed pill, and timeline controls. Use **Inter sans** for SQL lesson headings and **Course Overview** (`CourseOverview`) page headings.
+- Keep SQL snippets cleanly **multi-line and column-aligned** (`CREATE TABLE` types, `AS` aliases, `AND` clauses, tuples) inside a compact scrollable code view (`.wsq-sql-side .code-pre`, `max-height: 174px`, `overflow: auto`), and highlight executing lines + `Runs as` clause chips live via `analyzeSqlExecution`.
 - Keep `course_repo/` 100% backend-free and copy-only (no in-browser code execution or local runners); users copy code/filenames into local files. Progress uses `localStorage` + `BackupDialog` timestamped `.zip` export/import.
 - Do not reintroduce `01_` / folder-name prefixes in the UI; use `Track <n>` and clickable breadcrumbs.
 - Keep track `15` (`Forward Deployed Engineer`) marked with the gold achievement `Final` badge.

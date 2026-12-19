@@ -140,7 +140,7 @@ export function App() {
     }
     const id = window.setTimeout(() => {
       setStepIndex((s) => Math.min(totalSteps - 1, s + 1));
-    }, 2400);
+    }, 4200);
     return () => window.clearTimeout(id);
   }, [isPlaying, mode, stepIndex, totalSteps]);
 

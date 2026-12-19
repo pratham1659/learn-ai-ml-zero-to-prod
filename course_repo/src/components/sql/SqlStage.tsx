@@ -4,9 +4,9 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Code2,
   Copy,
   Database,
+  FileCode2,
   Globe,
   Maximize2,
   Minus,
@@ -42,10 +42,105 @@ interface SqlStageProps {
   onNextLesson: () => void;
 }
 
+const EXEC_LINE_RULES: { label: string; re: RegExp }[] = [
+  { label: 'CREATE', re: /^CREATE\s+TABLE\b/ },
+  { label: 'INSERT', re: /^INSERT\s+INTO\b/ },
+  { label: 'VALUES', re: /^VALUES\b/ },
+  { label: 'UPDATE', re: /^UPDATE\b/ },
+  { label: 'DELETE', re: /^DELETE\s+FROM\b/ },
+  { label: 'ON CONFLICT', re: /^ON\s+CONFLICT\b/ },
+  { label: 'SET', re: /^(?:DO\s+UPDATE\s+)?SET\b/ },
+  { label: 'SELECT', re: /^SELECT\b/ },
+  { label: 'FROM', re: /^FROM\b/ },
+  { label: 'JOIN', re: /^(?:INNER|LEFT|RIGHT|FULL|CROSS)?\s*JOIN\b/ },
+  { label: 'WHERE', re: /^WHERE\b/ },
+  { label: 'GROUP BY', re: /^GROUP\s+BY\b/ },
+  { label: 'HAVING', re: /^HAVING\b/ },
+  { label: 'ORDER BY', re: /^ORDER\s+BY\b/ },
+  { label: 'LIMIT', re: /^LIMIT\b/ },
+  { label: 'RETURNING', re: /^RETURNING\b/ },
+];
+
+const EXEC_PRIORITY = [
+  'CREATE',
+  'INSERT',
+  'VALUES',
+  'UPDATE',
+  'DELETE',
+  'FROM',
+  'JOIN',
+  'WHERE',
+  'GROUP BY',
+  'HAVING',
+  'ON CONFLICT',
+  'SET',
+  'SELECT',
+  'ORDER BY',
+  'LIMIT',
+  'RETURNING',
+];
+
+function analyzeSqlExecution(lines: string[]) {
+  const lineStage: (string | null)[] = [];
+  const present = new Set<string>();
+  let current: string | null = null;
+  let parenDepth = 0;
+
+  for (const raw of lines) {
+    const cleaned = raw
+      .replace(/--.*$/, '')
+      .replace(/'(?:''|[^'])*'/g, "''")
+      .trim()
+      .toUpperCase();
+
+    if (!cleaned) {
+      lineStage.push(null);
+      if (parenDepth === 0) current = null;
+      continue;
+    }
+
+    if (parenDepth === 0) {
+      const matched = EXEC_LINE_RULES.find((rule) => rule.re.test(cleaned));
+      if (matched) {
+        current = matched.label;
+        present.add(matched.label);
+      }
+    }
+
+    lineStage.push(current);
+
+    for (const ch of cleaned) {
+      if (ch === '(') parenDepth += 1;
+      else if (ch === ')' && parenDepth > 0) parenDepth -= 1;
+    }
+    if (cleaned.endsWith(';') && parenDepth === 0) {
+      current = null;
+    }
+  }
+
+  const order = EXEC_PRIORITY.filter((stage) => present.has(stage));
+  return {
+    lineStage,
+    order: order.length > 0 ? order : ['RUN'],
+  };
+}
+
 interface LinkLine {
   key: string;
   d: string;
   tone: 'a' | 'b' | 'c';
+}
+
+function summarizeSqlPill(sql: string): string {
+  const raw = sql
+    .split('\n')
+    .filter((l) => !l.trim().startsWith('--'))
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .replace(/;$/, '');
+  return raw || 'RUN SQL';
 }
 
 function renderVal(val: SqlCellValue) {
@@ -146,20 +241,48 @@ export function SqlStage({
 
   const sqlLines = useMemo(() => sqlLab.sql.split('\n'), [sqlLab.sql]);
   const activeLineSet = useMemo(() => new Set(step.activeLines), [step.activeLines]);
+  const hasActiveLines = step.activeLines.length > 0;
+  const isIdleNoQuery = stepIndex === 0 && !hasActiveLines && step.result.rows.length === 0;
+  const displayedSqlLines = useMemo(
+    () =>
+      isIdleNoQuery
+        ? ['-- the page is open,', "-- but it hasn't asked for anything yet"]
+        : sqlLines,
+    [isIdleNoQuery, sqlLines]
+  );
+  const sqlPreRef = useRef<HTMLPreElement>(null);
 
-  const execOrder = useMemo(() => {
-    const up = sqlLab.sql.toUpperCase();
-    const stages: string[] = [];
-    if (up.includes('FROM')) stages.push('FROM');
-    if (up.includes('JOIN')) stages.push('JOIN');
-    if (up.includes('WHERE')) stages.push('WHERE');
-    if (up.includes('GROUP BY')) stages.push('GROUP BY');
-    if (up.includes('HAVING')) stages.push('HAVING');
-    if (up.includes('SELECT')) stages.push('SELECT');
-    if (up.includes('ORDER BY')) stages.push('ORDER BY');
-    if (up.includes('LIMIT')) stages.push('LIMIT');
-    return stages.length > 0 ? stages : ['RUN'];
-  }, [sqlLab.sql]);
+  const execInfo = useMemo(() => analyzeSqlExecution(sqlLines), [sqlLines]);
+  const execOrder = execInfo.order;
+
+  const activeExecStages = useMemo(() => {
+    const active = new Set<string>();
+    for (const ln of step.activeLines) {
+      const stage = execInfo.lineStage[ln - 1];
+      if (stage) active.add(stage);
+    }
+    return active;
+  }, [step.activeLines, execInfo.lineStage]);
+
+  const activeExecLabel = useMemo(() => {
+    const ordered = execOrder.filter((stage) => activeExecStages.has(stage));
+    if (ordered.length === 0) return null;
+    if (ordered.length === 1) return ordered[0];
+    return `${ordered[0]} +${ordered.length - 1}`;
+  }, [execOrder, activeExecStages]);
+
+  const firstActiveExecIdx = useMemo(
+    () => execOrder.findIndex((stage) => activeExecStages.has(stage)),
+    [execOrder, activeExecStages]
+  );
+
+  // Scroll the first executing SQL line into view when stepping
+  useEffect(() => {
+    const pre = sqlPreRef.current;
+    if (!pre || !hasActiveLines) return;
+    const activeEl = pre.querySelector('.sql-line.is-active') as HTMLElement | null;
+    activeEl?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [stepIndex, sqlLab.filename, hasActiveLines]);
 
   const copySql = async () => {
     try {
@@ -192,6 +315,31 @@ export function SqlStage({
     if (el) rowRefs.current.set(key, el);
     else rowRefs.current.delete(key);
   };
+
+  // Overhead request / response pill summary (matches floating pill in video)
+  const wirePill = useMemo(() => {
+    if (step.result.rows.length > 0) {
+      const rCount = step.result.rows.length;
+      const cCount = step.app?.items?.length ?? Math.min(rCount, 6);
+      return {
+        mode: 'res' as const,
+        text: `${rCount} row${rCount === 1 ? '' : 's'} → ${cCount} card${cCount === 1 ? '' : 's'}`,
+      };
+    }
+    if (step.activeLines.length > 0) {
+      return {
+        mode: 'req' as const,
+        text: summarizeSqlPill(sqlLab.sql),
+      };
+    }
+    return null;
+  }, [step.result.rows.length, step.app?.items?.length, step.activeLines, sqlLab.sql]);
+
+  const showNotOnPagePill = useMemo(() => {
+    if (step.result.rows.length > 0) return false;
+    const states = Object.values(step.rowStates ?? {}).flatMap((m) => Object.values(m));
+    return states.some((st) => st === 'dropped' || st === 'shake' || st === 'active');
+  }, [step.result.rows.length, step.rowStates]);
 
   useLayoutEffect(() => {
     const container = flowRef.current;
@@ -284,7 +432,7 @@ export function SqlStage({
   const zoomOut = () => setZoom((z) => Math.max(0.5, Number((z - 0.15).toFixed(2))));
   const zoomIn = () => setZoom((z) => Math.min(2.2, Number((z + 0.15).toFixed(2))));
 
-  const appItems = step.app?.items ?? step.result.rows.slice(0, 5).map((r) => ({
+  const appItems = step.app?.items ?? step.result.rows.slice(0, 6).map((r) => ({
     title: String(r.cells[0] ?? 'row'),
     meta: r.cells.slice(1).map((v) => (v === null ? 'NULL' : String(v))).join(' · ') || 'matched',
     badge: r.barPct !== undefined ? `${r.barPct}%` : undefined,
@@ -298,15 +446,20 @@ export function SqlStage({
         <div
           ref={canvasRef}
           className={`wsq-canvas ${dragging ? 'is-dragging' : ''}`}
-          style={{
-            backgroundPosition: `${pan.x}px ${pan.y}px`,
-          }}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
           onDoubleClick={fitView}
         >
+          {/* GPU-composited blueprint grid (zero repaint on pan) */}
+          <div
+            className="wsq-grid-bg"
+            style={{
+              transform: `translate3d(${pan.x % 100}px, ${pan.y % 100}px, 0)`,
+            }}
+            aria-hidden="true"
+          />
           {/* Floating Top Bar: Lesson Context + Color Legend */}
           <div className="wsq-canvas-top">
             <div className="collapsed-pill collapsed-pill--static">
@@ -338,8 +491,24 @@ export function SqlStage({
           <div className="wsq-scene-clip">
             <div
               className="wsq-scene"
-              style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}
+              style={{ transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})` }}
             >
+              {/* Overhead Query / Response Wire Pill (APP <-> DATABASE) */}
+              <div className={`wsq-wire-lane ${wirePill ? `is-${wirePill.mode}` : ''}`} aria-hidden={!wirePill}>
+                <div className="wsq-wire-track" />
+                {wirePill && (
+                  <div
+                    key={`${stepIndex}-${wirePill.mode}-${wirePill.text}`}
+                    className={`wsq-wire-pill wsq-wire-pill--${wirePill.mode}`}
+                  >
+                    <span className="wsq-wire-pill__icon" aria-hidden="true">
+                      {wirePill.mode === 'req' ? <ArrowLeft size={10} strokeWidth={2.6} /> : <ArrowRight size={10} strokeWidth={2.6} />}
+                    </span>
+                    <span className="wsq-wire-pill__text">{wirePill.text}</span>
+                  </div>
+                )}
+              </div>
+
               {/* 3-Column Horizontal Flow: DATABASE -> QUERY RESULT -> APP */}
               <div className="wsq-columns" ref={flowRef}>
                 {/* Animated data-flow pipes between columns when query returns rows */}
@@ -423,7 +592,7 @@ export function SqlStage({
                                   }`}
                                   style={{
                                     gridTemplateColumns: `repeat(${tbl.columns.length}, minmax(0, 1fr))`,
-                                    animationDelay: st === 'scan' ? `${ri * 130}ms` : `${ri * 30}ms`,
+                                    animationDelay: st === 'scan' ? `${ri * 75}ms` : '0ms',
                                   }}
                                   onClick={() => toggleSpotlight(pickRowKey(row.cells))}
                                   role="button"
@@ -448,6 +617,11 @@ export function SqlStage({
                         </div>
                       );
                     })}
+                    {showNotOnPagePill && (
+                      <div className="wsq-not-on-page-wrap">
+                        <span className="wsq-not-on-page">not on the page</span>
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -494,7 +668,7 @@ export function SqlStage({
                                 } ${isSpotDim ? 'is-spot-dim' : ''}`}
                                 style={{
                                   gridTemplateColumns: `repeat(${step.result.columns.length}, minmax(0, 1fr))`,
-                                  animationDelay: `${ri * 65}ms`,
+                                  animationDelay: `${ri * 40}ms`,
                                 }}
                                 onClick={() => toggleSpotlight(pickRowKey(row.cells))}
                                 role="button"
@@ -553,7 +727,7 @@ export function SqlStage({
                       </div>
                       <span className="wsq-url-pill">
                         <Globe size={9} aria-hidden="true" />
-                        {step.app?.endpoint ?? `ops.app/${primaryTable?.name ?? 'query'}`}
+                        {step.app?.endpoint ?? `shop.app/${primaryTable?.name ?? 'query'}`}
                       </span>
                     </div>
 
@@ -588,7 +762,7 @@ export function SqlStage({
                               className={`wsq-mini-card ${isSpot ? 'is-spotlight' : ''} ${
                                 isSpotDim ? 'is-spot-dim' : ''
                               }`}
-                              style={{ animationDelay: `${140 + idx * 75}ms` }}
+                              style={{ animationDelay: `${85 + idx * 45}ms` }}
                               onClick={() => toggleSpotlight(item.title)}
                               role="button"
                               tabIndex={0}
@@ -801,11 +975,18 @@ export function SqlStage({
           <div className="wsq-side-card wsq-sql-side">
             <div className="wsq-result-side__head">
               <span className="wsq-result-side__title">
-                <Code2 size={14} color="var(--accent)" />
+                <FileCode2 size={15} color="var(--accent)" />
                 SQL
               </span>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <span className="wsq-engine-pill">postgres</span>
+                {activeExecLabel ? (
+                  <span className="wsq-exec-live-pill" title="Currently executing SQL clause">
+                    <span className="wsq-exec-live-dot" aria-hidden="true" />
+                    {activeExecLabel}
+                  </span>
+                ) : (
+                  <span className="wsq-engine-pill">postgres</span>
+                )}
                 <button
                   type="button"
                   className="wsq-mini-copy-btn"
@@ -819,14 +1000,21 @@ export function SqlStage({
             </div>
 
             <div className="code-wrap">
-              <pre className="code-pre sql-code-pre">
+              <pre
+                ref={sqlPreRef}
+                className={`code-pre sql-code-pre ${hasActiveLines ? 'has-exec' : ''}`}
+              >
                 <code>
-                  {sqlLines.map((line, i) => {
+                  {displayedSqlLines.map((line, i) => {
                     const lineNum = i + 1;
-                    const isActive = activeLineSet.has(lineNum);
+                    const isActive = !isIdleNoQuery && activeLineSet.has(lineNum);
                     const tokens = tokenizeSql(line);
                     return (
-                      <div key={lineNum} className={`sql-line ${isActive ? 'is-active' : ''}`}>
+                      <div
+                        key={isIdleNoQuery ? `idle-${lineNum}` : lineNum}
+                        className={`sql-line ${isActive ? 'is-active' : ''}`}
+                        aria-current={isActive ? 'step' : undefined}
+                      >
                         <span className="sql-line-num">{lineNum}</span>
                         <span className="sql-line-text">
                           {tokens.length === 0
@@ -849,13 +1037,28 @@ export function SqlStage({
             </div>
 
             <div className="wsq-exec-order">
-              <span>Runs as</span>
-              {execOrder.map((stage, i) => (
-                <span key={stage} className="wsq-exec-chip-wrap">
-                  {i > 0 && <span className="wsq-exec-sep">›</span>}
-                  <span className="wsq-exec-chip">{stage}</span>
-                </span>
-              ))}
+              {isIdleNoQuery ? (
+                <span className="wsq-exec-idle">No query yet.</span>
+              ) : (
+                <>
+                  <span>Runs as</span>
+                  {execOrder.map((stage, i) => {
+                    const isRunning = activeExecStages.has(stage);
+                    const isDone = !isRunning && firstActiveExecIdx > 0 && i < firstActiveExecIdx;
+                    return (
+                      <span key={stage} className="wsq-exec-chip-wrap">
+                        {i > 0 && <span className="wsq-exec-sep">›</span>}
+                        <span
+                          className={`wsq-exec-chip ${isRunning ? 'is-executing' : ''} ${isDone ? 'is-done' : ''}`}
+                          aria-current={isRunning ? 'step' : undefined}
+                        >
+                          {stage}
+                        </span>
+                      </span>
+                    );
+                  })}
+                </>
+              )}
             </div>
           </div>
         </div>
