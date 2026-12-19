@@ -25,7 +25,7 @@ All code snippets and terminal displays in this webapp **MUST** use the **VS Cod
 ## Course & UI Rules
 
 - Keep the Claude warm parchment theme (`src/styles/tokens.css`) with light & dark modes.
-- Keep `course_repo/` 100% backend-free (`localStorage` + `BackupDialog` timestamped `.zip` export/import).
+- Keep `course_repo/` 100% backend-free and copy-only (no in-browser code execution or local runners); users copy code/filenames into local files. Progress uses `localStorage` + `BackupDialog` timestamped `.zip` export/import.
 - Do not reintroduce `01_` / folder-name prefixes in the UI; use `Track <n>` and clickable breadcrumbs.
 - Keep track `15` (`Forward Deployed Engineer`) marked with the gold achievement `Final` badge.
 - Maintain all `.gitignore` rules in the **repository root `.gitignore`** only — do not create a nested `course_repo/.gitignore`.

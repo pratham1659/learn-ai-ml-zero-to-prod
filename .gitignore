@@ -27,5 +27,4 @@ node_modules/
 dist/
 .vercel/
 .vite/
-course_repo/runner/.lab_env/
 *.local

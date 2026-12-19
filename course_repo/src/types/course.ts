@@ -77,7 +77,6 @@ export interface LabEnvVar {
   key: string;
   placeholder: string;
   hint: string;
-  required?: boolean;
 }
 
 export interface LabCell {
@@ -85,11 +84,6 @@ export interface LabCell {
   title: string;
   explanation: string;
   code: string;
-  /** Output shown in Preview Mode when local uv runner is not started */
-  simulatedOutput: string;
-  /** Marks the cell that pauses for human input (shows Approve / Reject UI) */
-  isHitl?: boolean;
-  hitlPrompt?: string;
 }
 
 export interface LessonLab {

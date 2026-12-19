@@ -1,8 +1,8 @@
-import { Check, Code2, Copy, HelpCircle, Play, Sparkles, Table2 } from 'lucide-react';
+import { Check, Code2, Copy, FileCode2, FileText, HelpCircle, Sparkles, Table2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { Lesson } from '../types/course';
 import { tokenizePython } from '../utils/highlightPython';
-import { CapstoneLab } from './CapstoneLab';
+import { CodeGuide } from './CodeGuide';
 
 type TabId = 'takeaways' | 'code' | 'compare' | 'quiz' | 'lab';
 
@@ -15,12 +15,14 @@ interface LessonPanelProps {
 export function LessonPanel({ lesson, isCompleted, onPassQuiz }: LessonPanelProps) {
   const [tab, setTab] = useState<TabId>('code');
   const [copied, setCopied] = useState(false);
+  const [copiedFile, setCopiedFile] = useState(false);
   const [picked, setPicked] = useState<number | null>(null);
   const codeTokens = useMemo(() => tokenizePython(lesson.code.snippet), [lesson.code.snippet]);
 
   useEffect(() => {
     setPicked(null);
     setCopied(false);
+    setCopiedFile(false);
     setTab(lesson.lab ? 'lab' : 'code');
   }, [lesson.id, lesson.lab]);
 
@@ -31,6 +33,16 @@ export function LessonPanel({ lesson, isCompleted, onPassQuiz }: LessonPanelProp
       setTimeout(() => setCopied(false), 1600);
     } catch {
       /* clipboard may be blocked in insecure contexts */
+    }
+  };
+
+  const handleCopyFilename = async () => {
+    try {
+      await navigator.clipboard.writeText(lesson.code.filename);
+      setCopiedFile(true);
+      setTimeout(() => setCopiedFile(false), 1600);
+    } catch {
+      /* ignore */
     }
   };
 
@@ -52,7 +64,7 @@ export function LessonPanel({ lesson, isCompleted, onPassQuiz }: LessonPanelProp
             className={`tab-btn ${tab === 'lab' ? 'is-active' : ''}`}
             onClick={() => setTab('lab')}
           >
-            <Play size={14} /> Run Lab
+            <FileCode2 size={14} /> Full Code
           </button>
         )}
 
@@ -101,14 +113,28 @@ export function LessonPanel({ lesson, isCompleted, onPassQuiz }: LessonPanelProp
       </div>
 
       <div className="tab-body">
-        {tab === 'lab' && lesson.lab && <CapstoneLab lab={lesson.lab} />}
+        {tab === 'lab' && lesson.lab && <CodeGuide lab={lesson.lab} />}
 
         {tab === 'code' && (
           <div>
             <div className="code-wrap">
               <div className="code-header">
-                <span>{lesson.code.filename}</span>
-                <button type="button" className="copy-btn" onClick={handleCopy}>
+                <button
+                  type="button"
+                  className={`copy-file-pill ${copiedFile ? 'is-copied' : ''}`}
+                  onClick={handleCopyFilename}
+                  title={`Copy filename "${lesson.code.filename}"`}
+                  aria-label={`Copy filename ${lesson.code.filename}`}
+                >
+                  <FileText size={11} aria-hidden="true" />
+                  <span>{copiedFile ? `Copied: ${lesson.code.filename}` : lesson.code.filename}</span>
+                  {copiedFile ? <Check size={11} /> : <Copy size={11} />}
+                </button>
+                <button
+                  type="button"
+                  className={`copy-btn ${copied ? 'is-copied' : ''}`}
+                  onClick={handleCopy}
+                >
                   {copied ? <Check size={12} /> : <Copy size={12} />}
                   {copied ? 'Copied' : 'Copy'}
                 </button>
