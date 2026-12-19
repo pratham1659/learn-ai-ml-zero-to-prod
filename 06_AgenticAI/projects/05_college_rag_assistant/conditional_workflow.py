@@ -19,7 +19,7 @@ Ideation:
 
 How to Run:
     source venv/bin/activate
-    python 06_AgenticAI/projects/05_college_rag_assistant/app.py
+    python 06_AgenticAI/projects/05_college_rag_assistant/Conditional_workflow.py
 """
 
 import logging
@@ -212,7 +212,7 @@ if __name__ == "__main__":
     programme_map = {"1": "BCA", "2": "BBA", "3": "B.Com (H)"}
     student_programme = programme_map.get(choice, "BCA")
 
-    console.print(f"\n[green]✓ Set as {student_programme} student.[/green]\n")
+    console.print(f"\n[green]✓ Great! You're set as a {student_programme} student.[/green]\n")
 
     badge_colors = {"academic": "blue", "fee": "yellow", "general": "green"}
     lc_messages = []
