@@ -13,14 +13,13 @@ Ideation:
 
 How to Run:
     source venv/bin/activate
-    python 06_AgenticAI/03_LangGraph/06_iterative_tools.py
+    python 06_AgenticAI/03_LangGraph/06_iterative_workflow.py
 """
 
 from typing import Annotated, TypedDict
 
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
-from langchain_openai import ChatOpenAI
 from langchain_tavily import TavilySearch
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
@@ -35,7 +34,7 @@ console = Console()
 search_tool = TavilySearch(max_results=3)
 tools = [search_tool]
 
-writer_llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
+writer_llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.7)
 writer_llm_with_tools = writer_llm.bind_tools(tools)
 reviewer_llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.2)
 
@@ -84,10 +83,19 @@ REVIEWER_SYSTEM_PROMPT = (
 # 3. Define writer, tool, draft-extractor, and reviewer nodes
 def writer_node(state: State) -> dict:
     """Writes (or rewrites) the LinkedIn post; may invoke Tavily search first."""
-    attempt = state.get("attempt", 0) + 1
     topic = state["topic"]
     previous_feedback = state["review_feedback"]
+    existing_messages = state.get("messages", [])
 
+    if existing_messages and getattr(existing_messages[-1], "type", None) == "tool":
+        console.print("[bold cyan]Writing draft with Tavily search results...[/bold cyan]")
+        messages = [("system", WRITER_SYSTEM_PROMPT)] + list(existing_messages)
+        with console.status("[bold green]Writer is drafting post...", spinner="dots"):
+            response = writer_llm_with_tools.invoke(messages)
+        console.print("[green]✓ Writer Node completed.[/green]")
+        return {"messages": [response]}
+
+    attempt = state.get("attempt", 0) + 1
     console.print(f"\n[bold cyan][Attempt {attempt}] Calling Writer Node...[/bold cyan]")
     if attempt == 1:
         user_message = (
@@ -173,7 +181,7 @@ graph.add_node("reviewer", reviewer_node)
 
 graph.add_edge(START, "writer")
 graph.add_conditional_edges("writer", should_use_tool)
-graph.add_edge("tools", "reviewer")
+graph.add_edge("tools", "writer")
 graph.add_edge("extract_draft", "reviewer")
 graph.add_conditional_edges("reviewer", should_stop_looping)
 
