@@ -4,6 +4,7 @@ import type { Lesson } from '../types/course';
 import { tokenizePython } from '../utils/highlightPython';
 import { tokenizeSql } from '../utils/highlightSql';
 import { CodeGuide } from './CodeGuide';
+import { DocLinksBar } from './DocLinksBar';
 
 type TabId = 'takeaways' | 'code' | 'compare' | 'quiz' | 'lab';
 
@@ -241,6 +242,9 @@ export function LessonPanel({ lesson, isCompleted, onPassQuiz }: LessonPanelProp
           </div>
         )}
       </div>
+      {lesson.docLinks && lesson.docLinks.length > 0 && (
+        <DocLinksBar links={lesson.docLinks} />
+      )}
     </section>
   );
 }

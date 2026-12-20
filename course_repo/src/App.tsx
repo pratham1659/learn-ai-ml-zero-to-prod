@@ -6,12 +6,14 @@ import { Footer } from './components/Footer';
 import { InteractiveDiagramPane } from './components/InteractiveDiagramPane';
 import { LandingHero } from './components/LandingHero';
 import { LessonPanel } from './components/LessonPanel';
+import { RagPlaygroundStage } from './components/rag/RagPlaygroundStage';
 import { RobotLoader } from './components/RobotLoader';
 import { Sidebar } from './components/Sidebar';
 import { SqlStage } from './components/sql/SqlStage';
 import { TopBar } from './components/TopBar';
 import { ALL_COURSE_LESSONS, APP_VERSION, COURSES, LIVE_COURSES } from './data/courses';
 import { useProgress } from './hooks/useProgress';
+import { RagPlaygroundProvider } from './hooks/useRagPlayground';
 
 export function App() {
   const {
@@ -91,9 +93,11 @@ export function App() {
       : null;
 
   const sqlLab = lesson.sqlLab;
+  const ragPlayground = lesson.ragPlayground;
   const totalSteps = sqlLab ? sqlLab.steps.length : lesson.steps.length;
   const clampedStepIdx = Math.min(stepIndex, Math.max(0, totalSteps - 1));
-  const currentStep = lesson.steps[Math.min(stepIndex, lesson.steps.length - 1)];
+  const currentStep =
+    lesson.steps.length > 0 ? lesson.steps[Math.min(stepIndex, lesson.steps.length - 1)] : undefined;
   const currentSqlStep = sqlLab ? sqlLab.steps[clampedStepIdx] : null;
   const isCompleted = completedIds.includes(lesson.id);
 
@@ -144,7 +148,7 @@ export function App() {
         setSearchOpen((prev) => !prev);
         return;
       }
-      if (mode !== 'lesson' || searchOpen) return;
+      if (mode !== 'lesson' || searchOpen || ragPlayground) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
@@ -168,7 +172,7 @@ export function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [mode, searchOpen, totalSteps, stepIndex]);
+  }, [mode, searchOpen, ragPlayground, totalSteps, stepIndex]);
 
   // Double-click / double-tap outside the sidebar collapses it automatically
   useEffect(() => {
@@ -218,6 +222,7 @@ export function App() {
   };
 
   return (
+    <RagPlaygroundProvider>
     <div className="app-shell">
       <TopBar
         mode={mode}
@@ -293,7 +298,7 @@ export function App() {
             </button>
           )}
 
-          <main className={`lesson-main ${sqlLab ? 'is-sql-full' : ''} ${sidebarCollapsed ? 'has-collapsed-pill' : ''}`}>
+          <main className={`lesson-main ${sqlLab ? 'is-sql-full' : ''} ${ragPlayground ? 'is-rag-wide' : ''} ${sidebarCollapsed ? 'has-collapsed-pill' : ''}`}>
             {!sqlLab && (
               <>
                 <header className="lesson-header">
@@ -311,13 +316,33 @@ export function App() {
                   <p className="lesson-tagline">{lesson.tagline}</p>
                 </header>
 
-                <div className="analogy-strip">
-                  <Lightbulb size={18} className="analogy-strip__icon" />
-                  <div>
-                    <div className="analogy-strip__label">Analogy · {lesson.analogy.title}</div>
-                    <p className="analogy-strip__text">{lesson.analogy.body}</p>
+                {lesson.introNotes ? (
+                  <div className="analogy-strip intro-notes-strip">
+                    <Lightbulb size={18} className="analogy-strip__icon" />
+                    <div className="intro-notes__body">
+                      <div className="analogy-strip__label">{lesson.introNotes.title}</div>
+                      <p className="intro-notes__subtitle">{lesson.introNotes.subtitle}</p>
+                      <ul className="intro-notes__list">
+                        {lesson.introNotes.bullets.map((b) => (
+                          <li key={b.label} className="intro-notes__item">
+                            <strong>{b.label}:</strong> {b.body}
+                          </li>
+                        ))}
+                      </ul>
+                      {lesson.introNotes.note && (
+                        <blockquote className="intro-notes__note">{lesson.introNotes.note}</blockquote>
+                      )}
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="analogy-strip">
+                    <Lightbulb size={18} className="analogy-strip__icon" />
+                    <div>
+                      <div className="analogy-strip__label">Analogy · {lesson.analogy.title}</div>
+                      <p className="analogy-strip__text">{lesson.analogy.body}</p>
+                    </div>
+                  </div>
+                )}
               </>
             )}
 
@@ -358,7 +383,12 @@ export function App() {
                 }}
                 onToggleSidebar={() => setSidebarOpen((o) => !o)}
               />
-            ) : (
+            ) : ragPlayground ? (
+              <RagPlaygroundStage
+                initialStep={ragPlayground.initialStep}
+                lessonKey={lesson.id}
+              />
+            ) : currentStep ? (
               <InteractiveDiagramPane
                 lessonKey={lesson.id}
                 nodes={lesson.nodes}
@@ -386,17 +416,37 @@ export function App() {
                   setIsPlaying(true);
                 }}
               />
-            )}
+            ) : null}
 
             {sqlLab && (
               <div className="sql-below-fold">
-                <div className="analogy-strip">
-                  <Lightbulb size={18} className="analogy-strip__icon" />
-                  <div>
-                    <div className="analogy-strip__label">Analogy · {lesson.analogy.title}</div>
-                    <p className="analogy-strip__text">{lesson.analogy.body}</p>
+                {lesson.introNotes ? (
+                  <div className="analogy-strip intro-notes-strip">
+                    <Lightbulb size={18} className="analogy-strip__icon" />
+                    <div className="intro-notes__body">
+                      <div className="analogy-strip__label">{lesson.introNotes.title}</div>
+                      <p className="intro-notes__subtitle">{lesson.introNotes.subtitle}</p>
+                      <ul className="intro-notes__list">
+                        {lesson.introNotes.bullets.map((b) => (
+                          <li key={b.label} className="intro-notes__item">
+                            <strong>{b.label}:</strong> {b.body}
+                          </li>
+                        ))}
+                      </ul>
+                      {lesson.introNotes.note && (
+                        <blockquote className="intro-notes__note">{lesson.introNotes.note}</blockquote>
+                      )}
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="analogy-strip">
+                    <Lightbulb size={18} className="analogy-strip__icon" />
+                    <div>
+                      <div className="analogy-strip__label">Analogy · {lesson.analogy.title}</div>
+                      <p className="analogy-strip__text">{lesson.analogy.body}</p>
+                    </div>
+                  </div>
+                )}
                 <LessonPanel
                   lesson={lesson}
                   isCompleted={isCompleted}
@@ -523,5 +573,6 @@ export function App() {
 
       <RobotLoader visible={loading.visible} label={loading.label} />
     </div>
+    </RagPlaygroundProvider>
   );
 }

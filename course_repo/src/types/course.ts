@@ -1,3 +1,4 @@
+import type { DocLink, RagPlaygroundStageData } from './rag';
 import type { SqlStageData } from './sql';
 
 export type NodeTone =
@@ -109,6 +110,12 @@ export interface Lesson {
     title: string;
     body: string;
   };
+  introNotes?: {
+    title: string;
+    subtitle: string;
+    bullets: { label: string; body: string }[];
+    note?: string;
+  };
   keyTakeaways: string[];
   /** SVG diagram coordinate space (default 760x360) */
   viewBox?: [number, number];
@@ -124,6 +131,8 @@ export interface Lesson {
   quiz: QuizQuestion;
   lab?: LessonLab;
   sqlLab?: SqlStageData;
+  ragPlayground?: RagPlaygroundStageData;
+  docLinks?: DocLink[];
   sourceRef?: string;
 }
 
