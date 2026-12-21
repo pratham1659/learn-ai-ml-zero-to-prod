@@ -1,0 +1,438 @@
+import type { BlogLessonData } from '../../../types/blog';
+import type { Lesson, Module } from '../../../types/course';
+
+function makeBlogLesson(
+  id: string,
+  order: number,
+  title: string,
+  shortTitle: string,
+  tagline: string,
+  blogDoc: BlogLessonData
+): Lesson {
+  return {
+    id,
+    moduleId: 'genai-blog-foundations',
+    order,
+    title,
+    shortTitle,
+    duration: blogDoc.readTime,
+    tagline,
+    analogy: { title: blogDoc.sectionLabel, body: tagline },
+    keyTakeaways: [],
+    nodes: [],
+    edges: [],
+    steps: [],
+    code: blogDoc.code ?? { filename: 'concept.py', snippet: '' },
+    quiz: {
+      question: `Review check for ${shortTitle}`,
+      options: ['Read complete'],
+      correctIndex: 0,
+      explanation: tagline,
+    },
+    blogDoc,
+  };
+}
+
+export const genaiBlogFoundations: Module = {
+  id: 'genai-blog-foundations',
+  order: 1,
+  title: 'Generative AI & LLM Foundations',
+  shortTitle: 'LLM Foundations',
+  description:
+    'Core concepts behind generative models, tokens, embeddings, autoregressive decoding, parameters, training vs inference, and hallucinations.',
+  tone: 'sage',
+  lessons: [
+    makeBlogLesson(
+      'genai-blog-what-is-genai',
+      1,
+      'What is generative AI?',
+      'What Is GenAI',
+      'Models that learn patterns from training data and produce new content conditioned on a prompt or input.',
+      {
+        sectionLabel: 'LLM Foundations',
+        difficulty: 'Beginner',
+        readTime: '2 min read',
+        leadParagraphs: [
+          'Generative AI refers to models that learn patterns from training data and produce new content such as text, images, code, or audio. Instead of only assigning a label to an input, these models generate outputs conditioned on a prompt or other input.',
+        ],
+        callout: {
+          kind: 'example',
+          title: 'Conditional generation in practice',
+          body: 'A text-to-SQL model can turn “show monthly sales” into a query. An image generator can create a new product mock-up from a description. Both generate output conditioned on inputs, rather than simply returning a predefined class.',
+        },
+        bodyParagraphs: [
+          'A language model, for example, generates a response by repeatedly predicting tokens. Its outputs can be useful without being guaranteed factual.',
+        ],
+        diagram: {
+          caption: 'Generative models create new sequences conditioned on your prompt rather than returning a fixed class ID.',
+          steps: [
+            { id: 'in', label: 'Prompt / input', sublabel: '"show monthly sales"', detail: 'Natural-language instruction, image brief, or starting context.', tone: 'stone' },
+            { id: 'gen', label: 'Generative model', sublabel: 'learned patterns', detail: 'Produces plausible new content token by token from training distributions.', tone: 'sky' },
+            { id: 'out', label: 'New output', sublabel: 'SQL / text / code', detail: 'Useful draft output—still requires verification when facts matter.', tone: 'lavender' },
+          ],
+        },
+        crossLink: {
+          label: 'Next-Token Prediction Diagram',
+          description: 'Step through how an LLM predicts one token at a time from a prompt.',
+          lessonId: 'genai-m1-l1-next-token',
+        },
+      }
+    ),
+    makeBlogLesson(
+      'genai-blog-gen-vs-disc',
+      2,
+      'How does generative AI differ from discriminative AI?',
+      'Gen vs Discriminative',
+      'Discriminative models learn decision boundaries or target values; generative models learn patterns to produce new outputs.',
+      {
+        sectionLabel: 'LLM Foundations',
+        difficulty: 'Beginner',
+        readTime: '2 min read',
+        leadParagraphs: [
+          'Discriminative models learn to distinguish classes or predict target values from inputs, such as deciding whether an email is spam.',
+        ],
+        table: {
+          headers: ['Aspect', 'Generative', 'Discriminative'],
+          rows: [
+            ['Objective', 'Model data patterns or conditional outputs', 'Learn decision boundaries or target predictions'],
+            ['Example', 'Generate an email reply', 'Classify email as spam'],
+            ['Typical output', 'Text, image, audio or other content', 'Class label, score or numeric target'],
+          ],
+        },
+        bodyParagraphs: [
+          'A generative language model can also perform classification by generating one of the permitted labels.',
+        ],
+      }
+    ),
+    makeBlogLesson(
+      'genai-blog-what-is-llm',
+      3,
+      'What is a large language model?',
+      'What Is an LLM',
+      'A neural network trained on large amounts of tokenized data to model language patterns and predict successive tokens.',
+      {
+        sectionLabel: 'LLM Foundations',
+        difficulty: 'Beginner',
+        readTime: '2 min read',
+        leadParagraphs: [
+          'An LLM is a neural network trained on large amounts of text or other tokenized data to model language patterns.',
+        ],
+        checklist: [
+          {
+            label: 'What it learns',
+            body: 'Statistical patterns in sequences through large-scale training.',
+          },
+          {
+            label: 'How it works',
+            body: 'A decoder-only LLM predicts successive tokens from its context.',
+          },
+          {
+            label: 'Where it fits',
+            body: 'Chat, extraction, coding and summarization.',
+          },
+          {
+            label: 'Interview nuance',
+            body: 'More parameters do not automatically mean better task performance.',
+          },
+        ],
+        diagram: {
+          caption: 'A decoder-only LLM repeatedly maps sequence context into next-token probabilities.',
+          steps: [
+            { id: 'ctx', label: 'Context sequence', sublabel: 'tokens in window', detail: 'Prompt instructions, history, and docs tokenized into IDs.', tone: 'stone' },
+            { id: 'net', label: 'Neural layers', sublabel: 'learned patterns', detail: 'Transformer blocks extract statistical relationships across tokens.', tone: 'sky' },
+            { id: 'fit', label: 'Task output', sublabel: 'chat / code / extract', detail: 'Quality depends on data, tuning, and task fit—not parameter count alone.', tone: 'sage' },
+          ],
+        },
+      }
+    ),
+    makeBlogLesson(
+      'genai-blog-tokens',
+      4,
+      'What are tokens and why do they matter?',
+      'Tokens & Budgets',
+      'Tokens are the units a language model processes, shaping context capacity, inference cost, and latency.',
+      {
+        sectionLabel: 'LLM Foundations',
+        difficulty: 'Beginner',
+        readTime: '3 min read',
+        leadParagraphs: [
+          'Tokens are the units a language model processes, usually words, word fragments, punctuation, or bytes depending on the tokenizer. A sentence becomes a sequence of token IDs before entering the model.',
+        ],
+        widget: 'token-budget',
+        callout: {
+          kind: 'worked',
+          title: 'Token budget in practice',
+          body: 'A prompt takes 2,000 tokens, retrieved evidence takes 3,000, and a response is allowed 1,000. The system must reserve at least 6,000 tokens for these components, plus any other instructions or history. Do not estimate tokens from word count alone.',
+        },
+        bodyParagraphs: [
+          'Token counts determine how much content can fit into a context window and often influence inference cost and latency. Different tokenizers can produce different counts for exactly the same text.',
+        ],
+        code: {
+          filename: 'token_budget.py',
+          snippet: `from pydantic import BaseModel
+
+class TokenBudget(BaseModel):
+    window_limit: int
+    prompt_tokens: int
+    evidence_tokens: int
+    output_reserve: int
+
+def check_budget(budget: TokenBudget) -> int:
+    required = budget.prompt_tokens + budget.evidence_tokens + budget.output_reserve
+    return budget.window_limit - required
+
+plan = TokenBudget(
+    window_limit=8000,
+    prompt_tokens=2000,
+    evidence_tokens=3000,
+    output_reserve=1000,
+)
+print(f"Remaining headroom: {check_budget(plan)} tokens")`,
+          note: 'Always measure with the exact tokenizer used by your target model rather than multiplying word counts.',
+        },
+        crossLink: {
+          label: 'Live Tiktokenizer Playground',
+          description: 'Type any prompt or code snippet and watch exact token counts across encodings.',
+          lessonId: 'genai-m2-l3-tiktokenizer',
+        },
+      }
+    ),
+    makeBlogLesson(
+      'genai-blog-tokenization',
+      5,
+      'What is tokenization?',
+      'Tokenization',
+      'Convert raw text into discrete subword units and numeric vocabulary IDs before embedding lookup.',
+      {
+        sectionLabel: 'LLM Foundations',
+        difficulty: 'Beginner',
+        readTime: '2 min read',
+        leadParagraphs: [
+          'Tokenization converts raw text into discrete units and maps those units to numeric IDs from a vocabulary. Subword approaches split unfamiliar words into smaller reusable pieces instead of requiring every possible word to exist in the vocabulary.',
+        ],
+        diagram: {
+          caption: 'Vocabulary compatibility is essential. The same text may split differently across tokenizers.',
+          steps: [
+            {
+              id: 'raw',
+              label: 'Raw text',
+              sublabel: '"unavailability"',
+              detail: 'Incoming strings arrive as characters and punctuation before entering the model.',
+              tone: 'stone',
+            },
+            {
+              id: 'tok',
+              label: 'Subword tokenizer',
+              sublabel: 'BPE / SentencePiece',
+              detail: 'Splits rare or compound words into reusable subword pieces from a fixed vocabulary.',
+              tone: 'sky',
+            },
+            {
+              id: 'ids',
+              label: 'Token IDs',
+              sublabel: '[359, 4120, 198]',
+              detail: 'Maps each subword string to its integer index inside the model vocabulary.',
+              tone: 'amber',
+            },
+            {
+              id: 'emb',
+              label: 'Embedding lookup',
+              sublabel: 'vector per ID',
+              detail: 'Looks up each ID row in the embedding matrix to enter the Transformer layers.',
+              tone: 'lavender',
+            },
+          ],
+        },
+        bodyParagraphs: [
+          'The model learns representations for these IDs. At inference time, the tokenizer and model must be compatible; using a different vocabulary can completely change the meaning of the input.',
+        ],
+        crossLink: {
+          label: 'Compare Tokenizer Encodings',
+          description: 'See how different vocabularies split identical text into different token IDs.',
+          lessonId: 'genai-m2-l5-compare-encodings',
+        },
+      }
+    ),
+    makeBlogLesson(
+      'genai-blog-llm-embeddings',
+      6,
+      'What is an embedding in an LLM?',
+      'Embeddings in LLMs',
+      'Learned numerical vectors representing tokens internally or passages for semantic retrieval.',
+      {
+        sectionLabel: 'LLM Foundations',
+        difficulty: 'Beginner',
+        readTime: '2 min read',
+        leadParagraphs: [
+          'An embedding is a learned numerical vector that represents a token or another input in a continuous space.',
+        ],
+        table: {
+          headers: ['Representation', 'Token embedding', 'Document embedding'],
+          rows: [
+            ['Input', 'Token ID or contextual token representation', 'Sentence or passage'],
+            ['Output', 'Vector per token (contextualized in later layers)', 'Typically one vector per passage'],
+            ['Purpose', 'Internal model representation', 'Semantic retrieval or clustering'],
+          ],
+        },
+        bodyParagraphs: [
+          'Token embeddings and document embeddings serve related but distinct purposes.',
+        ],
+        crossLink: {
+          label: 'Explore Embeddings & Vector Space',
+          description: 'See how sparse vs dense vectors behave in semantic search.',
+          lessonId: 'genai-m3-l1-sparse-vs-dense',
+        },
+      }
+    ),
+    makeBlogLesson(
+      'genai-blog-autoregressive',
+      7,
+      'What is autoregressive text generation?',
+      'Autoregressive Gen',
+      'Predict one token conditioned on all previous tokens, append it, and repeat until a stop condition fires.',
+      {
+        sectionLabel: 'LLM Foundations',
+        difficulty: 'Beginner',
+        readTime: '3 min read',
+        leadParagraphs: [
+          'Autoregressive generation predicts one new token conditioned on the prompt and previously generated tokens. The selected token is appended to the sequence, and the process repeats until a stopping condition is reached.',
+        ],
+        diagram: {
+          caption: 'If the stopping condition is not met, the newly extended sequence becomes the input for the next step.',
+          steps: [
+            {
+              id: 'prompt',
+              label: 'Prompt',
+              sublabel: 'initial tokens',
+              detail: 'The starting sequence of system instructions, history, and user query.',
+              tone: 'stone',
+            },
+            {
+              id: 'predict',
+              label: 'Predict token',
+              sublabel: 'next-token dist',
+              detail: 'Forward pass outputs probabilities over the vocabulary for the next single position.',
+              tone: 'sky',
+            },
+            {
+              id: 'append',
+              label: 'Append token',
+              sublabel: 'extend sequence',
+              detail: 'The chosen token joins the sequence and conditions every step that follows.',
+              tone: 'amber',
+            },
+            {
+              id: 'stop',
+              label: 'Stop check',
+              sublabel: '<EOS> or max_tok',
+              detail: 'Terminates on end-of-sequence token, stop string, or max output budget.',
+              tone: 'lavender',
+            },
+          ],
+          loopBack: {
+            fromIndex: 3,
+            toIndex: 0,
+            label: 'repeat if needed',
+          },
+        },
+        widget: 'autoregressive-loop',
+        bodyParagraphs: [
+          'This is why longer responses typically require more decoding time. Unlike training, where many positions can be processed in parallel under causal masking, standard inference must respect the sequential dependency of generation.',
+        ],
+      }
+    ),
+    makeBlogLesson(
+      'genai-blog-parameters',
+      8,
+      'What are model parameters?',
+      'Model Parameters',
+      'Distinguish learned weights and biases updated by an optimizer from engineer-configured hyperparameters.',
+      {
+        sectionLabel: 'LLM Foundations',
+        difficulty: 'Beginner',
+        readTime: '2 min read',
+        leadParagraphs: [
+          'Parameters are learned numerical values, such as weights in linear layers and embedding matrices, adjusted during training to reduce the model’s loss.',
+        ],
+        table: {
+          headers: ['Component', 'Parameters', 'Hyperparameters'],
+          rows: [
+            ['Meaning', 'Learned values (weights, biases)', 'Chosen settings controlling training or decoding'],
+            ['Example', 'Attention projection matrix', 'Learning rate, temperature'],
+            ['Change', 'Optimizer adjusts during training', 'Configured by the engineer'],
+          ],
+        },
+        bodyParagraphs: [
+          'Parameters should not be confused with configurable inference hyperparameters.',
+        ],
+      }
+    ),
+    makeBlogLesson(
+      'genai-blog-training-vs-inference',
+      9,
+      'What is the difference between training and inference?',
+      'Training vs Inference',
+      'Training computes gradients to update weights; inference runs forward passes with frozen weights.',
+      {
+        sectionLabel: 'LLM Foundations',
+        difficulty: 'Beginner',
+        readTime: '2 min read',
+        leadParagraphs: [
+          'Training adjusts model parameters by evaluating a loss function, computing gradients, and applying optimizer updates to examples.',
+        ],
+        table: {
+          headers: ['Aspect', 'Training', 'Inference'],
+          rows: [
+            ['Objective', 'Learn or adapt weights', 'Use learned weights'],
+            ['Computation', 'Forward pass, gradients, updates', 'Forward pass and possibly token decoding'],
+            ['Example', 'Fine-tune a support model', 'Answer a customer query'],
+          ],
+        },
+        bodyParagraphs: [
+          'An application can provide external context or conversation history during inference without actually teaching the model through parameter updates.',
+        ],
+      }
+    ),
+    makeBlogLesson(
+      'genai-blog-hallucinations',
+      10,
+      'Why do LLMs hallucinate?',
+      'Why LLMs Hallucinate',
+      'Next-token training rewards plausible language rather than automatic factual verification.',
+      {
+        sectionLabel: 'LLM Foundations',
+        difficulty: 'Beginner',
+        readTime: '2 min read',
+        leadParagraphs: [
+          'LLMs generate plausible continuations based on learned patterns rather than directly verifying every statement against reality.',
+        ],
+        checklist: [
+          {
+            label: 'Why it happens',
+            body: 'The next-token objective rewards plausible language, not automatic verification.',
+          },
+          {
+            label: 'When it is worse',
+            body: 'Missing evidence, ambiguous questions or changed facts.',
+          },
+          {
+            label: 'Mitigation',
+            body: 'Retrieve authorized sources, verify tool results and allow uncertainty.',
+          },
+          {
+            label: 'Failure to avoid',
+            body: 'A fluent response may still be false, even if it includes citations.',
+          },
+        ],
+        diagram: {
+          caption: 'Reduce hallucinations by grounding answers in authorized sources and allowing clean abstention.',
+          steps: [
+            { id: 'ask', label: 'Question arrives', sublabel: 'check ambiguity', detail: 'Vague or changed-fact questions carry higher hallucination risk.', tone: 'stone' },
+            { id: 'ret', label: 'Retrieve & verify', sublabel: 'authorized docs', detail: 'Pull supporting passages or verify tool results before answering.', tone: 'sky' },
+            { id: 'gate', label: 'Abstain option', sublabel: 'if missing', detail: 'Allow uncertainty instead of inventing a fluent but false answer.', tone: 'amber' },
+          ],
+        },
+      }
+    ),
+  ],
+};

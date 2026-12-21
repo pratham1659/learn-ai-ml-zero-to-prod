@@ -1,11 +1,13 @@
-import { Archive, ArrowRight, Award, Check, Clock, Play } from 'lucide-react';
+import { Archive, ArrowRight, Award, BookOpen, Check, Clock, Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { APP_VERSION } from '../data/courses';
+import { countPlannedTopics } from '../data/courses/plannedSyllabus';
 import type { ImportResult } from '../hooks/useProgress';
 import type { Course, DiagramEdge, DiagramNode, DiagramStep } from '../types/course';
 import { BackupDialog } from './BackupDialog';
 import { DiagramStage } from './DiagramStage';
 import { Footer } from './Footer';
+import { SyllabusModal } from './SyllabusModal';
 
 interface LandingHeroProps {
   courses: Course[];
@@ -75,6 +77,7 @@ export function LandingHero({
 }: LandingHeroProps) {
   const [previewStep, setPreviewStep] = useState(0);
   const [backupOpen, setBackupOpen] = useState(false);
+  const [syllabusCourse, setSyllabusCourse] = useState<Course | null>(null);
   const doneSet = new Set(completedIds);
 
   const liveCourses = courses.filter((c) => c.status === 'live');
@@ -245,15 +248,28 @@ export function LandingHero({
                           {doneCount}/{lessonCount} lessons · {course.modules.length} modules
                         </span>
                       </div>
-                      <button
-                        type="button"
-                        className="btn-primary"
-                        style={{ height: 34, padding: '0 14px', fontSize: 12.5 }}
-                        onClick={() => onSelectCourse(course.id)}
-                      >
-                        {doneCount > 0 ? 'Resume' : 'Enter'}
-                        <ArrowRight size={13} />
-                      </button>
+                      <div className="course-card__btns">
+                        {countPlannedTopics(course.plannedSyllabus) > 0 && (
+                          <button
+                            type="button"
+                            className="btn-secondary syllabus-trigger-btn"
+                            onClick={() => setSyllabusCourse(course)}
+                            title="View planned subtopics roadmap"
+                          >
+                            <BookOpen size={12} />
+                            {countPlannedTopics(course.plannedSyllabus)}
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          className="btn-primary"
+                          style={{ height: 34, padding: '0 14px', fontSize: 12.5 }}
+                          onClick={() => onSelectCourse(course.id)}
+                        >
+                          {doneCount > 0 ? 'Resume' : 'Enter'}
+                          <ArrowRight size={13} />
+                        </button>
+                      </div>
                     </div>
                   </>
                 ) : (
@@ -267,15 +283,32 @@ export function LandingHero({
                     </div>
 
                     <div className="course-card__footer">
-                      <span className="roadmap__meta">Planned for future release</span>
-                      <button
-                        type="button"
-                        className="btn-secondary"
-                        style={{ height: 32, padding: '0 12px', fontSize: 12 }}
-                        disabled
-                      >
-                        <Check size={12} style={{ opacity: 0.4 }} /> Soon
-                      </button>
+                      {countPlannedTopics(course.plannedSyllabus) > 0 ? (
+                        <>
+                          <span className="roadmap__meta">
+                            {countPlannedTopics(course.plannedSyllabus)} planned subtopics
+                          </span>
+                          <button
+                            type="button"
+                            className="btn-secondary syllabus-open-btn"
+                            onClick={() => setSyllabusCourse(course)}
+                          >
+                            <BookOpen size={12} /> View syllabus
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <span className="roadmap__meta">Planned for future release</span>
+                          <button
+                            type="button"
+                            className="btn-secondary"
+                            style={{ height: 32, padding: '0 12px', fontSize: 12 }}
+                            disabled
+                          >
+                            <Check size={12} style={{ opacity: 0.4 }} /> Soon
+                          </button>
+                        </>
+                      )}
                     </div>
                   </>
                 )}
@@ -295,6 +328,8 @@ export function LandingHero({
         onImport={onImportProgress}
         onReset={onResetProgress}
       />
+
+      <SyllabusModal course={syllabusCourse} onClose={() => setSyllabusCourse(null)} />
     </main>
   );
 }

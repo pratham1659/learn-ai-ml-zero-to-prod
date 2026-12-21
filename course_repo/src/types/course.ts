@@ -1,3 +1,4 @@
+import type { BlogLessonData } from './blog';
 import type { DocLink, RagPlaygroundStageData } from './rag';
 import type { SqlStageData } from './sql';
 import type { TokenizerPlaygroundStageData } from './tokenizer';
@@ -136,6 +137,7 @@ export interface Lesson {
   transformerLab?: TransformerStageData;
   ragPlayground?: RagPlaygroundStageData;
   tokenizerPlayground?: TokenizerPlaygroundStageData;
+  blogDoc?: BlogLessonData;
   docLinks?: DocLink[];
   sourceRef?: string;
 }
@@ -153,6 +155,12 @@ export interface Module {
 export type CourseStatus = 'live' | 'coming-soon';
 export type DifficultyLevel = 'Beginner' | 'Intermediate' | 'Advanced' | 'Final';
 
+export interface PlannedSectionGroup {
+  id: string;
+  title: string;
+  subtopics: string[];
+}
+
 export interface Course {
   id: string;
   order: number;
@@ -166,5 +174,7 @@ export interface Course {
   version: string;
   /** Shown on coming-soon cards so users see the upcoming folder sections */
   plannedSections?: string[];
+  /** Grouped subtopics from course roadmap (viewable in Syllabus modal & Course Overview) */
+  plannedSyllabus?: PlannedSectionGroup[];
   modules: Module[];
 }

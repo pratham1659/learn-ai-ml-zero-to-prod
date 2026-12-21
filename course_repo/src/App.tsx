@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, Check, Lightbulb, PanelLeftOpen } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { BlogLessonView } from './components/blog/BlogLessonView';
 import { CommandPalette } from './components/CommandPalette';
 import { CourseOverview } from './components/CourseOverview';
 import { Footer } from './components/Footer';
@@ -99,6 +100,7 @@ export function App() {
   const transformerLab = lesson.transformerLab;
   const ragPlayground = lesson.ragPlayground;
   const tokenizerPlayground = lesson.tokenizerPlayground;
+  const blogDoc = lesson.blogDoc;
   const totalSteps = sqlLab
     ? sqlLab.steps.length
     : transformerLab
@@ -158,7 +160,7 @@ export function App() {
         setSearchOpen((prev) => !prev);
         return;
       }
-      if (mode !== 'lesson' || searchOpen || ragPlayground || tokenizerPlayground) return;
+      if (mode !== 'lesson' || searchOpen || ragPlayground || tokenizerPlayground || blogDoc) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
@@ -182,7 +184,7 @@ export function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [mode, searchOpen, ragPlayground, tokenizerPlayground, totalSteps, stepIndex]);
+  }, [mode, searchOpen, ragPlayground, tokenizerPlayground, blogDoc, totalSteps, stepIndex]);
 
   // Double-click / double-tap outside the sidebar collapses it automatically
   useEffect(() => {
@@ -309,8 +311,8 @@ export function App() {
             </button>
           )}
 
-          <main className={`lesson-main ${sqlLab ? 'is-sql-full' : ''} ${ragPlayground || tokenizerPlayground ? 'is-rag-wide' : ''} ${sidebarCollapsed ? 'has-collapsed-pill' : ''}`}>
-            {!sqlLab && (
+          <main className={`lesson-main ${sqlLab ? 'is-sql-full' : ''} ${ragPlayground || tokenizerPlayground ? 'is-rag-wide' : ''} ${blogDoc ? 'is-blog-wide' : ''} ${sidebarCollapsed ? 'has-collapsed-pill' : ''}`}>
+            {!sqlLab && !blogDoc && (
               <>
                 <header className="lesson-header">
                   <div className="lesson-meta">
@@ -429,6 +431,16 @@ export function App() {
                   setIsPlaying(true);
                 }}
               />
+            ) : blogDoc ? (
+              <BlogLessonView
+                lesson={lesson}
+                courseShortTitle={lessonCourse.shortTitle}
+                moduleOrder={activeModule.order}
+                moduleTitle={activeModule.shortTitle}
+                lessonIndex={idxInCourse}
+                totalInCourse={courseLessons.length}
+                onNavigateLesson={selectLesson}
+              />
             ) : currentStep ? (
               <InteractiveDiagramPane
                 lessonKey={lesson.id}
@@ -545,11 +557,13 @@ export function App() {
 
             {!sqlLab && (
               <>
-                <LessonPanel
-                  lesson={lesson}
-                  isCompleted={isCompleted}
-                  onPassQuiz={() => markComplete(lesson.id)}
-                />
+                {!blogDoc && (
+                  <LessonPanel
+                    lesson={lesson}
+                    isCompleted={isCompleted}
+                    onPassQuiz={() => markComplete(lesson.id)}
+                  />
+                )}
 
                 <footer className="lesson-footer">
                   <button

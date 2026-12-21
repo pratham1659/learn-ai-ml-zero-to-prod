@@ -1,4 +1,5 @@
-import { ArrowRight, Award, Check } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, Check } from 'lucide-react';
+import { countPlannedTopics } from '../data/courses/plannedSyllabus';
 import type { Course } from '../types/course';
 import { Footer } from './Footer';
 
@@ -92,6 +93,42 @@ export function CourseOverview({
           );
         })}
       </div>
+
+      {course.plannedSyllabus && course.plannedSyllabus.length > 0 && (
+        <section className="overview-roadmap" aria-label="Planned syllabus roadmap">
+          <div className="roadmap__head" style={{ marginTop: 42, marginBottom: 16 }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              <BookOpen size={17} color="var(--accent-ink)" aria-hidden="true" />
+              <h2 className="roadmap__title" style={{ fontSize: 21 }}>
+                Planned Subtopics Roadmap
+              </h2>
+            </div>
+            <span className="roadmap__meta">
+              {course.plannedSyllabus.length} group{course.plannedSyllabus.length === 1 ? '' : 's'} ·{' '}
+              {countPlannedTopics(course.plannedSyllabus)} subtopics
+            </span>
+          </div>
+
+          <div className="overview-roadmap__grid">
+            {course.plannedSyllabus.map((group) => (
+              <article key={group.id} className="syllabus-group syllabus-group--card">
+                <div className="syllabus-group__head">
+                  <h3 className="syllabus-group__title">{group.title}</h3>
+                  <span className="syllabus-group__count">{group.subtopics.length}</span>
+                </div>
+                <div className="syllabus-chips">
+                  {group.subtopics.map((topic) => (
+                    <span key={`${group.id}-${topic}`} className="syllabus-chip">
+                      {topic}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
       <Footer />
     </main>
   );
