@@ -24,7 +24,13 @@ export type BlogWidgetId =
   | 'guardrail-pipeline'
   | 'int8-quantization'
   | 'groundedness-scorer'
-  | 'oom-memory';
+  | 'oom-memory'
+  | 'sliding-window'
+  | 'two-pointers'
+  | 'prefix-sum'
+  | 'binary-search'
+  | 'monotonic-stack'
+  | 'bfs-dfs-traversal';
 
 export interface BlogFlowStep {
   id: string;
@@ -73,6 +79,12 @@ export interface BlogCodeBlock {
   note?: string;
 }
 
+export interface BlogPracticeLink {
+  num: string;
+  title: string;
+  url: string;
+}
+
 export interface BlogLessonData {
   /** Short category tag, e.g. 'LLM Foundations' */
   sectionLabel: string;
@@ -96,6 +108,8 @@ export interface BlogLessonData {
   code?: BlogCodeBlock;
   /** Optional link to jump directly into an existing interactive playground lesson */
   crossLink?: BlogCrossLink;
+  /** Optional curated external practice problem list (e.g. LeetCode pattern sheet) */
+  practiceLinks?: BlogPracticeLink[];
   /** Optional external blog/paper links */
   docLinks?: DocLink[];
 }

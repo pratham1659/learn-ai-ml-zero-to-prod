@@ -49,6 +49,7 @@ export function BlogLessonView({
     ...(doc.table ? [{ id: 'blog-compare', label: 'Comparison' }] : []),
     ...(doc.checklist ? [{ id: 'blog-checklist', label: 'Key Points' }] : []),
     ...(doc.code ? [{ id: 'blog-code', label: 'Python Code' }] : []),
+    ...(doc.practiceLinks && doc.practiceLinks.length > 0 ? [{ id: 'blog-practice', label: `Practice (${doc.practiceLinks.length})` }] : []),
     ...(doc.crossLink ? [{ id: 'blog-playground', label: 'Live Playground' }] : []),
   ];
 
@@ -229,6 +230,27 @@ export function BlogLessonView({
               </pre>
             </div>
             {doc.code.note && <p className="code-note">{doc.code.note}</p>}
+          </section>
+        )}
+
+        {doc.practiceLinks && doc.practiceLinks.length > 0 && (
+          <section id="blog-practice" className="blog-section">
+            <h2 className="blog-h2">Practice Questions ({doc.practiceLinks.length})</h2>
+            <div className="practice-grid">
+              {doc.practiceLinks.map((q) => (
+                <a
+                  key={q.url}
+                  href={q.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="practice-card"
+                >
+                  <span className="practice-card__num">{q.num}</span>
+                  <span className="practice-card__title">{q.title}</span>
+                  <ArrowUpRight size={13} className="practice-card__icon" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </section>
         )}
 
