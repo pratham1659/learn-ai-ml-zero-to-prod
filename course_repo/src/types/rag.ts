@@ -11,7 +11,16 @@ export type SplitStrategy =
 
 export type EmbeddingEngineMode = 'tfidf' | 'arctic-embed';
 
-export type DocLinkSource = 'LangChain' | 'LangGraph' | 'Transformers.js' | 'Reference';
+export type DocLinkSource =
+  | 'LangChain'
+  | 'LangGraph'
+  | 'Transformers.js'
+  | 'OpenAI'
+  | 'Hugging Face'
+  | 'GitHub'
+  | 'Blog'
+  | 'Paper'
+  | 'Reference';
 
 export interface DocLink {
   label: string;

@@ -32,3 +32,10 @@ All code blocks (Python **and** SQL) and terminal displays in this webapp **MUST
 - Keep track `15` (`Forward Deployed Engineer`) marked with the gold achievement `Final` badge.
 - Maintain all `.gitignore` rules in the **repository root `.gitignore`** only — do not create a nested `course_repo/.gitignore`.
 - Verify changes with `npm run build` (`tsc --noEmit && vite build`).
+
+## Installed UI & Animation Skills
+
+Global skills installed in `~/.gemini/config/skills/` for interactive React lessons:
+
+- **`animation-patterns`** (`vibeeval/vibecosystem`) — Use for Framer Motion / `motion` transitions, `AnimatePresence`, staggered reveals, gesture interactions, and smooth step-by-step lesson animations. Respect `prefers-reduced-motion`.
+- **`frontend-design`** (`composio-community/awesome-claude-plugins`) — Use for spatial polish, visual hierarchy, and avoiding generic UI patterns. **Theme override:** Always keep this repo's locked warm parchment palette (`#f3f0e9` / `#141311`), `Newsreader` + `Inter` + `JetBrains Mono` font stack, WSQ charcoal code blocks, and tactile ink-bordered offset-shadow buttons — do not introduce unrelated fonts or purple/generic color schemes.

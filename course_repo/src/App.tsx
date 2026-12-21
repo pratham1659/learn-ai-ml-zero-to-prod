@@ -10,10 +10,13 @@ import { RagPlaygroundStage } from './components/rag/RagPlaygroundStage';
 import { RobotLoader } from './components/RobotLoader';
 import { Sidebar } from './components/Sidebar';
 import { SqlStage } from './components/sql/SqlStage';
+import { TokenizerPlaygroundStage } from './components/tokenizer/TokenizerPlaygroundStage';
+import { TransformerStage } from './components/transformer/TransformerStage';
 import { TopBar } from './components/TopBar';
 import { ALL_COURSE_LESSONS, APP_VERSION, COURSES, LIVE_COURSES } from './data/courses';
 import { useProgress } from './hooks/useProgress';
 import { RagPlaygroundProvider } from './hooks/useRagPlayground';
+import { TokenizerPlaygroundProvider } from './hooks/useTokenizerPlayground';
 
 export function App() {
   const {
@@ -93,12 +96,19 @@ export function App() {
       : null;
 
   const sqlLab = lesson.sqlLab;
+  const transformerLab = lesson.transformerLab;
   const ragPlayground = lesson.ragPlayground;
-  const totalSteps = sqlLab ? sqlLab.steps.length : lesson.steps.length;
+  const tokenizerPlayground = lesson.tokenizerPlayground;
+  const totalSteps = sqlLab
+    ? sqlLab.steps.length
+    : transformerLab
+      ? transformerLab.steps.length
+      : lesson.steps.length;
   const clampedStepIdx = Math.min(stepIndex, Math.max(0, totalSteps - 1));
   const currentStep =
     lesson.steps.length > 0 ? lesson.steps[Math.min(stepIndex, lesson.steps.length - 1)] : undefined;
   const currentSqlStep = sqlLab ? sqlLab.steps[clampedStepIdx] : null;
+  const currentTransformerStep = transformerLab ? transformerLab.steps[clampedStepIdx] : null;
   const isCompleted = completedIds.includes(lesson.id);
 
   const selectLesson = useCallback(
@@ -148,7 +158,7 @@ export function App() {
         setSearchOpen((prev) => !prev);
         return;
       }
-      if (mode !== 'lesson' || searchOpen || ragPlayground) return;
+      if (mode !== 'lesson' || searchOpen || ragPlayground || tokenizerPlayground) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
@@ -172,7 +182,7 @@ export function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [mode, searchOpen, ragPlayground, totalSteps, stepIndex]);
+  }, [mode, searchOpen, ragPlayground, tokenizerPlayground, totalSteps, stepIndex]);
 
   // Double-click / double-tap outside the sidebar collapses it automatically
   useEffect(() => {
@@ -223,6 +233,7 @@ export function App() {
 
   return (
     <RagPlaygroundProvider>
+    <TokenizerPlaygroundProvider>
     <div className="app-shell">
       <TopBar
         mode={mode}
@@ -298,7 +309,7 @@ export function App() {
             </button>
           )}
 
-          <main className={`lesson-main ${sqlLab ? 'is-sql-full' : ''} ${ragPlayground ? 'is-rag-wide' : ''} ${sidebarCollapsed ? 'has-collapsed-pill' : ''}`}>
+          <main className={`lesson-main ${sqlLab ? 'is-sql-full' : ''} ${ragPlayground || tokenizerPlayground ? 'is-rag-wide' : ''} ${sidebarCollapsed ? 'has-collapsed-pill' : ''}`}>
             {!sqlLab && (
               <>
                 <header className="lesson-header">
@@ -387,6 +398,36 @@ export function App() {
               <RagPlaygroundStage
                 initialStep={ragPlayground.initialStep}
                 lessonKey={lesson.id}
+              />
+            ) : tokenizerPlayground ? (
+              <TokenizerPlaygroundStage
+                initialTab={tokenizerPlayground.initialTab}
+                lessonKey={lesson.id}
+              />
+            ) : transformerLab && currentTransformerStep ? (
+              <TransformerStage
+                lessonKey={lesson.id}
+                data={transformerLab}
+                step={currentTransformerStep}
+                stepIndex={clampedStepIdx}
+                isPlaying={isPlaying}
+                onPrev={() => {
+                  setIsPlaying(false);
+                  setStepIndex((s) => Math.max(0, s - 1));
+                }}
+                onNext={() => {
+                  setIsPlaying(false);
+                  setStepIndex((s) => Math.min(totalSteps - 1, s + 1));
+                }}
+                onJump={(idx) => {
+                  setIsPlaying(false);
+                  setStepIndex(idx);
+                }}
+                onTogglePlay={() => setIsPlaying((p) => !p)}
+                onReset={() => {
+                  setStepIndex(0);
+                  setIsPlaying(true);
+                }}
               />
             ) : currentStep ? (
               <InteractiveDiagramPane
@@ -573,6 +614,7 @@ export function App() {
 
       <RobotLoader visible={loading.visible} label={loading.label} />
     </div>
+    </TokenizerPlaygroundProvider>
     </RagPlaygroundProvider>
   );
 }
