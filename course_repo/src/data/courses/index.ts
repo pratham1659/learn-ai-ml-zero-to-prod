@@ -1,12 +1,17 @@
 import type { Course, Lesson, Module } from '../../types/course';
 import { COURSE_MODULES as AGENTIC_MODULES } from '../modules';
+import { FINE_TUNING_MODULES } from './fine_tuning';
 import { GENAI_MODULES } from './genai';
+import { MLOPS_LLMOPS_MODULES } from './mlops_llmops';
+import { PLANNED_SYLLABUS_BY_COURSE } from './plannedSyllabus';
+import { PROMPT_ENGINEERING_MODULES } from './prompt_engineering';
 import { SQL_MODULES } from './sql';
+import { SYSTEM_DESIGN_MODULES } from './system_design';
 
 export const APP_VERSION = 'v1.0';
 export const LAST_UPDATED = 'Dec 20, 2026';
 
-export const COURSES: Course[] = [
+const BASE_COURSES: Course[] = [
   {
     id: 'python-dsa',
     order: 1,
@@ -70,11 +75,10 @@ export const COURSES: Course[] = [
     shortTitle: 'System Design',
     description: 'Design scalable backend systems: load balancing, caching, sharding, queues, reliability, and trade-offs.',
     tone: 'coral',
-    status: 'coming-soon',
+    status: 'live',
     difficulty: 'Intermediate',
     version: APP_VERSION,
-    plannedSections: ['Core Scaling & LB', 'Caching, Queues & Sharding', 'Distributed Architectures'],
-    modules: [],
+    modules: SYSTEM_DESIGN_MODULES,
   },
   {
     id: 'math-aiml',
@@ -133,18 +137,17 @@ export const COURSES: Course[] = [
     modules: [],
   },
   {
-    id: 'cv-multimodal',
+    id: 'prompt-engineering',
     order: 10,
-    folderName: 'CVMultimodal',
-    title: 'Computer Vision & Multimodal',
-    shortTitle: 'CV / Multimodal',
-    description: 'Process images, audio, and video with modern CNNs, ViTs, CLIP embeddings, and vision-language models.',
+    folderName: 'PromptEngineering',
+    title: 'Prompt Engineering',
+    shortTitle: 'Prompt Eng.',
+    description: 'Design reliable LLM prompts with few-shot examples, chain-of-thought, format control, caching, and regression tests.',
     tone: 'mint',
-    status: 'coming-soon',
+    status: 'live',
     difficulty: 'Intermediate',
     version: APP_VERSION,
-    plannedSections: ['Image Models & CNNs', 'Vision-Language Models', 'Audio & Video Pipelines'],
-    modules: [],
+    modules: PROMPT_ENGINEERING_MODULES,
   },
   {
     id: 'generative-ai',
@@ -167,11 +170,10 @@ export const COURSES: Course[] = [
     shortTitle: 'Fine-Tuning',
     description: 'Adapt and serve open-weight LLMs efficiently using LoRA/QLoRA, SFT, DPO, quantization, and vLLM.',
     tone: 'lavender',
-    status: 'coming-soon',
+    status: 'live',
     difficulty: 'Advanced',
     version: APP_VERSION,
-    plannedSections: ['LoRA & QLoRA', 'SFT & DPO Alignment', 'Quantization & vLLM'],
-    modules: [],
+    modules: FINE_TUNING_MODULES,
   },
   {
     id: 'agentic-ai',
@@ -194,11 +196,10 @@ export const COURSES: Course[] = [
     shortTitle: 'MLOps / LLMOps',
     description: 'Ship and operate reliable AI systems with RAGAS evals, guardrails, LangSmith tracing, and cost control.',
     tone: 'mint',
-    status: 'coming-soon',
+    status: 'live',
     difficulty: 'Advanced',
     version: APP_VERSION,
-    plannedSections: ['Evals & Guardrails', 'Tracing & Observability', 'Cost, Latency & Rollouts'],
-    modules: [],
+    modules: MLOPS_LLMOPS_MODULES,
   },
   {
     id: 'forward-deployed-engineer',
@@ -215,6 +216,11 @@ export const COURSES: Course[] = [
     modules: [],
   },
 ];
+
+export const COURSES: Course[] = BASE_COURSES.map((course) => ({
+  ...course,
+  plannedSyllabus: PLANNED_SYLLABUS_BY_COURSE[course.id],
+}));
 
 export const LIVE_COURSES: Course[] = COURSES.filter((c) => c.status === 'live');
 

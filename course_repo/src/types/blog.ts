@@ -1,0 +1,101 @@
+import type { NodeTone } from './course';
+import type { DocLink } from './rag';
+
+export type BlogWidgetId =
+  | 'token-budget'
+  | 'autoregressive-loop'
+  | 'self-attention-matrix'
+  | 'kv-cache-sim'
+  | 'attention-complexity'
+  | 'loss-perplexity'
+  | 'lora-rank'
+  | 'sampling-controls'
+  | 'cosine-similarity'
+  | 'hnsw-layers'
+  | 'rrf-fusion'
+  | 'lost-in-middle'
+  | 'rerank-funnel'
+  | 'ranking-metrics'
+  | 'quantization-memory'
+  | 'gen-vs-disc-split'
+  | 'hallucination-risk'
+  | 'arch-families'
+  | 'hybrid-rrf-visual'
+  | 'guardrail-pipeline'
+  | 'int8-quantization'
+  | 'groundedness-scorer'
+  | 'oom-memory';
+
+export interface BlogFlowStep {
+  id: string;
+  label: string;
+  sublabel?: string;
+  detail: string;
+  tone?: NodeTone;
+}
+
+export interface BlogFlowSpec {
+  caption?: string;
+  steps: BlogFlowStep[];
+  /** Optional loop-back arrow label below the boxes (e.g. "repeat if needed") */
+  loopBack?: {
+    fromIndex: number;
+    toIndex: number;
+    label: string;
+  };
+}
+
+export interface BlogTable {
+  headers: string[];
+  rows: string[][];
+}
+
+export interface BlogChecklistItem {
+  label: string;
+  body: string;
+}
+
+export interface BlogCallout {
+  kind: 'example' | 'worked' | 'note' | 'warning';
+  title: string;
+  body: string;
+}
+
+export interface BlogCrossLink {
+  label: string;
+  description: string;
+  lessonId: string;
+}
+
+export interface BlogCodeBlock {
+  filename: string;
+  snippet: string;
+  note?: string;
+}
+
+export interface BlogLessonData {
+  /** Short category tag, e.g. 'LLM Foundations' */
+  sectionLabel: string;
+  difficulty: 'Beginner' | 'Beginner–Intermediate' | 'Intermediate' | 'Advanced';
+  readTime: string;
+  /** Lead / opening paragraphs faithfully adapted from the notes */
+  leadParagraphs: string[];
+  /** Optional interactive SVG flow diagram matching the PDF illustration */
+  diagram?: BlogFlowSpec;
+  /** Optional interactive calculator / graph / simulator widget */
+  widget?: BlogWidgetId;
+  /** Optional worked example, mental model, or warning callout */
+  callout?: BlogCallout;
+  /** Optional comparison table */
+  table?: BlogTable;
+  /** Optional crisp bullet checklist */
+  checklist?: BlogChecklistItem[];
+  /** Closing prose / trade-off paragraphs below the diagram or table */
+  bodyParagraphs?: string[];
+  /** Optional runnable-style copyable Python code (only for implementation/formula topics, not pure theory) */
+  code?: BlogCodeBlock;
+  /** Optional link to jump directly into an existing interactive playground lesson */
+  crossLink?: BlogCrossLink;
+  /** Optional external blog/paper links */
+  docLinks?: DocLink[];
+}

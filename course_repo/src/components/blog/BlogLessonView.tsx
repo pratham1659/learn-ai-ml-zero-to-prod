@@ -1,0 +1,279 @@
+import { ArrowUpRight, BookOpen, Check, Copy, FileText, Sparkles } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import type { Lesson } from '../../types/course';
+import { tokenizePython } from '../../utils/highlightPython';
+import { DocLinksBar } from '../DocLinksBar';
+import { BlogFlowDiagram } from './BlogFlowDiagram';
+import { BlogWidgetRenderer } from './widgets/BlogWidgetRenderer';
+
+interface BlogLessonViewProps {
+  lesson: Lesson;
+  courseShortTitle: string;
+  moduleOrder: number;
+  moduleTitle: string;
+  lessonIndex: number;
+  totalInCourse: number;
+  onNavigateLesson: (lessonId: string) => void;
+}
+
+export function BlogLessonView({
+  lesson,
+  courseShortTitle,
+  moduleOrder,
+  moduleTitle,
+  lessonIndex,
+  totalInCourse,
+  onNavigateLesson,
+}: BlogLessonViewProps) {
+  const doc = lesson.blogDoc;
+  const [copiedCode, setCopiedCode] = useState(false);
+  const [copiedFile, setCopiedFile] = useState(false);
+
+  const codeTokens = useMemo(
+    () => (doc?.code ? tokenizePython(doc.code.snippet) : []),
+    [doc]
+  );
+
+  useEffect(() => {
+    setCopiedCode(false);
+    setCopiedFile(false);
+  }, [lesson.id]);
+
+  if (!doc) return null;
+
+  const tocItems = [
+    { id: 'blog-overview', label: 'Explanation' },
+    ...(doc.diagram ? [{ id: 'blog-diagram', label: 'Visual Flow' }] : []),
+    ...(doc.widget ? [{ id: 'blog-interactive', label: 'Interactive Lab' }] : []),
+    ...(doc.callout ? [{ id: 'blog-callout', label: doc.callout.kind === 'worked' ? 'Worked Example' : 'Example & Note' }] : []),
+    ...(doc.table ? [{ id: 'blog-compare', label: 'Comparison' }] : []),
+    ...(doc.checklist ? [{ id: 'blog-checklist', label: 'Key Points' }] : []),
+    ...(doc.code ? [{ id: 'blog-code', label: 'Python Code' }] : []),
+    ...(doc.crossLink ? [{ id: 'blog-playground', label: 'Live Playground' }] : []),
+  ];
+
+  const handleCopyCode = async () => {
+    if (!doc.code) return;
+    try {
+      await navigator.clipboard.writeText(doc.code.snippet);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 1600);
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const handleCopyFilename = async () => {
+    if (!doc.code) return;
+    try {
+      await navigator.clipboard.writeText(doc.code.filename);
+      setCopiedFile(true);
+      setTimeout(() => setCopiedFile(false), 1600);
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const calloutLabel =
+    doc.callout?.kind === 'worked'
+      ? 'Worked Example'
+      : doc.callout?.kind === 'warning'
+        ? 'Important Caveat'
+        : doc.callout?.kind === 'note'
+          ? 'Mental Model'
+          : 'Example';
+
+  return (
+    <div className="blog-layout">
+      <article className="blog-article">
+        <header id="blog-overview" className="blog-header">
+          <div className="blog-meta">
+            <span className="module-badge tone-sage">
+              {courseShortTitle} · {String(moduleOrder).padStart(2, '0')} {moduleTitle}
+            </span>
+            <span className="blog-pill">{doc.difficulty}</span>
+            <span className="blog-meta__muted">
+              <BookOpen size={12} aria-hidden="true" /> {doc.readTime}
+            </span>
+            <span className="blog-meta__muted">
+              Lesson {lessonIndex + 1} of {totalInCourse}
+            </span>
+          </div>
+
+          <h1 className="blog-title">{lesson.title}</h1>
+
+          <div className="blog-prose">
+            {doc.leadParagraphs.map((p, idx) => (
+              <p key={`lead-${idx}`}>{p}</p>
+            ))}
+          </div>
+        </header>
+
+        {doc.diagram && (
+          <section id="blog-diagram" className="blog-section">
+            <h2 className="blog-h2">Visual Flow</h2>
+            <BlogFlowDiagram spec={doc.diagram} resetKey={lesson.id} />
+          </section>
+        )}
+
+        {doc.widget && (
+          <section id="blog-interactive" className="blog-section">
+            <h2 className="blog-h2">Interactive Explorer</h2>
+            <BlogWidgetRenderer widget={doc.widget} />
+          </section>
+        )}
+
+        {doc.callout && (
+          <section id="blog-callout" className={`blog-callout kind-${doc.callout.kind}`}>
+            <div className="blog-callout__eyebrow">
+              <Sparkles size={13} aria-hidden="true" />
+              <span>{calloutLabel}</span>
+            </div>
+            <h3 className="blog-callout__title">{doc.callout.title}</h3>
+            <p className="blog-callout__body">{doc.callout.body}</p>
+          </section>
+        )}
+
+        {doc.table && (
+          <section id="blog-compare" className="blog-section">
+            <h2 className="blog-h2">Side-by-Side Comparison</h2>
+            <div className="compare-table-wrap blog-table-wrap">
+              <table className="compare-table">
+                <thead>
+                  <tr>
+                    {doc.table.headers.map((h, i) => (
+                      <th key={`th-${i}`}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {doc.table.rows.map((row, rIdx) => (
+                    <tr key={`tr-${rIdx}`}>
+                      {row.map((cell, cIdx) => (
+                        <td key={`td-${rIdx}-${cIdx}`}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {doc.checklist && (
+          <section id="blog-checklist" className="blog-section">
+            <h2 className="blog-h2">Key Points</h2>
+            <ul className="blog-checklist">
+              {doc.checklist.map((item, idx) => (
+                <li key={`chk-${idx}`} className="blog-checklist__item">
+                  <span className="takeaway-bullet">{idx + 1}</span>
+                  <span>
+                    <strong>{item.label}:</strong> {item.body}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {doc.bodyParagraphs && doc.bodyParagraphs.length > 0 && (
+          <section className="blog-prose blog-closing-prose">
+            {doc.bodyParagraphs.map((p, idx) => (
+              <p key={`body-${idx}`}>{p}</p>
+            ))}
+          </section>
+        )}
+
+        {doc.code && (
+          <section id="blog-code" className="blog-section">
+            <h2 className="blog-h2">Python Example</h2>
+            <div className="code-wrap">
+              <div className="code-header">
+                <button
+                  type="button"
+                  className={`copy-file-pill ${copiedFile ? 'is-copied' : ''}`}
+                  onClick={handleCopyFilename}
+                  title={`Copy filename "${doc.code.filename}"`}
+                  aria-label={`Copy filename ${doc.code.filename}`}
+                >
+                  <FileText size={11} aria-hidden="true" />
+                  <span>{copiedFile ? `Copied: ${doc.code.filename}` : doc.code.filename}</span>
+                  {copiedFile ? <Check size={11} /> : <Copy size={11} />}
+                </button>
+                <button
+                  type="button"
+                  className={`copy-btn ${copiedCode ? 'is-copied' : ''}`}
+                  onClick={handleCopyCode}
+                >
+                  {copiedCode ? <Check size={12} /> : <Copy size={12} />}
+                  {copiedCode ? 'Copied' : 'Copy'}
+                </button>
+              </div>
+              <pre className="code-pre">
+                <code>
+                  {codeTokens.map((tok, i) =>
+                    tok.type === 'plain' ? (
+                      tok.text
+                    ) : (
+                      <span key={i} className={`tok-${tok.type}`}>
+                        {tok.text}
+                      </span>
+                    )
+                  )}
+                </code>
+              </pre>
+            </div>
+            {doc.code.note && <p className="code-note">{doc.code.note}</p>}
+          </section>
+        )}
+
+        {doc.crossLink && (
+          <section id="blog-playground" className="blog-crosslink">
+            <div>
+              <span className="blog-crosslink__eyebrow">Try It Interactively</span>
+              <h3 className="blog-crosslink__title">{doc.crossLink.label}</h3>
+              <p className="blog-crosslink__desc">{doc.crossLink.description}</p>
+            </div>
+            <button
+              type="button"
+              className="btn-primary blog-compact-btn"
+              onClick={() => onNavigateLesson(doc.crossLink!.lessonId)}
+            >
+              Open Lab <ArrowUpRight size={14} />
+            </button>
+          </section>
+        )}
+
+        {doc.docLinks && doc.docLinks.length > 0 && (
+          <div className="blog-links-wrap">
+            <DocLinksBar links={doc.docLinks} />
+          </div>
+        )}
+      </article>
+
+      <aside className="blog-toc" aria-label="On this page">
+        <div className="blog-toc__card">
+          <span className="blog-toc__title">On this page</span>
+          <ul className="blog-toc__list">
+            {tocItems.map((item) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  className="blog-toc__link"
+                  onClick={() => scrollToSection(item.id)}
+                >
+                  {item.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  );
+}
