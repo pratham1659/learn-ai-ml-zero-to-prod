@@ -42,6 +42,7 @@ Track every external blog, PDF, paper, or note incorporated into the roadmap so 
 | 2026-12-21 | `temp/GenAI_Interview_Handbook_COMPLETE_110.pdf` (110 topics + Playbook) | PDF (gitignored) | Visual-first blog lessons across Tracks 5, 10, 11, 12, 13, 14 + 52 syllabus topics + 16 interactive widgets | **Live (111 pages)** |
 | 2026-12-22 | `temp/DSA Pattern Recognistion sheet2.pdf` (17 patterns × 10 LC Qs) | PDF (gitignored) | Track 1 `Python & DSA` (8 topic modules, 20 pages, 170 LeetCode links, 6 DSA widgets + official Python/Git docs) | **Live** |
 | 2026-12-22 | `temp/AI Engineer Roadmap - 6 Weeks 2026 - Decoding Parinda.pdf` (95 topics, 27 links) | PDF (gitignored) | Track 15 `Forward Deployed Engineer` (`6-Week Roadmap`, 7 pages, all 27 clickable links) + Tracks 3 `FastAPI` & 4 `Cloud & Containers` | **Live** |
+| 2026-12-22 | `temp/Time Complexity- Part1.pdf` + `Time Complexity Part 2 - Constraints.pdf` | PDF (gitignored) | Track 1 `Python & DSA` → `01. Time Complexity` (14 pages, Python snippets, `BigOGrowth`, `RecursionTree` & `ConstraintPicker` widgets) | **Live** |
 | _YYYY-MM-DD_ | _Add next blog / PDF / repo doc here_ | _Blog/PDF/Note_ | _Track #_ | _Intake_ |
 
 ---

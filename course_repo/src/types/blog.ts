@@ -30,7 +30,10 @@ export type BlogWidgetId =
   | 'prefix-sum'
   | 'binary-search'
   | 'monotonic-stack'
-  | 'bfs-dfs-traversal';
+  | 'bfs-dfs-traversal'
+  | 'big-o-growth'
+  | 'recursion-tree'
+  | 'constraint-picker';
 
 export interface BlogFlowStep {
   id: string;
