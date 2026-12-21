@@ -1,33 +1,10 @@
 import type { PlannedSectionGroup } from '../../types/course';
 
 /**
- * Planned subtopic syllabus for coming-soon tracks only.
- * Completed live tracks (2, 5, 10, 11, 12, 13, 14) have all planned subtopics implemented
- * directly as interactive lessons/visual blog pages and are intentionally omitted here.
+ * Planned subtopic syllabus for remaining coming-soon tracks (none pending on live tracks).
+ * All AI Engineering Basics & GenAI/Agent/LLMOps roadmap items are now implemented live.
  */
-export const PLANNED_SYLLABUS_BY_COURSE: Record<string, PlannedSectionGroup[]> = {
-  'python-dsa': [
-    {
-      id: 'py-ai-basics',
-      title: 'AI Engineering Basics',
-      subtopics: ['Python Async', 'Git'],
-    },
-  ],
-  fastapi: [
-    {
-      id: 'fastapi-ai-basics',
-      title: 'AI Engineering Basics',
-      subtopics: ['FastAPI', 'REST APIs'],
-    },
-  ],
-  'cloud-containers': [
-    {
-      id: 'cloud-ai-basics',
-      title: 'AI Engineering Basics',
-      subtopics: ['Docker', 'Redis / Celery Queues', 'AWS / GCP Basics'],
-    },
-  ],
-};
+export const PLANNED_SYLLABUS_BY_COURSE: Record<string, PlannedSectionGroup[]> = {};
 
 export function countPlannedTopics(groups?: PlannedSectionGroup[]): number {
   if (!groups || groups.length === 0) return 0;

@@ -1,10 +1,14 @@
 import type { Course, Lesson, Module } from '../../types/course';
 import { COURSE_MODULES as AGENTIC_MODULES } from '../modules';
+import { CLOUD_CONTAINERS_MODULES } from './cloud_containers';
+import { FASTAPI_MODULES } from './fastapi';
+import { FDE_MODULES } from './fde';
 import { FINE_TUNING_MODULES } from './fine_tuning';
 import { GENAI_MODULES } from './genai';
 import { MLOPS_LLMOPS_MODULES } from './mlops_llmops';
 import { PLANNED_SYLLABUS_BY_COURSE } from './plannedSyllabus';
 import { PROMPT_ENGINEERING_MODULES } from './prompt_engineering';
+import { PYTHON_DSA_MODULES } from './python_dsa';
 import { SQL_MODULES } from './sql';
 import { SYSTEM_DESIGN_MODULES } from './system_design';
 
@@ -17,14 +21,13 @@ const BASE_COURSES: Course[] = [
     order: 1,
     folderName: '01_PythonTutorial',
     title: 'Python & DSA',
-    shortTitle: 'Python',
-    description: 'Core Python syntax, data structures, sorting algorithms, OOP, exceptions, and multithreading.',
+    shortTitle: 'Python & DSA',
+    description: 'Master Python data structures and all 17 DSA patterns grouped by Arrays, Strings, Hashing, Linked Lists, Searching, Stacks, Heaps, DP, Trees & Graphs.',
     tone: 'stone',
-    status: 'coming-soon',
+    status: 'live',
     difficulty: 'Beginner',
     version: APP_VERSION,
-    plannedSections: ['Basic Python', 'DSA Patterns & Sorting', 'Advance Python & OOP'],
-    modules: [],
+    modules: PYTHON_DSA_MODULES,
   },
   {
     id: 'sql-databases',
@@ -47,11 +50,10 @@ const BASE_COURSES: Course[] = [
     shortTitle: 'FastAPI',
     description: 'Build fast, typed async REST APIs with Pydantic validation, dependency injection, auth, and OpenAPI docs.',
     tone: 'mint',
-    status: 'coming-soon',
+    status: 'live',
     difficulty: 'Beginner',
     version: APP_VERSION,
-    plannedSections: ['Routing & Pydantic', 'Async & Dependencies', 'Auth, Testing & Deploy'],
-    modules: [],
+    modules: FASTAPI_MODULES,
   },
   {
     id: 'cloud-containers',
@@ -61,11 +63,10 @@ const BASE_COURSES: Course[] = [
     shortTitle: 'Cloud',
     description: 'Package and deploy AI workloads reliably with Docker, Kubernetes, GitHub Actions CI/CD, and GPU basics.',
     tone: 'sky',
-    status: 'coming-soon',
+    status: 'live',
     difficulty: 'Intermediate',
     version: APP_VERSION,
-    plannedSections: ['Docker & Images', 'Kubernetes & Helm', 'GitHub Actions & GPUs'],
-    modules: [],
+    modules: CLOUD_CONTAINERS_MODULES,
   },
   {
     id: 'system-design',
@@ -209,11 +210,10 @@ const BASE_COURSES: Course[] = [
     shortTitle: 'FDE Track',
     description: 'Bridge engineering and real-world impact: scoping problems, rapid prototyping, integrations, and shipping in prod.',
     tone: 'coral',
-    status: 'coming-soon',
+    status: 'live',
     difficulty: 'Final',
     version: APP_VERSION,
-    plannedSections: ['Discovery & Scoping', 'Rapid AI Prototyping', 'Integrations & Rollout'],
-    modules: [],
+    modules: FDE_MODULES,
   },
 ];
 

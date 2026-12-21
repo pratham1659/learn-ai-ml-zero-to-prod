@@ -11,7 +11,8 @@ Central index for architecture specs, roadmaps, and content planning notes. Keep
 | [05_live_presence_plan.md](./05_live_presence_plan.md) | Cloudflare Workers + Durable Objects (WebSocket Hibernation) live viewer count | Planned |
 | [06_interview_questions_plan.md](./06_interview_questions_plan.md) | AI Engineer interview Qs (20 real Qs, 8 design rounds) & `Interview Qs` tab spec | Planned |
 | [07_content_backlog_and_roadmap.md](./07_content_backlog_and_roadmap.md) | Living 15-track checklist, source intake log & lesson/interview templates | Active |
-| [08_ai_guardrails_notes.md](./08_ai_guardrails_notes.md) | AI Guardrails (Input, Output, Tool, HITL) extracted from PDF + flow diagram | Notes Ready |
+| [08_ai_guardrails_notes.md](./08_ai_guardrails_notes.md) | AI Guardrails (Input, Output, Tool, HITL) extracted from PDF + flow diagram | Live (Track 14) |
+| [09_session_handoff_context.md](./09_session_handoff_context.md) | Latest session handoff snapshot (11/15 tracks live, 5 PDFs audited, uncommitted PR checklist) | Current |
 
 ## Maintenance Workflow (When Adding New Content)
 

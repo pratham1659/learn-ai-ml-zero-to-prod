@@ -1,6 +1,8 @@
 import type { BlogWidgetId } from '../../../types/blog';
 import { ArchFamiliesWidget } from './ArchFamiliesWidget';
 import { AutoregressiveWidget } from './AutoregressiveWidget';
+import { BfsDfsWidget } from './BfsDfsWidget';
+import { BinarySearchWidget } from './BinarySearchWidget';
 import { CosineSimilarityWidget } from './CosineSimilarityWidget';
 import { GroundednessWidget } from './GroundednessWidget';
 import { GuardrailPipelineWidget } from './GuardrailPipelineWidget';
@@ -10,7 +12,9 @@ import { KvCacheWidget } from './KvCacheWidget';
 import { LoraRankWidget } from './LoraRankWidget';
 import { LossPerplexityWidget } from './LossPerplexityWidget';
 import { LostInMiddleWidget } from './LostInMiddleWidget';
+import { MonotonicStackWidget } from './MonotonicStackWidget';
 import { OomMemoryWidget } from './OomMemoryWidget';
+import { PrefixSumWidget } from './PrefixSumWidget';
 import { QuadraticCurveWidget } from './QuadraticCurveWidget';
 import { QuantizationMemoryWidget } from './QuantizationMemoryWidget';
 import { RankingMetricsWidget } from './RankingMetricsWidget';
@@ -18,7 +22,9 @@ import { RerankFunnelWidget } from './RerankFunnelWidget';
 import { RrfFusionWidget } from './RrfFusionWidget';
 import { SamplingWidget } from './SamplingWidget';
 import { SelfAttentionWidget } from './SelfAttentionWidget';
+import { SlidingWindowWidget } from './SlidingWindowWidget';
 import { TokenBudgetWidget } from './TokenBudgetWidget';
+import { TwoPointersWidget } from './TwoPointersWidget';
 
 interface BlogWidgetRendererProps {
   widget: BlogWidgetId;
@@ -66,6 +72,18 @@ export function BlogWidgetRenderer({ widget }: BlogWidgetRendererProps) {
       return <GroundednessWidget />;
     case 'oom-memory':
       return <OomMemoryWidget />;
+    case 'sliding-window':
+      return <SlidingWindowWidget />;
+    case 'two-pointers':
+      return <TwoPointersWidget />;
+    case 'prefix-sum':
+      return <PrefixSumWidget />;
+    case 'binary-search':
+      return <BinarySearchWidget />;
+    case 'monotonic-stack':
+      return <MonotonicStackWidget />;
+    case 'bfs-dfs-traversal':
+      return <BfsDfsWidget />;
     default:
       return null;
   }
