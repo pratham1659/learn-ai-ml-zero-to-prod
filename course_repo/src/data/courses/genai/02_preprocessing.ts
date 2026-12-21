@@ -183,5 +183,235 @@ def split_doc(doc: DocInput) -> list[str]:
       },
       sourceRef: '05_GenerativeAI/06_LangChain_and_LCEL/02_rag_and_memory/02_rag_components.ipynb',
     },
+    {
+      id: 'genai-m2-l3-tiktokenizer',
+      moduleId: 'genai-m2-preprocessing',
+      order: 3,
+      title: 'Tokenization Playground (Tiktokenizer)',
+      shortTitle: 'Live Tokenizer',
+      duration: '5 min',
+      tagline: 'See exactly how LLMs split text, code, JSON, whitespace, and emojis into BPE subword tokens and integer IDs.',
+      analogy: {
+        title: 'LEGO Bricks Instead of Whole Words',
+        body: 'LLMs never read raw sentences or characters one by one—they snap text into common reusable chunks (tokens) from a fixed vocabulary dictionary, just like building words out of numbered LEGO bricks.',
+      },
+      keyTakeaways: [
+        'Byte-Pair Encoding (BPE) keeps common words as 1 token and splits rare words, code, and numbers into subwords.',
+        'Whitespace, indentation, and punctuation directly change token boundaries and counts.',
+        'Every token maps to a deterministic integer ID (e.g., o200k_base has 200,019 IDs; cl100k_base has 100,277).',
+      ],
+      nodes: [],
+      edges: [],
+      steps: [],
+      tokenizerPlayground: { initialTab: 'playground' },
+      docLinks: [
+        {
+          label: 'Tiktokenizer (dqbd)',
+          url: 'https://github.com/dqbd/tiktokenizer',
+          source: 'GitHub',
+        },
+        {
+          label: 'OpenAI tiktoken',
+          url: 'https://github.com/openai/tiktoken',
+          source: 'OpenAI',
+        },
+        {
+          label: 'OpenAI Tokenizer Tool',
+          url: 'https://platform.openai.com/tokenizer',
+          source: 'OpenAI',
+        },
+        {
+          label: 'Split by Token',
+          url: 'https://docs.langchain.com/oss/python/integrations/splitters/split_by_token',
+          source: 'LangChain',
+        },
+      ],
+      code: {
+        filename: 'count_tokens.py',
+        snippet: `import tiktoken
+from pydantic import BaseModel
+
+class TokenRequest(BaseModel):
+    model: str = "gpt-4o"
+    text: str
+
+def inspect_tokens(req: TokenRequest) -> dict:
+    enc = tiktoken.encoding_for_model(req.model)
+    ids = enc.encode(req.text)
+    pieces = [enc.decode([i]) for i in ids]
+    return {"encoding": enc.name, "count": len(ids), "pieces": pieces}
+
+print(inspect_tokens(TokenRequest(text="HTTP 502: Upstream timeout 🚀")))`,
+        note: 'Install with `pip install tiktoken pydantic`. Always count tokens using the exact model encoding you ship in production.',
+      },
+      comparison: {
+        headers: ['Rule of Thumb', 'Typical Ratio', 'Watch Out For'],
+        rows: [
+          ['English prose', '~4 chars / token', 'Extra leading spaces merge with the word after them'],
+          ['JSON / Python code', '~2.5–3.5 chars / token', 'Deep indentation & repeated keys inflate token cost'],
+          ['Numbers / UUIDs', '1–3 digits / token', 'Long IDs & timestamps split into awkward numeric chunks'],
+          ['Non-English / Emojis', '1–4 tokens / char', 'Multibyte UTF-8 scripts cost far more in smaller vocabs'],
+        ],
+      },
+      quiz: {
+        question: 'Why does changing "hello" to " hello" (leading space) often produce a different token ID in BPE?',
+        options: [
+          'BPE attaches leading spaces to common words as separate vocabulary entries',
+          'LLMs delete spaces randomly during inference',
+          'UTF-8 encodes spaces as 4 bytes each',
+        ],
+        correctIndex: 0,
+        explanation: 'In GPT tokenizers, `" hello"` is usually a single distinct token from `"hello"` so English prose compresses more efficiently.',
+      },
+    },
+    {
+      id: 'genai-m2-l4-chat-templates',
+      moduleId: 'genai-m2-preprocessing',
+      order: 4,
+      title: 'Chat Templates & Special Tokens',
+      shortTitle: 'Chat Templates',
+      duration: '4 min',
+      tagline: 'Inspect how Chat APIs wrap system, user, and assistant messages with hidden delimiter tokens before inference.',
+      analogy: {
+        title: 'Structured Envelopes on a Message Bus',
+        body: 'You never drop raw text onto a microservice queue—you wrap it with headers like sender, role, and EOF markers. ChatML special tokens do that exact framing for LLMs.',
+      },
+      keyTakeaways: [
+        'Chat models wrap every turn in special tokens like <|im_start|>, <|im_sep|>, and <|im_end|>.',
+        'Every extra message adds fixed framing overhead tokens beyond your visible text.',
+        'gpt-3.5-turbo separates roles with newlines (\\n), while gpt-4 / gpt-4o use <|im_sep|>.',
+      ],
+      nodes: [],
+      edges: [],
+      steps: [],
+      tokenizerPlayground: { initialTab: 'chat-template' },
+      docLinks: [
+        {
+          label: 'Tiktokenizer Source',
+          url: 'https://github.com/dqbd/tiktokenizer',
+          source: 'GitHub',
+        },
+        {
+          label: 'OpenAI tiktoken',
+          url: 'https://github.com/openai/tiktoken',
+          source: 'OpenAI',
+        },
+        {
+          label: 'HF Tokenizer Summary',
+          url: 'https://huggingface.co/docs/transformers/tokenizer_summary',
+          source: 'Hugging Face',
+        },
+      ],
+      code: {
+        filename: 'chat_token_overhead.py',
+        snippet: `import tiktoken
+from pydantic import BaseModel
+
+class ChatMessage(BaseModel):
+    role: str
+    content: str
+
+def count_chat_tokens(messages: list[ChatMessage], model: str = "gpt-4o") -> int:
+    enc = tiktoken.encoding_for_model(model)
+    total = 3  # trailing assistant reply primer
+    for msg in messages:
+        total += 3 + len(enc.encode(msg.role)) + len(enc.encode(msg.content))
+    return total
+
+print(count_chat_tokens([ChatMessage(role="user", content="Ping API status")]))`,
+        note: 'In production, also check `response.usage.prompt_tokens` returned by the API to verify exact billing.',
+      },
+      comparison: {
+        headers: ['Special Token', 'cl100k_base ID', 'o200k_base ID', 'Purpose'],
+        rows: [
+          ['<|im_start|>', '100264', '200264', 'Marks the start of a role message'],
+          ['<|im_end|>', '100265', '200265', 'Signals the end of a turn (stop token)'],
+          ['<|im_sep|>', '100266', '200266', 'Separates role header from content (gpt-4 / 4o)'],
+          ['<|endoftext|>', '100257', '199999', 'Base document boundary token'],
+        ],
+      },
+      quiz: {
+        question: 'Why is your API prompt_tokens count always slightly higher than counting your message text alone?',
+        options: [
+          'The API injects special delimiter tokens around every role and adds a trailing assistant primer',
+          'OpenAI rounds every prompt up to the nearest 100 tokens',
+          'Tokenizers duplicate the system message twice automatically',
+        ],
+        correctIndex: 0,
+        explanation: 'Chat framing adds `<|im_start|>`, role separators (`<|im_sep|>` or `\\n`), `<|im_end|>`, and the trailing assistant turn cue.',
+      },
+    },
+    {
+      id: 'genai-m2-l5-compare-encodings',
+      moduleId: 'genai-m2-preprocessing',
+      order: 5,
+      title: 'Comparing Encodings & Token Costs',
+      shortTitle: 'Compare Encodings',
+      duration: '4 min',
+      tagline: 'Benchmark o200k_base, cl100k_base, p50k_base, and r50k_base side-by-side to see how vocab size cuts cost and latency.',
+      analogy: {
+        title: 'Bigger Shorthand Dictionary = Shorter Telegram',
+        body: 'Paying per word on a telegram? A dictionary with 200k shorthand codes lets you say the same sentence in fewer words than a 50k dictionary—especially for code and non-English text.',
+      },
+      keyTakeaways: [
+        'o200k_base doubles cl100k_base’s vocabulary (~200k vs ~100k), cutting token counts sharply for multilingual & structured inputs.',
+        'Open-source models use distinct tokenizers (Llama 3 ≈128k, Qwen 2.5 ≈152k, Gemma ≈256k), so never mix counts across vendors.',
+        'In RAG pipelines, split chunks by tokens (not just chars) when targeting tight context windows.',
+      ],
+      nodes: [],
+      edges: [],
+      steps: [],
+      tokenizerPlayground: { initialTab: 'compare' },
+      docLinks: [
+        {
+          label: 'Token Text Splitter',
+          url: 'https://docs.langchain.com/oss/python/integrations/splitters/split_by_token',
+          source: 'LangChain',
+        },
+        {
+          label: 'OpenAI tiktoken',
+          url: 'https://github.com/openai/tiktoken',
+          source: 'OpenAI',
+        },
+        {
+          label: 'js / WASM tiktoken',
+          url: 'https://github.com/dqbd/tiktoken',
+          source: 'GitHub',
+        },
+        {
+          label: 'HF Tokenizer Summary',
+          url: 'https://huggingface.co/docs/transformers/tokenizer_summary',
+          source: 'Hugging Face',
+        },
+      ],
+      code: {
+        filename: 'compare_encodings.py',
+        snippet: `import tiktoken
+from pydantic import BaseModel
+
+class BenchInput(BaseModel):
+    text: str
+    encodings: list[str] = ["o200k_base", "cl100k_base", "p50k_base", "r50k_base"]
+
+def compare_encodings(item: BenchInput) -> dict[str, int]:
+    return {
+        name: len(tiktoken.get_encoding(name).encode(item.text))
+        for name in item.encodings
+    }
+
+print(compare_encodings(BenchInput(text='{"status": 502, "msg": "नमस्ते 🚀"}')))`,
+        note: 'Pair this check with `RecursiveCharacterTextSplitter.from_tiktoken_encoder(...)` for exact token-bounded RAG chunks.',
+      },
+      quiz: {
+        question: 'Which OpenAI encoding generally uses the fewest tokens for multilingual text and JSON payloads?',
+        options: [
+          'o200k_base (~200k vocabulary)',
+          'r50k_base (~50k vocabulary)',
+          'gpt2 (~50k vocabulary)',
+        ],
+        correctIndex: 0,
+        explanation: 'o200k_base doubles the vocabulary size of cl100k_base and quadruples r50k_base, letting common multilingual phrases and JSON syntax fit into fewer tokens.',
+      },
+    },
   ],
 };

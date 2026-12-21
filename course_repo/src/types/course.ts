@@ -1,5 +1,7 @@
 import type { DocLink, RagPlaygroundStageData } from './rag';
 import type { SqlStageData } from './sql';
+import type { TokenizerPlaygroundStageData } from './tokenizer';
+import type { TransformerStageData } from './transformer';
 
 export type NodeTone =
   | 'sage'
@@ -131,7 +133,9 @@ export interface Lesson {
   quiz: QuizQuestion;
   lab?: LessonLab;
   sqlLab?: SqlStageData;
+  transformerLab?: TransformerStageData;
   ragPlayground?: RagPlaygroundStageData;
+  tokenizerPlayground?: TokenizerPlaygroundStageData;
   docLinks?: DocLink[];
   sourceRef?: string;
 }

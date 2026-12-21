@@ -1,5 +1,20 @@
 # Transformers In Depth
 
+> **Primary Visual Reference:** [The Illustrated Transformer — Jay Alammar](https://jalammar.github.io/illustrated-transformer/)
+> **Original Paper:** [Attention Is All You Need (Vaswani et al., 2017)](https://arxiv.org/abs/1706.03762)
+
+### Interactive Course Companion (GenAI · Module 1)
+
+| Sub-Topic | Jay Alammar Blog Section | Interactive Stage Concept |
+| --- | --- | --- |
+| 1. Encoder–Decoder | [A High-Level Look](https://jalammar.github.io/illustrated-transformer/#a-high-level-look) | Encoder ×6 / Decoder ×6 stacks, K/V bridge & BERT/GPT/T5 toggle |
+| 2. Embeddings & Pos Encoding | [Positional Encoding](https://jalammar.github.io/illustrated-transformer/#representing-the-order-of-the-sequence-using-positional-encoding) | Embedding vectors + sine/cosine wave addition (`X + PE`) |
+| 3. Q, K, V Vectors | [Self-Attention in Detail](https://jalammar.github.io/illustrated-transformer/#self-attention-in-detail) | Projection × `W_Q, W_K, W_V`, dot product, `÷ √d_k`, softmax, `× V` |
+| 4. Matrix Form | [Matrix Calculation](https://jalammar.github.io/illustrated-transformer/#matrix-calculation-of-self-attention) | `[seq × d_k]` matrix shapes & hoverable 4×4 attention heatmap |
+| 5. Multi-Head Attention | [The Beast With Many Heads](https://jalammar.github.io/illustrated-transformer/#the-beast-with-many-heads) | Parallel heads (click to inspect) → Concat → `× W_O` |
+| 6. Add & Norm + FFN | [The Residuals](https://jalammar.github.io/illustrated-transformer/#the-residuals) | Residual skip arcs, LayerNorm bars (`μ=0, σ=1`), `512→2048→512` |
+| 7. Mask & Softmax | [Final Linear & Softmax](https://jalammar.github.io/illustrated-transformer/#the-final-linear-and-softmax-layer) | Causal `−∞ → 0.00` mask triangle + vocab logits bar chart |
+
 ## 🎯 Learning Goal
 
 By the end of this note, you should understand:
@@ -482,6 +497,8 @@ depending on WHERE it appears in the sentence.
 ---
 
 ## 📖 Related Topics
+
+**Primary Blog Reference — [The Illustrated Transformer by Jay Alammar](https://jalammar.github.io/illustrated-transformer/)** — the visual intuition guide behind the 7 animated sub-topics in `course_repo` (`GenAI → Module 1`), including the Encoder→Decoder `K, V` handoff, matrix attention shapes, multi-head `Concat · W_O`, residual connections, and causal `−∞ → 0.00` masking before Softmax.
 
 **Data Representation & Vectorization** — embeddings are the starting point for everything in this note; see [[02_Data_Representation_and_Vectorization]] for how words become vectors in the first place, and how Word2Vec compares to Transformer-based context-aware embeddings.
 
