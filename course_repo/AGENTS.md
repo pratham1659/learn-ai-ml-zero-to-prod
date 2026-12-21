@@ -47,21 +47,21 @@ Start at [`course_repo/docs/README.md`](./docs/README.md) for architecture specs
 
 Full handoff snapshot: [`course_repo/docs/09_session_handoff_context.md`](./docs/09_session_handoff_context.md).
 
-### Merged on `main` (through PR #11, commit `a6cae2c`)
-- **7 Live Tracks merged:** Track 2 (`SQL & DBs` — 37 WSQ lessons), Track 5 (`System Design`), Track 10 (`Prompt Engineering`), Track 11 (`Generative AI` — blog notes + `TransformerStage` + Tiktokenizer + RAG Playground), Track 12 (`Fine-Tuning & Serving`), Track 13 (`Agentic AI` — blog notes + LangGraph), Track 14 (`MLOps & LLMOps` — Evals + Guardrails + Rollouts + Safety).
-- **Visual-first Blog Reader:** `BlogLessonView` (`blogDoc?: BlogLessonData` on `Lesson`), clickable `BlogFlowDiagram`, sticky `"On this page"` TOC, optional WSQ charcoal code blocks, **20** interactive widgets merged.
+### Merged on `main` (through PR #12, commit `7ea72c1`)
+- **11 Live Tracks merged:** Track 1 (`Python & DSA` — 17 DSA patterns, 170 LeetCode links, Async & Git), Track 2 (`SQL & DBs` — 37 WSQ lessons), Track 3 (`FastAPI`), Track 4 (`Cloud & Containers`), Track 5 (`System Design`), Track 10 (`Prompt Engineering`), Track 11 (`Generative AI` — blog notes + `TransformerStage` + Tiktokenizer + RAG Playground), Track 12 (`Fine-Tuning & Serving`), Track 13 (`Agentic AI` — blog notes + LangGraph), Track 14 (`MLOps & LLMOps`), Track 15 (`FDE Track · Final` — 6-Week Capstone Roadmap + 27 clickable links).
+- **Visual-first Blog Reader:** `BlogLessonView` (`blogDoc?: BlogLessonData` on `Lesson`), clickable `BlogFlowDiagram`, sticky `"On this page"` TOC, optional WSQ charcoal code blocks, `practiceLinks` card grid, **26** interactive widgets merged.
+- **`plannedSyllabus.ts` cleared** (`{}`) — zero stale roadmap boxes remain.
 - **Planned Live Viewer Presence Note:** `course_repo/docs/05_live_presence_plan.md` documents the deferred Cloudflare Workers + Durable Objects architecture.
 
 ### Uncommitted Local Work (Commit/PR Next)
-- **Track 1 (`Python & DSA`) → Live:** 8 topic modules, 20 visual pages, **164 unique / 170 total LeetCode links**, official Python/Git docs, **6 new DSA widgets** (`SlidingWindow`, `TwoPointers`, `PrefixSum`, `BinarySearch`, `MonotonicStack`, `BfsDfs` → **26 total widgets**), and `practiceLinks` card grid.
-- **Track 3 (`FastAPI`) → Live** (4 pages + docs), **Track 4 (`Cloud & Containers`) → Live** (4 pages + docs), **Track 15 (`FDE Track · Final`) → Live** (7 pages + **27/27** clickable URLs from `AI Engineer Roadmap - 6 Weeks 2026`).
-- **`plannedSyllabus.ts` cleared** (`{}`) — zero stale roadmap boxes remain.
-- **Build check:** `cd course_repo && npm run build` passed cleanly in `1.55s`.
+- **Track 1 (`Python & DSA`) → `01. Time Complexity`:** 14 visual blog pages covering ALL of `Time Complexity- Part1.pdf` (46 sections) + `Time Complexity Part 2 - Constraints.pdf` (13 sections), Python snippets, existing modules shifted `02`–`09` with IDs intact.
+- **3 New Interactive Widgets:** `BigOGrowthWidget.tsx`, `RecursionTreeWidget.tsx`, `ConstraintPickerWidget.tsx` (**29 total interactive widgets**).
+- **Build check:** `cd course_repo && npm run build` passes cleanly.
 
 ### Pending Next Steps (Pick Up Here)
-1. **Commit / PR & merge** uncommitted Tracks 1, 3, 4, 15 + 6 DSA widgets + updated docs.
+1. **Commit / PR & merge** uncommitted Track 1 `01. Time Complexity` (14 pages + 3 widgets) + updated docs.
 2. **Build remaining 4 Coming-Soon Tracks:** Track 6 (`Math for AI/ML`), Track 7 (`Data Science` from `02_DataScience/`), Track 8 (`Machine Learning` from `03_MachineLearning/`), Track 9 (`Deep Learning`).
-3. **Optional:** add Mon–Sun daily tables inside Track 15 (`fde/index.ts`), or implement Cloudflare Live Presence (`05_live_presence_plan.md`).
+3. **Optional:** add Mon–Sun daily tables inside Track 15 (`fde/index.ts`), or Cloudflare Live Presence (`05_live_presence_plan.md`).
 
 ### Key Gotchas
 - Modals **must** use `.modal-backdrop` (not `.backup-backdrop`, which does not exist in `global.css`).

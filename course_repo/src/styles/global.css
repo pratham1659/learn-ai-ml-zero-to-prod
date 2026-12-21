@@ -10501,3 +10501,149 @@ ol {
     grid-template-columns: 1fr;
   }
 }
+
+/* Time Complexity Widgets */
+.bigo-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.bigo-chip {
+  padding: 7px 6px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--paper-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.bigo-chip span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.bigo-chip strong {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.bigo-chip.is-exp {
+  border-color: var(--accent);
+  background: var(--err-bg);
+}
+
+.bigo-chip.is-exp span {
+  color: var(--err-ink);
+}
+
+.rec-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rec-row {
+  display: grid;
+  grid-template-columns: 78px 1fr 78px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+}
+
+.rec-lvl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
+.rec-detail {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.rec-total {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  text-align: right;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .bigo-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Constraint Picker Widget */
+.constraint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.constraint-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--face);
+}
+
+.constraint-card.status-ok {
+  background: var(--ok-bg);
+  border-color: var(--node-sage-edge);
+}
+
+.constraint-card.status-warn {
+  background: var(--warn-bg);
+  border-color: var(--node-amber-edge);
+}
+
+.constraint-card.status-bad {
+  background: var(--err-bg);
+  border-color: var(--accent);
+}
+
+.constraint-card__cls {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.constraint-card__ops {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+.constraint-card__verdict {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+@media (max-width: 640px) {
+  .constraint-grid {
+    grid-template-columns: 1fr;
+  }
+}

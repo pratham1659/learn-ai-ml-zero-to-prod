@@ -2,7 +2,9 @@ import type { BlogWidgetId } from '../../../types/blog';
 import { ArchFamiliesWidget } from './ArchFamiliesWidget';
 import { AutoregressiveWidget } from './AutoregressiveWidget';
 import { BfsDfsWidget } from './BfsDfsWidget';
+import { BigOGrowthWidget } from './BigOGrowthWidget';
 import { BinarySearchWidget } from './BinarySearchWidget';
+import { ConstraintPickerWidget } from './ConstraintPickerWidget';
 import { CosineSimilarityWidget } from './CosineSimilarityWidget';
 import { GroundednessWidget } from './GroundednessWidget';
 import { GuardrailPipelineWidget } from './GuardrailPipelineWidget';
@@ -18,6 +20,7 @@ import { PrefixSumWidget } from './PrefixSumWidget';
 import { QuadraticCurveWidget } from './QuadraticCurveWidget';
 import { QuantizationMemoryWidget } from './QuantizationMemoryWidget';
 import { RankingMetricsWidget } from './RankingMetricsWidget';
+import { RecursionTreeWidget } from './RecursionTreeWidget';
 import { RerankFunnelWidget } from './RerankFunnelWidget';
 import { RrfFusionWidget } from './RrfFusionWidget';
 import { SamplingWidget } from './SamplingWidget';
@@ -84,6 +87,12 @@ export function BlogWidgetRenderer({ widget }: BlogWidgetRendererProps) {
       return <MonotonicStackWidget />;
     case 'bfs-dfs-traversal':
       return <BfsDfsWidget />;
+    case 'big-o-growth':
+      return <BigOGrowthWidget />;
+    case 'recursion-tree':
+      return <RecursionTreeWidget />;
+    case 'constraint-picker':
+      return <ConstraintPickerWidget />;
     default:
       return null;
   }
