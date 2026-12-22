@@ -21,46 +21,65 @@ interface LandingHeroProps {
 }
 
 const PREVIEW_NODES: DiagramNode[] = [
-  { id: 'py', label: 'Core Tracks', sublabel: 'coming soon', x: 96, y: 120, tone: 'stone', w: 122, h: 48 },
-  { id: 'gen', label: 'Generative AI', sublabel: 'RAG & LCEL', x: 288, y: 74, tone: 'sage', w: 128, h: 52 },
-  { id: 'ag', label: 'Agentic AI', sublabel: 'LangGraph', x: 288, y: 168, tone: 'accent', w: 128, h: 52 },
-  { id: 'prod', label: 'Ship Agent', sublabel: 'HITL + tools', x: 486, y: 120, tone: 'lavender', w: 126, h: 52 },
+  { id: 'found', label: 'Core Eng', sublabel: 'Python · SQL · API', x: 86, y: 120, tone: 'sage', w: 124, h: 50 },
+  { id: 'math', label: 'Math & Data', sublabel: 'Math live · 3 soon', x: 232, y: 58, tone: 'amber', w: 126, h: 48 },
+  { id: 'gen', label: 'GenAI Stack', sublabel: 'Prompt · RAG · FT', x: 232, y: 182, tone: 'sky', w: 126, h: 48 },
+  { id: 'ag', label: 'Agents & Ops', sublabel: 'LangGraph · Evals', x: 386, y: 120, tone: 'accent', w: 130, h: 50 },
+  { id: 'fde', label: 'Ship FDE', sublabel: '6-Week Capstone', x: 522, y: 120, tone: 'lavender', w: 112, h: 50 },
 ];
 
 const PREVIEW_EDGES: DiagramEdge[] = [
-  { id: 'e1', from: 'py', to: 'gen', curve: -12, dashed: true },
-  { id: 'e2', from: 'py', to: 'ag', curve: 12, dashed: true },
-  { id: 'e3', from: 'gen', to: 'prod', label: 'live' },
-  { id: 'e4', from: 'ag', to: 'prod', label: 'live' },
+  { id: 'e1', from: 'found', to: 'math', curve: -10 },
+  { id: 'e2', from: 'found', to: 'gen', curve: 10 },
+  { id: 'e3', from: 'math', to: 'ag', curve: -8 },
+  { id: 'e4', from: 'gen', to: 'ag', curve: 8 },
+  { id: 'e5', from: 'ag', to: 'fde' },
 ];
 
 const PREVIEW_STEPS: DiagramStep[] = [
   {
-    title: 'Pick a track to learn',
-    caption: 'Structured tracks from Python foundations to production AI systems. Start with Generative AI and Agentic AI today.',
-    activeNodes: ['py'],
+    title: 'Foundations are live (Tracks 1–5)',
+    caption: 'Python & DSA, Time Complexity, SQL, FastAPI, Cloud & System Design.',
+    activeNodes: ['found'],
     activeEdges: ['e1', 'e2'],
     packets: [
-      { edgeId: 'e1', label: 'GenAI' },
-      { edgeId: 'e2', label: 'Agents' },
+      { edgeId: 'e1', label: 'math' },
+      { edgeId: 'e2', label: 'llm' },
     ],
     state: {},
   },
   {
-    title: 'Generative AI is live',
-    caption: 'Transformers, preprocessing, embeddings, RAG, Runnables & LCEL.',
-    activeNodes: ['gen'],
+    title: 'Math for AI/ML is live (Track 6)',
+    caption: 'Seeing Theory probability visuals live — Data Science, ML & DL coming soon.',
+    activeNodes: ['math'],
+    visitedNodes: ['found'],
     activeEdges: ['e3'],
-    packet: { edgeId: 'e3', label: 'RAG' },
+    packet: { edgeId: 'e3', label: 'stats' },
     state: {},
   },
   {
-    title: 'Agentic AI is live',
-    caption: 'StateGraph, schemas, routing, reducers, loops & HITL interrupts.',
-    activeNodes: ['ag', 'prod'],
-    visitedNodes: ['gen'],
+    title: 'Prompt, GenAI & Fine-Tuning (Tracks 10–12)',
+    caption: 'Transformers, Tiktokenizer, RAG Playground, LoRA/QLoRA & vLLM.',
+    activeNodes: ['gen'],
+    visitedNodes: ['found'],
     activeEdges: ['e4'],
-    packet: { edgeId: 'e4', label: 'graph' },
+    packet: { edgeId: 'e4', label: 'RAG' },
+    state: {},
+  },
+  {
+    title: 'Agents & LLMOps live (Tracks 13–14)',
+    caption: 'LangGraph StateGraph, MCP, evals, 4-layer guardrails & rollouts.',
+    activeNodes: ['ag'],
+    visitedNodes: ['found', 'math', 'gen'],
+    activeEdges: ['e5'],
+    packet: { edgeId: 'e5', label: 'ship' },
+    state: {},
+  },
+  {
+    title: 'Final FDE Track live (Track 15)',
+    caption: '6-week AI Engineer capstone roadmap combining RAG, LangGraph, MCP & evals.',
+    activeNodes: ['fde'],
+    visitedNodes: ['found', 'math', 'gen', 'ag'],
     state: {},
   },
 ];
@@ -107,9 +126,9 @@ export function LandingHero({
             Learn <em>AI/ML</em> through visual, interactive courses.
           </h1>
           <p className="hero__subtitle">
-            Structured just like the repository folders—from Python foundations to production
-            systems. Start with our live <strong>Generative AI</strong> and{' '}
-            <strong>Agentic AI</strong> courses today.
+            Structured from Python &amp; DSA to production AI systems —{' '}
+            <strong>{liveCourses.length} of {courses.length} tracks are live</strong> with
+            visual guides, interactive widgets, and hands-on playgrounds.
           </p>
 
           <div className="hero__actions">
@@ -164,7 +183,7 @@ export function LandingHero({
               edges={PREVIEW_EDGES}
               step={currentStep}
               stepIndex={previewStep}
-              viewBox={[580, 236]}
+              viewBox={[604, 240]}
               compact
             />
           </div>

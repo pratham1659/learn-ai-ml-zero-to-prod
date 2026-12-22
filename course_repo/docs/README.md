@@ -13,6 +13,7 @@ Central index for architecture specs, roadmaps, and content planning notes. Keep
 | [07_content_backlog_and_roadmap.md](./07_content_backlog_and_roadmap.md) | Living 15-track checklist, source intake log & lesson/interview templates | Active |
 | [08_ai_guardrails_notes.md](./08_ai_guardrails_notes.md) | AI Guardrails (Input, Output, Tool, HITL) extracted from PDF + flow diagram | Live (Track 14) |
 | [09_session_handoff_context.md](./09_session_handoff_context.md) | Latest session handoff snapshot (11/15 tracks live, 5 PDFs audited, uncommitted PR checklist) | Current |
+| [10_seeing_theory_notes.md](./10_seeing_theory_notes.md) | Full 6-topic × 3-section curriculum notes from Brown’s *Seeing Theory* → Track 6 | Building (Topic 1) |
 
 ## Maintenance Workflow (When Adding New Content)
 

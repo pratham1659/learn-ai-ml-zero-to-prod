@@ -5,6 +5,7 @@ import { FASTAPI_MODULES } from './fastapi';
 import { FDE_MODULES } from './fde';
 import { FINE_TUNING_MODULES } from './fine_tuning';
 import { GENAI_MODULES } from './genai';
+import { MATH_AIML_MODULES } from './math_aiml';
 import { MLOPS_LLMOPS_MODULES } from './mlops_llmops';
 import { PLANNED_SYLLABUS_BY_COURSE } from './plannedSyllabus';
 import { PROMPT_ENGINEERING_MODULES } from './prompt_engineering';
@@ -87,13 +88,12 @@ const BASE_COURSES: Course[] = [
     folderName: 'MathAIML',
     title: 'Math for AI/ML',
     shortTitle: 'Math',
-    description: 'Intuitive visual math behind modern models: vectors, matrices, eigenvalues, gradients, and optimization.',
+    description: 'Visual probability, statistics, inference, and regression inspired by Brown’s Seeing Theory—built topic by topic with interactive simulators.',
     tone: 'amber',
-    status: 'coming-soon',
+    status: 'live',
     difficulty: 'Beginner',
     version: APP_VERSION,
-    plannedSections: ['Linear Algebra & Matrices', 'Calculus & Gradients', 'Optimization Basics'],
-    modules: [],
+    modules: MATH_AIML_MODULES,
   },
   {
     id: 'data-science',

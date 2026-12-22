@@ -47,24 +47,16 @@ Start at [`course_repo/docs/README.md`](./docs/README.md) for architecture specs
 
 Full handoff snapshot: [`course_repo/docs/09_session_handoff_context.md`](./docs/09_session_handoff_context.md).
 
-### Merged on `main` (through PR #12, commit `7ea72c1`)
-- **11 Live Tracks merged:** Track 1 (`Python & DSA` — 17 DSA patterns, 170 LeetCode links, Async & Git), Track 2 (`SQL & DBs` — 37 WSQ lessons), Track 3 (`FastAPI`), Track 4 (`Cloud & Containers`), Track 5 (`System Design`), Track 10 (`Prompt Engineering`), Track 11 (`Generative AI` — blog notes + `TransformerStage` + Tiktokenizer + RAG Playground), Track 12 (`Fine-Tuning & Serving`), Track 13 (`Agentic AI` — blog notes + LangGraph), Track 14 (`MLOps & LLMOps`), Track 15 (`FDE Track · Final` — 6-Week Capstone Roadmap + 27 clickable links).
-- **Visual-first Blog Reader:** `BlogLessonView` (`blogDoc?: BlogLessonData` on `Lesson`), clickable `BlogFlowDiagram`, sticky `"On this page"` TOC, optional WSQ charcoal code blocks, `practiceLinks` card grid, **26** interactive widgets merged.
-- **`plannedSyllabus.ts` cleared** (`{}`) — zero stale roadmap boxes remain.
-- **Planned Live Viewer Presence Note:** `course_repo/docs/05_live_presence_plan.md` documents the deferred Cloudflare Workers + Durable Objects architecture.
-
-### Uncommitted Local Work (Commit/PR Next)
-- **Track 1 (`Python & DSA`) → `01. Time Complexity`:** 14 visual blog pages covering ALL of `Time Complexity- Part1.pdf` (46 sections) + `Time Complexity Part 2 - Constraints.pdf` (13 sections), Python snippets, existing modules shifted `02`–`09` with IDs intact.
-- **3 New Interactive Widgets:** `BigOGrowthWidget.tsx`, `RecursionTreeWidget.tsx`, `ConstraintPickerWidget.tsx` (**29 total interactive widgets**).
-- **Build check:** `cd course_repo && npm run build` passes cleanly.
+### Merged on `main` (PR #14 pending — Track 6 Seeing Theory Complete)
+- **12 Live Tracks:** Tracks `1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15` live (incl. Time Complexity Part 1 + Part 2, 17 DSA patterns / 170 LeetCode links, 6-Week FDE Roadmap, all 7 PDFs in `temp/`, and **all 6/6 Seeing Theory chapters** in Track 6 = 22 pages), **41 interactive widgets**, `plannedSyllabus.ts` cleared.
+- **`LandingHero.tsx` updated:** 5-node dynamic roadmap preview reflecting **12 / 15 live tracks**.
 
 ### Pending Next Steps (Pick Up Here)
-1. **Commit / PR & merge** uncommitted Track 1 `01. Time Complexity` (14 pages + 3 widgets) + updated docs.
-2. **Build remaining 4 Coming-Soon Tracks:** Track 6 (`Math for AI/ML`), Track 7 (`Data Science` from `02_DataScience/`), Track 8 (`Machine Learning` from `03_MachineLearning/`), Track 9 (`Deep Learning`).
-3. **Optional:** add Mon–Sun daily tables inside Track 15 (`fde/index.ts`), or Cloudflare Live Presence (`05_live_presence_plan.md`).
+1. Build remaining 3 Coming-Soon Tracks (`7 Data Science`, `8 ML`, `9 Deep Learning`), updating `LandingHero.tsx` as each flips live.
 
 ### Key Gotchas
 - Modals **must** use `.modal-backdrop` (not `.backup-backdrop`, which does not exist in `global.css`).
 - Keep `DocLinkSource` in `src/types/rag.ts` aligned whenever adding new reference pill categories (`'Blog' | 'Paper' | 'Reference'`, etc.).
 - Blog layout spacing is tuned in `global.css` (`.lesson-main.is-blog-wide` `1cm`/`2cm` left padding, `.blog-layout` `gap: calc(36px + 1cm)`, `.module-card__lessons` `max-height: 168px` scrollable).
+- Always update the `LandingHero.tsx` home-screen roadmap preview (`PREVIEW_NODES` / `PREVIEW_STEPS`) whenever new courses flip live.
 - Follow `AGENTS.md` (root) pedagogical rules: everyday analogy first, strictly technical/DevOps scenarios (no medical examples), short Pydantic v2 `BaseModel` + function Python patterns, visual-first without filler code on theory pages.

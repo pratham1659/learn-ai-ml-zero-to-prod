@@ -33,7 +33,19 @@ export type BlogWidgetId =
   | 'bfs-dfs-traversal'
   | 'big-o-growth'
   | 'recursion-tree'
-  | 'constraint-picker';
+  | 'constraint-picker'
+  | 'chance-events'
+  | 'expectation-variance'
+  | 'venn-sets'
+  | 'conditional-prob'
+  | 'discrete-dist'
+  | 'clt-simulator'
+  | 'monte-carlo-pi'
+  | 'confidence-intervals'
+  | 'likelihood-curve'
+  | 'bayes-updater'
+  | 'ols-regression'
+  | 'correlation-anova';
 
 export interface BlogFlowStep {
   id: string;

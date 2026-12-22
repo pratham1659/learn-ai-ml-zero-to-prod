@@ -10647,3 +10647,177 @@ ol {
     grid-template-columns: 1fr;
   }
 }
+
+/* Seeing Theory — Expectation & Variance Bars */
+.ev-bars {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.ev-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.ev-pct {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.ev-track {
+  width: 100%;
+  max-width: 44px;
+  height: 92px;
+  display: flex;
+  align-items: flex-end;
+  background: var(--card-alt);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ev-fill {
+  width: 100%;
+  background: var(--role-b);
+  transition: height 0.16s ease;
+}
+
+.ev-col input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.ev-lbl {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+/* Seeing Theory — Distributions, Monte Carlo & CI Widgets */
+.dist-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 128px;
+  padding: 12px 10px 8px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.dist-col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.dist-track {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.dist-fill {
+  width: 100%;
+  border-radius: 4px 4px 2px 2px;
+  background: var(--role-b);
+  transition: height 0.16s ease;
+}
+
+.dist-fill.is-accent {
+  background: var(--accent);
+}
+
+.dist-k {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.mc-wrap {
+  display: grid;
+  grid-template-columns: 184px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.mc-svg {
+  width: 180px;
+  height: 180px;
+  border-radius: 10px;
+  display: block;
+}
+
+.mc-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.ci-plot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 10px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.ci-true-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ink);
+  opacity: 0.45;
+  transform: translateX(-50%);
+}
+
+.ci-row {
+  position: relative;
+  height: 6px;
+}
+
+.ci-bar {
+  position: absolute;
+  top: 0;
+  height: 6px;
+  border-radius: 999px;
+}
+
+.ci-bar.is-hit { background: var(--role-b); }
+.ci-bar.is-miss { background: var(--accent); }
+
+.math-plot-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+@media (max-width: 640px) {
+  .mc-wrap {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .mc-stats {
+    width: 100%;
+  }
+}
