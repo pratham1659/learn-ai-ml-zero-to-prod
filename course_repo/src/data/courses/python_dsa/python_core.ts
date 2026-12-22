@@ -56,6 +56,7 @@ export const PYTHON_CORE_MODULES: Module[] = [
         'How Python runs scripts, handles print()/input(), typecasting, indentation, docstrings, built-in math/random modules, and the __name__ == "__main__" guard.',
         {
           sectionLabel: 'Python Core',
+          notebookPath: '01_PythonTutorial/01_BasicPython/01_IntroPython.ipynb',
           difficulty: 'Beginner',
           readTime: '5 min read',
           leadParagraphs: [
@@ -188,6 +189,7 @@ print(svc.info())
         'Variables are labels pointing to typed objects in memory — covering naming rules, core types, local vs global scope, f-strings, and safe vs aliasing copies.',
         {
           sectionLabel: 'Python Core',
+          notebookPath: '01_PythonTutorial/01_BasicPython/02_Variables.ipynb',
           difficulty: 'Beginner',
           readTime: '5 min read',
           leadParagraphs: [
@@ -301,6 +303,7 @@ for val in [0, 1, "", "hi", [], [1], None]:
         'Arithmetic, floor division with negatives, bitwise ops, membership/identity checks, operator precedence, rounding, and Python 3.8+ walrus :=.',
         {
           sectionLabel: 'Python Core',
+          notebookPath: '01_PythonTutorial/01_BasicPython/03_Operators.ipynb',
           difficulty: 'Beginner',
           readTime: '4 min read',
           leadParagraphs: [
@@ -404,6 +407,7 @@ print("Collected:", items)
         'Branch cleanly with if/elif/else, fix overlapping boundary bugs, write ternary expressions, evaluate truthiness, and use Python 3.10+ match/case.',
         {
           sectionLabel: 'Python Core',
+          notebookPath: '01_PythonTutorial/01_BasicPython/04_Condition.ipynb',
           difficulty: 'Beginner',
           readTime: '4 min read',
           leadParagraphs: [
@@ -509,6 +513,7 @@ for v in [0, 1, "", "hi", [], [1], {}, {"a": 1}, None]:
         'Immutable Unicode sequences: positive/negative slicing, case/search/validation/cleaning methods, join/split, itertools, and 4 full LeetCode string solutions.',
         {
           sectionLabel: 'Python Core',
+          notebookPath: '01_PythonTutorial/01_BasicPython/05_String.ipynb',
           difficulty: 'Beginner–Intermediate',
           readTime: '6 min read',
           leadParagraphs: [
@@ -626,6 +631,7 @@ if __name__ == "__main__":
         'Master for/while/else loops, break vs continue, infinite-loop bugs, O(log n) digit extraction, Armstrong & O(√n) divisors, patterns, and 7 LeetCode loop problems.',
         {
           sectionLabel: 'Python Core',
+          notebookPath: '01_PythonTutorial/01_BasicPython/07_Loops.ipynb',
           difficulty: 'Beginner–Intermediate',
           readTime: '6 min read',
           leadParagraphs: [

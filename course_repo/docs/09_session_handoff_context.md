@@ -3,7 +3,8 @@
 Snapshot for resuming work cleanly in a new session or on another machine.
 
 ## Current Git State
-- **Branch:** `main` (at merge commit `7a54f22`, **PR #13 merged**; **PR #14** next for Track 6 complete)
+- **Branch:** `main` (repo renamed to **`pratham1659/learn-ai-ml-zero-to-prod`**, protected with `CI / Build & Typecheck`)
+- **Uncommitted local changes:** Added Option A GitHub notebook links (`notebookPath` / `notebookPaths` + `src/utils/notebookLinks.ts`) across **51 lessons** rendering **Open in Colab**, **View Notebook**, and **Download `.ipynb`** buttons cleanly without duplicating files into Vercel or displaying raw paths.
 - **Merged PRs:**
   - [PR #11](https://github.com/pratham1659/DSA-In-Python-GenAI/pull/11) (`a6cae2c`) — Visual blog reader, 190 pages, 20 widgets, Tracks `5, 10, 12, 14` live.
   - [PR #12](https://github.com/pratham1659/DSA-In-Python-GenAI/pull/12) (`7ea72c1`) — Tracks `1, 3, 4, 15` live, 6 DSA widgets (`26` total), 170 LeetCode links, `plannedSyllabus.ts` empty.

@@ -52,6 +52,7 @@ export const DS_VISUALIZATION_MODULE: Module = {
       'Understand how Matplotlib powers Seaborn behind the scenes, build clean subplots and inset axes with the OO API, style lines/markers, save figures, and crop images.',
       {
         sectionLabel: 'Data Visualization',
+        notebookPath: '02_DataScience/03_DataVisualization/02_Matplotlib.ipynb',
         difficulty: 'Beginner',
         readTime: '4 min read',
         leadParagraphs: [
@@ -125,6 +126,7 @@ if __name__ == "__main__":
       'Inspect single-column spread, compare two numeric features jointly (scatter/hex/KDE/reg/resid), scan every feature pair at once, and overlay individual tick marks.',
       {
         sectionLabel: 'Data Visualization',
+        notebookPath: '02_DataScience/03_DataVisualization/03_Distribution_Plots.ipynb',
         difficulty: 'Beginner–Intermediate',
         readTime: '4 min read',
         leadParagraphs: [
@@ -181,6 +183,7 @@ if __name__ == "__main__":
       'Compare distributions across discrete groups — combining box/violin summaries with raw strip/swarm points so sample sizes and outliers never stay hidden.',
       {
         sectionLabel: 'Data Visualization',
+        notebookPath: '02_DataScience/03_DataVisualization/04_Categorical_Plots.ipynb',
         difficulty: 'Beginner–Intermediate',
         readTime: '4 min read',
         leadParagraphs: [
@@ -244,6 +247,7 @@ if __name__ == "__main__":
       'Spot multicollinearity across all numeric features at once, visualize pivot grids like monthly traffic, draw confusion matrices, and hierarchically cluster rows/cols.',
       {
         sectionLabel: 'Data Visualization',
+        notebookPath: '02_DataScience/03_DataVisualization/05_Matrixplot.ipynb',
         difficulty: 'Intermediate',
         readTime: '4 min read',
         leadParagraphs: [
@@ -301,6 +305,7 @@ if __name__ == "__main__":
       'Visualize linear trends across subgroups using lmplot facets (hue/col/row) and verify linear-model assumptions instantly with residplot.',
       {
         sectionLabel: 'Data Visualization',
+        notebookPath: '02_DataScience/03_DataVisualization/06_Regression_Plots.ipynb',
         difficulty: 'Intermediate',
         readTime: '3 min read',
         leadParagraphs: [
@@ -358,6 +363,7 @@ if __name__ == "__main__":
       'Build hoverable, zoomable web charts (line, bar, scatter, histogram, violin, 3D scatter) using modern Plotly Express — replacing legacy Cufflinks.',
       {
         sectionLabel: 'Data Visualization',
+        notebookPath: '02_DataScience/03_DataVisualization/07_Plotly_and_Cufflinks.ipynb',
         difficulty: 'Beginner–Intermediate',
         readTime: '3 min read',
         leadParagraphs: [

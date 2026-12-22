@@ -222,6 +222,7 @@ if __name__ == "__main__":
       'Why raw strings break scikit-learn, why Label Encoding imposes fake math order on nominal categories (causing ~11% accuracy drops!), dummy variable trap drop_first=True, and safe dtype casting.',
       {
         sectionLabel: 'Foundations & EDA',
+        notebookPath: '03_MachineLearning/01_Foundation/Car_Prediction.ipynb',
         difficulty: 'Intermediate',
         readTime: '5 min read',
         leadParagraphs: [
@@ -295,6 +296,7 @@ if __name__ == "__main__":
       'Standardize continuous features without leaking test stats, choose models that need scaling vs tree models, and evaluate regressions with MAE, RMSE, R², and Adjusted R².',
       {
         sectionLabel: 'Foundations & EDA',
+        notebookPaths: [{ label: 'Car Pricing', path: '03_MachineLearning/01_Foundation/Car_Prediction.ipynb' }, { label: 'Insurance Cost', path: '03_MachineLearning/01_Foundation/insurance.ipynb' }],
         difficulty: 'Intermediate',
         readTime: '4 min read',
         leadParagraphs: [

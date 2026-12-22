@@ -53,6 +53,7 @@ export const DS_NUMPY_MODULE: Module = {
       'Why NumPy crushes Python lists on memory and speed, every core array constructor, dtype upcasting, attributes (.ndim/.shape/.size/.nbytes), and astype().',
       {
         sectionLabel: 'NumPy',
+        notebookPath: '02_DataScience/02_NumpyPython/01_Introduction_numpy.ipynb',
         difficulty: 'Beginner',
         readTime: '5 min read',
         leadParagraphs: [
@@ -125,6 +126,7 @@ if __name__ == "__main__":
       'Element-wise arithmetic, relational masks, axis direction rule, dot product, reshape(-1) vs resize, ravel, hstack/vstack/stack, and array_split.',
       {
         sectionLabel: 'NumPy',
+        notebookPaths: [{ label: 'NumPy Intro', path: '02_DataScience/02_NumpyPython/01_Introduction_numpy.ipynb' }, { label: 'Intro Tasks', path: '02_DataScience/02_NumpyPython/Task_01_NumPy_intro.ipynb' }],
         difficulty: 'Beginner–Intermediate',
         readTime: '5 min read',
         leadParagraphs: [
@@ -179,6 +181,7 @@ if __name__ == "__main__":
       '2D slicing, fancy row/col picks, compound boolean masks, np.where positions, and interactive broadcasting across mismatched shapes.',
       {
         sectionLabel: 'NumPy',
+        notebookPath: '02_DataScience/02_NumpyPython/02_numpy_advanced.ipynb',
         difficulty: 'Intermediate',
         readTime: '5 min read',
         leadParagraphs: [
@@ -225,6 +228,7 @@ if __name__ == "__main__":
       'Translate core ML activation and loss equations straight into vectorized NumPy, guard against NaN safely, and evaluate 2D surfaces with np.meshgrid.',
       {
         sectionLabel: 'NumPy',
+        notebookPaths: [{ label: 'Advanced NumPy', path: '02_DataScience/02_NumpyPython/02_numpy_advanced.ipynb' }, { label: 'Advanced Tasks', path: '02_DataScience/02_NumpyPython/Task_02_NumPy_Adv.ipynb' }],
         difficulty: 'Intermediate',
         readTime: '5 min read',
         leadParagraphs: [
@@ -296,6 +300,7 @@ if __name__ == "__main__":
       'All high-frequency utilities (unique, argmax, percentile, histogram, corrcoef, isin, flip, tile vs repeat, set ops, allclose) plus solved practice challenges.',
       {
         sectionLabel: 'NumPy',
+        notebookPaths: [{ label: 'NumPy Tricks', path: '02_DataScience/02_NumpyPython/03_numpy_tricks.ipynb' }, { label: 'Tricks Tasks', path: '02_DataScience/02_NumpyPython/task_03_NumPy_Tricks.ipynb' }],
         difficulty: 'Intermediate',
         readTime: '6 min read',
         leadParagraphs: [

@@ -53,6 +53,7 @@ export const PYTHON_OOP_MODULE: Module = {
       'Blueprints vs independent instances, class vs instance variables, @classmethod alternative constructors, @staticmethod helpers, __str__, and del.',
       {
         sectionLabel: 'OOP in Python',
+        notebookPath: '01_PythonTutorial/03_AdvancePython/21_Oops_part1.ipynb',
         difficulty: 'Beginner–Intermediate',
         readTime: '5 min read',
         leadParagraphs: [
@@ -133,6 +134,7 @@ if __name__ == "__main__":
       'Protect invariants with private attributes, understand Python’s "consenting adults" philosophy (_var vs __var mangling), @property getters/setters, and dir()/vars().',
       {
         sectionLabel: 'OOP in Python',
+        notebookPath: '01_PythonTutorial/03_AdvancePython/22_Oops_part2.ipynb',
         difficulty: 'Intermediate',
         readTime: '5 min read',
         leadParagraphs: [
@@ -198,6 +200,7 @@ if __name__ == "__main__":
       'Has-A vs Is-A relationships, C3 Linearization MRO for the diamond problem, super() chaining, duck typing, and method overriding.',
       {
         sectionLabel: 'OOP in Python',
+        notebookPath: '01_PythonTutorial/03_AdvancePython/22_Oops_part2.ipynb',
         difficulty: 'Intermediate',
         readTime: '5 min read',
         leadParagraphs: [
@@ -277,6 +280,7 @@ if __name__ == "__main__":
       'Overload operators (+, -, *, /, ==, str, len) cleanly via dunder methods, avoid the __eq__/__hash__ trap, and enforce contracts with abc.ABC & @abstractmethod.',
       {
         sectionLabel: 'OOP in Python',
+        notebookPath: '01_PythonTutorial/03_AdvancePython/22_Oops_part2.ipynb',
         difficulty: 'Advanced',
         readTime: '5 min read',
         leadParagraphs: [
@@ -380,6 +384,7 @@ if __name__ == "__main__":
       'A clean multi-file object-oriented design separating Customer, Booking ID generation, MovieReservation logic, and the interactive command-line driver.',
       {
         sectionLabel: 'OOP in Python',
+        notebookPath: '01_PythonTutorial/03_AdvancePython/23_Oops_part3.ipynb',
         difficulty: 'Intermediate',
         readTime: '6 min read',
         leadParagraphs: [

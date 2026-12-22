@@ -10819,6 +10819,38 @@ ol {
   margin-bottom: 10px;
 }
 
+.blog-notebook-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 22px 0;
+  padding: 14px 16px;
+  background: var(--paper-2);
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--pop-shadow-sm);
+}
+
+.blog-notebook-bar__info {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.blog-notebook-bar__desc {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.blog-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+}
+
 .py-slice-grid {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));

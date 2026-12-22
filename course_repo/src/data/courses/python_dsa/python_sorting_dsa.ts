@@ -52,6 +52,7 @@ export const PYTHON_SORTING_DSA_MODULE: Module = {
       'Compare O(n²) vs O(n log n) sorting algorithms interactively with best/average/worst cases, stability, and full runnable Python implementations.',
       {
         sectionLabel: 'Sorting & Worked DSA',
+        notebookPath: '01_PythonTutorial/02_DsaPython/16_SortingAlgos.ipynb',
         difficulty: 'Beginner–Intermediate',
         readTime: '6 min read',
         leadParagraphs: [
@@ -180,6 +181,7 @@ if __name__ == "__main__":
       'Full runnable Python programs covering min/max/2nd-largest, sorted checks, in-place deduplication, 3Sum, merging sorted arrays, sorted squares, and linked-list cycle detection.',
       {
         sectionLabel: 'Sorting & Worked DSA',
+        notebookPaths: [{ label: 'Two Pointers', path: '01_PythonTutorial/02_DsaPython/14_DsaPattern_part01.ipynb' }, { label: 'Array Patterns', path: '01_PythonTutorial/02_DsaPython/18_DsaPattern_part02.ipynb' }],
         difficulty: 'Beginner–Intermediate',
         readTime: '6 min read',
         leadParagraphs: [
