@@ -71,21 +71,6 @@ uv pip install -r requirements.txt
 
 ---
 
-## 🔥 Highlight Projects in This Repo
-
-| Project | Location | What It Does |
-| :--- | :--- | :--- |
-| **Interactive AI/ML Learning Hub** | `course_repo/` | Live 14/15-track React + Vite docs & 48 simulators ([live site](https://learn-ai-ml-zero-to-prod.vercel.app/)) |
-| **RAG Book Assistant** | `05_GenerativeAI/04_Rag_Implementation/05_final_projects/` | CLI & Streamlit PDF Q&A with ChromaDB & `ChatGroq` |
-| **City Assistant Agent** | `06_AgenticAI/projects/01_city_agent/` | Weather + Tavily News agent |
-| **Multi-Agent Research System** | `06_AgenticAI/projects/02_multi_agent_research/` | 4-stage Search, Reader, Writer & Critic pipeline |
-| **AI Video Assistant** | `06_AgenticAI/projects/03_ai_video_assistant/` | Transcribes, summarizes & enables RAG Q&A on videos |
-| **Mood AI Chatbot** | `05_GenerativeAI/projects/01_chatmodels/chatbot_ui.py` | Streamlit chatbot with personality modes |
-| **Movie Metadata Extractor** | `05_GenerativeAI/projects/02_metadata_extractor/metadata_extractor.py` | Structured JSON extraction via Pydantic |
-| **PDF Viva Q&A Generator** | `05_GenerativeAI/06_LangChain_and_LCEL/04_viva_project/01_langchain_project.ipynb` | Generates study Q&A from PDFs using FAISS |
-
----
-
 ## 🛠️ Tech Stack
 
 - **Web App:** React 18, TypeScript, Vite, zero-dependency syntax highlighters, Vercel
