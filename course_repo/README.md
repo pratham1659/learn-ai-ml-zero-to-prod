@@ -1,26 +1,28 @@
-# Learn AI/ML — Interactive Courses (v1.0)
+# Learn AI/ML — Zero to Prod (Interactive Web App)
 
-Visual, step-by-step interactive courses organized to mirror the repository folders, styled in a warm Claude-inspired editorial theme (light & dark mode).
+> 🌐 **Live Website:** [https://learn-ai-ml-zero-to-prod.vercel.app/](https://learn-ai-ml-zero-to-prod.vercel.app/)
 
-## Courses (`v1.0`)
+Visual, step-by-step interactive AI Engineering platform featuring **14 of 15 live tracks**, **48 interactive simulators & visualizers**, tabbed full runnable Python programs, and **1-click Open in Colab / View / Download `.ipynb`** companion notebook links sourced straight from GitHub. Styled in a warm editorial parchment theme (light & dark mode).
 
-| Track | Course | Level | Status | Content |
-| --- | --- | --- | --- | --- |
-| 1 | **Python & DSA** | Beginner | Coming Soon | Basic Python, DSA Patterns & Sorting, Advance Python & OOP |
-| 2 | **SQL & Databases** | Beginner | **Live · v1.0** | 9 modules · 37 interactive animated SQL lessons |
-| 3 | **FastAPI** | Beginner | Coming Soon | Routing & Pydantic, Async & Dependencies, Auth, Testing & Deploy |
-| 4 | **Cloud & Containers** | Intermediate | Coming Soon | Docker & Images, Kubernetes & Helm, GitHub Actions & GPUs |
-| 5 | **System Design** | Intermediate | Coming Soon | Core Scaling & LB, Caching, Queues & Sharding, Distributed Architectures |
-| 6 | **Math for AI/ML** | Beginner | Coming Soon | Linear Algebra & Matrices, Calculus & Gradients, Optimization Basics |
-| 7 | **Data Science** | Beginner | Coming Soon | Statistics & Probability, NumPy, Visualization, Pandas |
-| 8 | **Machine Learning** | Intermediate | Coming Soon | Foundations & EDA, Supervised Algorithms, End-to-End Models |
+## Tracks (`v1.0`)
+
+| Track | Course | Level | Status | Highlights |
+| :---: | --- | --- | :---: | --- |
+| 1 | **Python & DSA** | Beginner | **Live** | 14 modules · 57 lessons: Core Python, Collections, Time Complexity, Sorting, 17 DSA Patterns (170 LeetCode links), OOP, Concurrency & Async/Git |
+| 2 | **SQL & Databases** | Beginner | **Live** | 9 modules · 37 animated step-by-step SQL lessons |
+| 3 | **FastAPI** | Beginner | **Live** | Routing, Pydantic, async dependencies, auth & deploy |
+| 4 | **Cloud & Containers** | Intermediate | **Live** | Docker, Kubernetes, CI/CD & GPU basics |
+| 5 | **System Design** | Intermediate | **Live** | Production GenAI architecture, scaling & design rounds |
+| 6 | **Math for AI/ML** | Beginner | **Live** | 7 modules · 28 visual pages: Probability, Distributions, Inference, Regression & Descriptive Statistics |
+| 7 | **Data Science** | Beginner | **Live** | 3 modules · 15 pages: NumPy, Data Visualization & Pandas |
+| 8 | **Machine Learning** | Intermediate | **Live** | 2 modules · 10 pages: Foundations, EDA, Supervised Algorithms & Model Serving |
 | 9 | **Deep Learning** | Intermediate | Coming Soon | Perceptrons & MLPs, Backpropagation, CNNs & Sequences |
-| 10 | **Computer Vision & Multimodal** | Intermediate | Coming Soon | Image Models & CNNs, Vision-Language Models, Audio & Video Pipelines |
-| 11 | **Generative AI** | Intermediate | **Live · v1.0** | 6 modules · 12 interactive lessons |
-| 12 | **Fine-Tuning & Serving** | Advanced | Coming Soon | LoRA & QLoRA, SFT & DPO Alignment, Quantization & vLLM |
-| 13 | **Agentic AI** | Advanced | **Live · v1.0** | 7 modules · 21 interactive LangGraph lessons |
-| 14 | **MLOps & LLMOps** | Advanced | Coming Soon | Evals & Guardrails, Tracing & Observability, Cost, Latency & Rollouts |
-| 15 | **Forward Deployed Engineer** | Final | Coming Soon | Discovery & Scoping, Rapid AI Prototyping, Integrations & Rollout |
+| 10 | **Prompt Engineering** | Intermediate | **Live** | Few-shot, CoT, structured control, caching & tests |
+| 11 | **Generative AI** | Intermediate | **Live** | Transformers, preprocessing, embeddings, RAG, Tools & LCEL |
+| 12 | **Fine-Tuning & Serving** | Advanced | **Live** | LoRA/QLoRA, SFT, DPO, quantization & vLLM |
+| 13 | **Agentic AI** | Advanced | **Live** | 7 modules · 21 interactive LangGraph lessons |
+| 14 | **MLOps & LLMOps** | Advanced | **Live** | Evals, guardrails, tracing, cost & rollouts |
+| 15 | **Forward Deployed Engineer** | Final | **Live** | 6-week capstone roadmap |
 
 ## Local Development
 
@@ -30,20 +32,20 @@ npm install
 npm run dev
 ```
 
-Build for production:
+Typecheck and build for production:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Deploy to Vercel (from this monorepo)
+## Deploy to Vercel (Monorepo Setup)
 
-1. Import this GitHub repository in Vercel.
-2. Set **Root Directory** to `course_repo`.
-3. Keep Framework Preset as **Vite** (`npm run build` → `dist`).
-4. Optional **Ignored Build Step** (avoids rebuilding when editing Python notebooks outside `course_repo/`):
+1. Import **`pratham1659/learn-ai-ml-zero-to-prod`** in Vercel.
+2. Set **Root Directory** to **`course_repo`**.
+3. Keep Framework Preset as **Vite** (`npm run build` → `dist`, no env vars required).
+4. Optional **Ignored Build Step** (skips unnecessary rebuilds when only notebooks or docs change):
    ```bash
-   git diff HEAD^ HEAD --quiet -- .
+   [ -n "$VERCEL_GIT_PREVIOUS_SHA" ] && git cat-file -e "$VERCEL_GIT_PREVIOUS_SHA^{commit}" 2>/dev/null && git diff --quiet "$VERCEL_GIT_PREVIOUS_SHA" HEAD -- . ':(exclude)docs' || exit 1
    ```
-5. Click **Deploy**. No environment variables or backend required.
+5. Click **Deploy**. Live at [learn-ai-ml-zero-to-prod.vercel.app](https://learn-ai-ml-zero-to-prod.vercel.app/).
