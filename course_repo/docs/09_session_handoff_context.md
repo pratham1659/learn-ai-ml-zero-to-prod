@@ -4,20 +4,21 @@ Snapshot for resuming work cleanly in a new session or on another machine.
 
 ## Current Git State
 - **Branch:** `main` (at merge commit `7a54f22`, **PR #13 merged**; **PR #14** next for Track 6 complete)
-- **Last merged PRs:**
+- **Merged PRs:**
   - [PR #11](https://github.com/pratham1659/DSA-In-Python-GenAI/pull/11) (`a6cae2c`) — Visual blog reader, 190 pages, 20 widgets, Tracks `5, 10, 12, 14` live.
   - [PR #12](https://github.com/pratham1659/DSA-In-Python-GenAI/pull/12) (`7ea72c1`) — Tracks `1, 3, 4, 15` live, 6 DSA widgets (`26` total), 170 LeetCode links, `plannedSyllabus.ts` empty.
-  - [PR #13](https://github.com/pratham1659/DSA-In-Python-GenAI/pull/13) (`7a54f22`) — Track 1 `01. Time Complexity` (Part 1 + Part 2, 14 pages, 3 widgets → **29 total widgets**).
-- **Uncommitted local changes:**
-  - **`course_repo/docs/10_seeing_theory_notes.md`** — full 6-topic curriculum map from Brown University’s *Seeing Theory* (all 6/6 Live).
-  - **Track 6 (`Math for AI/ML`) → Live (All 6/6 Seeing Theory Topics):** `Basic Probability` (5), `Compound Probability` (4), `Probability Distributions` (4), `Frequentist Inference` (3), `Bayesian Inference` (3), `Regression Analysis` (3) = **22 pages**.
-  - **12 New Interactive Math Widgets:** `ChanceEvents`, `ExpectationVariance`, `VennSet`, `ConditionalProb`, `DiscreteDist`, `CltSimulator`, `MonteCarloPi`, `ConfidenceIntervals`, `LikelihoodCurve`, `BayesUpdater`, `OlsRegression`, `CorrelationAnova` (**41 total widgets**).
-  - **`LandingHero.tsx`:** updated 5-node roadmap preview + dynamic `12 of 15 tracks are live` subtitle.
+  - [PR #13](https://github.com/pratham1659/DSA-In-Python-GenAI/pull/13) (`7a54f22`) — Track 1 `Time Complexity` (Part 1 + Part 2, 14 pages, 3 widgets → **29 total widgets**).
+  - [PR #14](https://github.com/pratham1659/DSA-In-Python-GenAI/pull/14) (`0fa905a`) — Track 6 `Math for AI/ML` complete (all 6/6 *Seeing Theory* chapters, 22 pages, 12 widgets → **41 total widgets**).
+- **Uncommitted local changes (Track 1 — `01_PythonTutorial` Full Extraction):**
+  - Added multi-example tabbed Python viewer (`codeExamples?: BlogCodeBlock[]`) in `src/types/blog.ts` & `BlogLessonView.tsx`.
+  - Added **4 new interactive Python/DSA widgets** (**45 total widgets**): `StringSlicing`, `MemoryRefs`, `SortingVisualizer`, `GilConcurrency`.
+  - Extracted **all 23 notebooks** from `01_PythonTutorial/` (plus `greeting_module.py` & Movie Reservation 4-file OOP project) into **5 new modules / 23 detailed pages**: `python_core.ts` (6), `python_collections.ts` (6), `python_sorting_dsa.ts` (2), `python_oop.ts` (5), `python_systems.ts` (4).
+  - Reordered Track 1 (`python_dsa/index.ts`) into **14 Beginner-to-Pro modules** with all existing lesson IDs preserved.
 
 ## All 15 Tracks Status
 | Track | Title | Status |
 | --- | --- | --- |
-| 1 | Python & DSA | **Live** *(Time Complexity + 17 DSA patterns, 170 LeetCode links, Async & Git)* |
+| 1 | Python & DSA | **Live** *(14 modules: Python Core, Collections, Time Complexity, Sorting, 17 DSA Patterns, OOP + 4-file Movie project, Exceptions/Files/Threads/Interviews, Async & Git)* |
 | 2 | SQL & Databases | **Live** *(37 WSQ lessons)* |
 | 3 | FastAPI | **Live** *(4 pages + official docs)* |
 | 4 | Cloud & Containers | **Live** *(4 pages + official docs)* |
@@ -44,7 +45,7 @@ Snapshot for resuming work cleanly in a new session or on another machine.
 
 ## Locked UX & Pedagogical Rules
 - **Visual-first blog style:** clickable SVG flow diagrams + interactive widgets/graphs + tables + checklists; code is optional (`code?`) and shown only for formulas/schemas/coding examples.
-- **No chapter-number prefixes** in UI/sidebar titles — group naturally under topic names.
+- **No chapter-number prefixes or internal note references** in UI/sidebar titles, course descriptions, callouts, or captions — never cite raw notebook/PDF filenames; write natural learner-facing explanations of what the topic offers.
 - **Blog spacing:** `.lesson-main.is-blog-wide` has `padding-left: calc(28px + 1cm)` (sidebar open) and `calc(48px + 2cm)` (sidebar collapsed); `.blog-layout` has `gap: calc(36px + 1cm)` for `"On this page"` TOC spacing; `.module-card__lessons` is capped at `max-height: 168px` with thin scrollbar.
 - **Theme & code blocks:** warm parchment palette (`#f3f0e9` light / `#141311` dark), `Newsreader` + `Inter` + `JetBrains Mono`, WSQ charcoal code blocks with `highlightPython.ts` / `highlightSql.ts`.
 - **Always keep this file & `course_repo/AGENTS.md` updated** after every feature batch or PR.

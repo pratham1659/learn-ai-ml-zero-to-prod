@@ -29,6 +29,7 @@ All code blocks (Python **and** SQL) and terminal displays in this webapp **MUST
 - Keep SQL snippets cleanly **multi-line and column-aligned** (`CREATE TABLE` types, `AS` aliases, `AND` clauses, tuples) inside a compact scrollable code view (`.wsq-sql-side .code-pre`, `max-height: 174px`, `overflow: auto`), and highlight executing lines + `Runs as` clause chips live via `analyzeSqlExecution`.
 - Keep `course_repo/` 100% backend-free and copy-only (no in-browser code execution or local runners); users copy code/filenames into local files. Progress uses `localStorage` + `BackupDialog` timestamped `.zip` export/import.
 - Do not reintroduce `01_` / folder-name prefixes in the UI; use `Track <n>` and clickable breadcrumbs.
+- **Never mention internal note/file/notebook/PDF references** (e.g., `01_PythonTutorial`, `25_FileHandling.ipynb`, `Time Complexity- Part1.pdf`) in learner-facing course descriptions, lesson titles, captions, callouts, or code notes — write natural explanations of what the course/topic offers.
 - Keep track `15` (`Forward Deployed Engineer`) marked with the gold achievement `Final` badge.
 - Maintain all `.gitignore` rules in the **repository root `.gitignore`** only — do not create a nested `course_repo/.gitignore`.
 - Verify changes with `npm run build` (`tsc --noEmit && vite build`).
@@ -47,9 +48,13 @@ Start at [`course_repo/docs/README.md`](./docs/README.md) for architecture specs
 
 Full handoff snapshot: [`course_repo/docs/09_session_handoff_context.md`](./docs/09_session_handoff_context.md).
 
-### Merged on `main` (PR #14 pending — Track 6 Seeing Theory Complete)
+### Merged on `main` (through PR #14, commit `0fa905a`)
 - **12 Live Tracks:** Tracks `1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15` live (incl. Time Complexity Part 1 + Part 2, 17 DSA patterns / 170 LeetCode links, 6-Week FDE Roadmap, all 7 PDFs in `temp/`, and **all 6/6 Seeing Theory chapters** in Track 6 = 22 pages), **41 interactive widgets**, `plannedSyllabus.ts` cleared.
 - **`LandingHero.tsx` updated:** 5-node dynamic roadmap preview reflecting **12 / 15 live tracks**.
+
+### Uncommitted Local Work (`01_PythonTutorial` Full Extraction → Track 1)
+- Added `codeExamples?: BlogCodeBlock[]` tabbed multi-file/multi-example code viewer in `BlogLessonView.tsx` and **4 new widgets** (`StringSlicing`, `MemoryRefs`, `SortingVisualizer`, `GilConcurrency` → **45 total widgets**).
+- Extracted **all 23 notebooks** in `01_PythonTutorial/` into 5 new modules (**23 detailed pages** with full runnable programs, sample inputs, figure diagrams & pitfalls) and ordered Track 1 into **14 Beginner-to-Pro modules**.
 
 ### Pending Next Steps (Pick Up Here)
 1. Build remaining 3 Coming-Soon Tracks (`7 Data Science`, `8 ML`, `9 Deep Learning`), updating `LandingHero.tsx` as each flips live.

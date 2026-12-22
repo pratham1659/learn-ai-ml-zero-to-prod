@@ -14,6 +14,7 @@ import { CorrelationAnovaWidget } from './CorrelationAnovaWidget';
 import { CosineSimilarityWidget } from './CosineSimilarityWidget';
 import { DiscreteDistWidget } from './DiscreteDistWidget';
 import { ExpectationVarianceWidget } from './ExpectationVarianceWidget';
+import { GilConcurrencyWidget } from './GilConcurrencyWidget';
 import { GroundednessWidget } from './GroundednessWidget';
 import { GuardrailPipelineWidget } from './GuardrailPipelineWidget';
 import { HnswLayersWidget } from './HnswLayersWidget';
@@ -23,6 +24,7 @@ import { LikelihoodCurveWidget } from './LikelihoodCurveWidget';
 import { LoraRankWidget } from './LoraRankWidget';
 import { LossPerplexityWidget } from './LossPerplexityWidget';
 import { LostInMiddleWidget } from './LostInMiddleWidget';
+import { MemoryRefsWidget } from './MemoryRefsWidget';
 import { MonotonicStackWidget } from './MonotonicStackWidget';
 import { MonteCarloPiWidget } from './MonteCarloPiWidget';
 import { OlsRegressionWidget } from './OlsRegressionWidget';
@@ -37,6 +39,8 @@ import { RrfFusionWidget } from './RrfFusionWidget';
 import { SamplingWidget } from './SamplingWidget';
 import { SelfAttentionWidget } from './SelfAttentionWidget';
 import { SlidingWindowWidget } from './SlidingWindowWidget';
+import { SortingVisualizerWidget } from './SortingVisualizerWidget';
+import { StringSlicingWidget } from './StringSlicingWidget';
 import { TokenBudgetWidget } from './TokenBudgetWidget';
 import { TwoPointersWidget } from './TwoPointersWidget';
 import { VennSetWidget } from './VennSetWidget';
@@ -129,6 +133,14 @@ export function BlogWidgetRenderer({ widget }: BlogWidgetRendererProps) {
       return <OlsRegressionWidget />;
     case 'correlation-anova':
       return <CorrelationAnovaWidget />;
+    case 'string-slicing':
+      return <StringSlicingWidget />;
+    case 'memory-refs':
+      return <MemoryRefsWidget />;
+    case 'sorting-visualizer':
+      return <SortingVisualizerWidget />;
+    case 'gil-concurrency':
+      return <GilConcurrencyWidget />;
     default:
       return null;
   }
