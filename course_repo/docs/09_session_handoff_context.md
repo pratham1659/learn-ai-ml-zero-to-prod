@@ -24,11 +24,11 @@ Snapshot for resuming work cleanly in a new session or on another machine.
 | 6 | Math for AI/ML | **Live** *(All 6/6 Seeing Theory chapters + Descriptive Statistics — 7 modules, 28 pages)* |
 | 7 | Data Science | **Live** *(NumPy 5p + Data Viz 6p + Pandas 4p = 15 pages)* |
 | 8 | Machine Learning | **Live** *(Foundations 5p + Algorithms & Serving 5p + Gradient Descent widget = 10 pages)* |
-| 9 | Deep Learning | Coming Soon |
-| 10 | Prompt Engineering | **Live** |
-| 11 | Generative AI | **Live** *(blog notes + TransformerStage + Tiktokenizer + RAG Playground)* |
+| 9 | Deep Learning | **Live** *(2 modules / 18 pages: Transformer blog + interactive TransformerStage — **15 / 15 tracks live!**)* |
+| 10 | Prompt Engineering | **Live** *(incl. Context Engineering)* |
+| 11 | Generative AI | **Live** *(Foundations, Preprocessing/Tiktokenizer, Embeddings, RAG/Advanced RAG, Runnables, LCEL, Scale & Structured IO)* |
 | 12 | Fine-Tuning & Serving | **Live** |
-| 13 | Agentic AI | **Live** *(blog notes + LangGraph interactive track)* |
+| 13 | Agentic AI | **Live** *(Tool Calling bridge + LangGraph interactive track)* |
 | 14 | MLOps & LLMOps | **Live** *(Evals + Guardrails + Rollouts + Safety)* |
 | 15 | Forward Deployed Engineer (`Final`) | **Live** *(6-Week Capstone Roadmap + 27 clickable links)* |
 

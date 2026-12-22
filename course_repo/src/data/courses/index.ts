@@ -2,6 +2,7 @@ import type { Course, Lesson, Module } from '../../types/course';
 import { COURSE_MODULES as AGENTIC_MODULES } from '../modules';
 import { CLOUD_CONTAINERS_MODULES } from './cloud_containers';
 import { DATA_SCIENCE_MODULES } from './data_science';
+import { DEEP_LEARNING_MODULES } from './deep_learning';
 import { FASTAPI_MODULES } from './fastapi';
 import { FDE_MODULES } from './fde';
 import { FINE_TUNING_MODULES } from './fine_tuning';
@@ -131,13 +132,12 @@ const BASE_COURSES: Course[] = [
     folderName: '04_DeepLearning',
     title: 'Deep Learning',
     shortTitle: 'Deep Learning',
-    description: 'Neural networks, backpropagation, optimizers, CNNs, and sequence architectures.',
+    description: 'Master the Transformer architecture from the ground up — self-attention, Q/K/V math, multi-head attention, positional encoding, KV-cache, and interactive stage-by-stage explorers.',
     tone: 'lavender',
-    status: 'coming-soon',
+    status: 'live',
     difficulty: 'Intermediate',
     version: APP_VERSION,
-    plannedSections: ['Perceptrons & MLPs', 'Backpropagation', 'CNNs & Sequences'],
-    modules: [],
+    modules: DEEP_LEARNING_MODULES,
   },
   {
     id: 'prompt-engineering',
@@ -158,7 +158,7 @@ const BASE_COURSES: Course[] = [
     folderName: '05_GenerativeAI',
     title: 'Generative AI',
     shortTitle: 'Generative AI',
-    description: 'Transformers, text preprocessing, embeddings, RAG with ChromaDB, Runnables, tools, and LangChain LCEL.',
+    description: 'LLM foundations, preprocessing & tokenization, embeddings, vector search, RAG & advanced RAG, Runnables, LCEL chains, and structured outputs.',
     tone: 'sage',
     status: 'live',
     difficulty: 'Intermediate',
