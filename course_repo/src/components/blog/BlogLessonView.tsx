@@ -28,15 +28,26 @@ export function BlogLessonView({
   const doc = lesson.blogDoc;
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedFile, setCopiedFile] = useState(false);
+  const [activeCodeIdx, setActiveCodeIdx] = useState(0);
+
+  const codeBlocks = useMemo(() => {
+    if (!doc) return [];
+    if (doc.codeExamples && doc.codeExamples.length > 0) return doc.codeExamples;
+    return doc.code ? [doc.code] : [];
+  }, [doc]);
+
+  const safeCodeIdx = activeCodeIdx < codeBlocks.length ? activeCodeIdx : 0;
+  const activeCode = codeBlocks[safeCodeIdx] ?? null;
 
   const codeTokens = useMemo(
-    () => (doc?.code ? tokenizePython(doc.code.snippet) : []),
-    [doc]
+    () => (activeCode ? tokenizePython(activeCode.snippet) : []),
+    [activeCode]
   );
 
   useEffect(() => {
     setCopiedCode(false);
     setCopiedFile(false);
+    setActiveCodeIdx(0);
   }, [lesson.id]);
 
   if (!doc) return null;
@@ -48,15 +59,15 @@ export function BlogLessonView({
     ...(doc.callout ? [{ id: 'blog-callout', label: doc.callout.kind === 'worked' ? 'Worked Example' : 'Example & Note' }] : []),
     ...(doc.table ? [{ id: 'blog-compare', label: 'Comparison' }] : []),
     ...(doc.checklist ? [{ id: 'blog-checklist', label: 'Key Points' }] : []),
-    ...(doc.code ? [{ id: 'blog-code', label: 'Python Code' }] : []),
+    ...(codeBlocks.length > 0 ? [{ id: 'blog-code', label: codeBlocks.length > 1 ? `Python Code (${codeBlocks.length})` : 'Python Code' }] : []),
     ...(doc.practiceLinks && doc.practiceLinks.length > 0 ? [{ id: 'blog-practice', label: `Practice (${doc.practiceLinks.length})` }] : []),
     ...(doc.crossLink ? [{ id: 'blog-playground', label: 'Live Playground' }] : []),
   ];
 
   const handleCopyCode = async () => {
-    if (!doc.code) return;
+    if (!activeCode) return;
     try {
-      await navigator.clipboard.writeText(doc.code.snippet);
+      await navigator.clipboard.writeText(activeCode.snippet);
       setCopiedCode(true);
       setTimeout(() => setCopiedCode(false), 1600);
     } catch {
@@ -65,9 +76,9 @@ export function BlogLessonView({
   };
 
   const handleCopyFilename = async () => {
-    if (!doc.code) return;
+    if (!activeCode) return;
     try {
-      await navigator.clipboard.writeText(doc.code.filename);
+      await navigator.clipboard.writeText(activeCode.filename);
       setCopiedFile(true);
       setTimeout(() => setCopiedFile(false), 1600);
     } catch {
@@ -190,20 +201,42 @@ export function BlogLessonView({
           </section>
         )}
 
-        {doc.code && (
+        {activeCode && (
           <section id="blog-code" className="blog-section">
-            <h2 className="blog-h2">Python Example</h2>
+            <h2 className="blog-h2">
+              {codeBlocks.length > 1 ? `Python Examples (${codeBlocks.length})` : 'Python Example'}
+            </h2>
+            {codeBlocks.length > 1 && (
+              <div className="blog-code-tabs" role="tablist" aria-label="Python code examples">
+                {codeBlocks.map((blk, idx) => (
+                  <button
+                    key={`${blk.filename}-${idx}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === safeCodeIdx}
+                    className={`blog-preset-btn ${idx === safeCodeIdx ? 'is-active' : ''}`}
+                    onClick={() => {
+                      setActiveCodeIdx(idx);
+                      setCopiedCode(false);
+                      setCopiedFile(false);
+                    }}
+                  >
+                    {blk.label ?? blk.filename}
+                  </button>
+                ))}
+              </div>
+            )}
             <div className="code-wrap">
               <div className="code-header">
                 <button
                   type="button"
                   className={`copy-file-pill ${copiedFile ? 'is-copied' : ''}`}
                   onClick={handleCopyFilename}
-                  title={`Copy filename "${doc.code.filename}"`}
-                  aria-label={`Copy filename ${doc.code.filename}`}
+                  title={`Copy filename "${activeCode.filename}"`}
+                  aria-label={`Copy filename ${activeCode.filename}`}
                 >
                   <FileText size={11} aria-hidden="true" />
-                  <span>{copiedFile ? `Copied: ${doc.code.filename}` : doc.code.filename}</span>
+                  <span>{copiedFile ? `Copied: ${activeCode.filename}` : activeCode.filename}</span>
                   {copiedFile ? <Check size={11} /> : <Copy size={11} />}
                 </button>
                 <button
@@ -229,7 +262,7 @@ export function BlogLessonView({
                 </code>
               </pre>
             </div>
-            {doc.code.note && <p className="code-note">{doc.code.note}</p>}
+            {activeCode.note && <p className="code-note">{activeCode.note}</p>}
           </section>
         )}
 

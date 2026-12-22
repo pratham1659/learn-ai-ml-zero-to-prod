@@ -45,7 +45,11 @@ export type BlogWidgetId =
   | 'likelihood-curve'
   | 'bayes-updater'
   | 'ols-regression'
-  | 'correlation-anova';
+  | 'correlation-anova'
+  | 'string-slicing'
+  | 'memory-refs'
+  | 'sorting-visualizer'
+  | 'gil-concurrency';
 
 export interface BlogFlowStep {
   id: string;
@@ -90,6 +94,7 @@ export interface BlogCrossLink {
 
 export interface BlogCodeBlock {
   filename: string;
+  label?: string;
   snippet: string;
   note?: string;
 }
@@ -121,6 +126,8 @@ export interface BlogLessonData {
   bodyParagraphs?: string[];
   /** Optional runnable-style copyable Python code (only for implementation/formula topics, not pure theory) */
   code?: BlogCodeBlock;
+  /** Optional multiple tabbed Python code examples / multi-file project blocks */
+  codeExamples?: BlogCodeBlock[];
   /** Optional link to jump directly into an existing interactive playground lesson */
   crossLink?: BlogCrossLink;
   /** Optional curated external practice problem list (e.g. LeetCode pattern sheet) */
