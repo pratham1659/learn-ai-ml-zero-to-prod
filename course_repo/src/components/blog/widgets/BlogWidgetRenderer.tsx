@@ -5,6 +5,7 @@ import { BayesUpdaterWidget } from './BayesUpdaterWidget';
 import { BfsDfsWidget } from './BfsDfsWidget';
 import { BigOGrowthWidget } from './BigOGrowthWidget';
 import { BinarySearchWidget } from './BinarySearchWidget';
+import { BoxplotOutlierWidget } from './BoxplotOutlierWidget';
 import { ChanceEventsWidget } from './ChanceEventsWidget';
 import { CltSimulatorWidget } from './CltSimulatorWidget';
 import { ConditionalProbWidget } from './ConditionalProbWidget';
@@ -15,6 +16,7 @@ import { CosineSimilarityWidget } from './CosineSimilarityWidget';
 import { DiscreteDistWidget } from './DiscreteDistWidget';
 import { ExpectationVarianceWidget } from './ExpectationVarianceWidget';
 import { GilConcurrencyWidget } from './GilConcurrencyWidget';
+import { GradientDescentWidget } from './GradientDescentWidget';
 import { GroundednessWidget } from './GroundednessWidget';
 import { GuardrailPipelineWidget } from './GuardrailPipelineWidget';
 import { HnswLayersWidget } from './HnswLayersWidget';
@@ -27,6 +29,7 @@ import { LostInMiddleWidget } from './LostInMiddleWidget';
 import { MemoryRefsWidget } from './MemoryRefsWidget';
 import { MonotonicStackWidget } from './MonotonicStackWidget';
 import { MonteCarloPiWidget } from './MonteCarloPiWidget';
+import { NumpyBroadcastWidget } from './NumpyBroadcastWidget';
 import { OlsRegressionWidget } from './OlsRegressionWidget';
 import { OomMemoryWidget } from './OomMemoryWidget';
 import { PrefixSumWidget } from './PrefixSumWidget';
@@ -141,6 +144,12 @@ export function BlogWidgetRenderer({ widget }: BlogWidgetRendererProps) {
       return <SortingVisualizerWidget />;
     case 'gil-concurrency':
       return <GilConcurrencyWidget />;
+    case 'boxplot-outliers':
+      return <BoxplotOutlierWidget />;
+    case 'numpy-broadcast':
+      return <NumpyBroadcastWidget />;
+    case 'gradient-descent':
+      return <GradientDescentWidget />;
     default:
       return null;
   }

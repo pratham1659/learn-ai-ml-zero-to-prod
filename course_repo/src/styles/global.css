@@ -10987,6 +10987,152 @@ ol {
   color: var(--muted);
 }
 
+.ds-box-stage {
+  position: relative;
+  height: 92px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.ds-whisker {
+  position: absolute;
+  top: 44px;
+  height: 2px;
+  background: var(--ink);
+  opacity: 0.6;
+}
+
+.ds-cap {
+  position: absolute;
+  top: 34px;
+  width: 2px;
+  height: 22px;
+  background: var(--ink);
+  opacity: 0.7;
+  transform: translateX(-50%);
+}
+
+.ds-iqr-box {
+  position: absolute;
+  top: 26px;
+  height: 38px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--role-b) 24%, var(--paper));
+  border: 2px solid var(--role-b);
+}
+
+.ds-median-line {
+  position: absolute;
+  top: 24px;
+  width: 3px;
+  height: 42px;
+  background: var(--ink);
+  transform: translateX(-50%);
+}
+
+.ds-mean-dot {
+  position: absolute;
+  top: 45px;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--role-c);
+  border: 1.5px solid var(--ink);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.ds-dot {
+  position: absolute;
+  top: 74px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--muted);
+  transform: translate(-50%, -50%);
+}
+
+.ds-dot.is-outlier {
+  width: 11px;
+  height: 11px;
+  background: var(--accent);
+  border: 1.5px solid var(--paper);
+}
+
+.ds-fence {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  border-left: 1.5px dashed var(--accent);
+  opacity: 0.75;
+}
+
+.ds-fence span {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.np-board {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.np-shape-lbl {
+  display: block;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.np-grid {
+  display: grid;
+  gap: 4px;
+}
+
+.np-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.np-grid.tone-a .np-cell { border-color: var(--role-b); background: color-mix(in srgb, var(--role-b) 10%, var(--paper)); }
+.np-grid.tone-b .np-cell { border-color: var(--role-c); background: color-mix(in srgb, var(--role-c) 14%, var(--paper)); }
+.np-grid.tone-out .np-cell { border-color: var(--ink); }
+.np-cell.is-err { color: var(--accent); border-color: var(--accent) !important; background: color-mix(in srgb, var(--accent) 12%, var(--paper)); }
+
+.np-op {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
 @media (max-width: 640px) {
   .py-slice-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));

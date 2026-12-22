@@ -9,11 +9,11 @@ Snapshot for resuming work cleanly in a new session or on another machine.
   - [PR #12](https://github.com/pratham1659/DSA-In-Python-GenAI/pull/12) (`7ea72c1`) — Tracks `1, 3, 4, 15` live, 6 DSA widgets (`26` total), 170 LeetCode links, `plannedSyllabus.ts` empty.
   - [PR #13](https://github.com/pratham1659/DSA-In-Python-GenAI/pull/13) (`7a54f22`) — Track 1 `Time Complexity` (Part 1 + Part 2, 14 pages, 3 widgets → **29 total widgets**).
   - [PR #14](https://github.com/pratham1659/DSA-In-Python-GenAI/pull/14) (`0fa905a`) — Track 6 `Math for AI/ML` complete (all 6/6 *Seeing Theory* chapters, 22 pages, 12 widgets → **41 total widgets**).
-- **Uncommitted local changes (Track 1 — `01_PythonTutorial` Full Extraction):**
-  - Added multi-example tabbed Python viewer (`codeExamples?: BlogCodeBlock[]`) in `src/types/blog.ts` & `BlogLessonView.tsx`.
-  - Added **4 new interactive Python/DSA widgets** (**45 total widgets**): `StringSlicing`, `MemoryRefs`, `SortingVisualizer`, `GilConcurrency`.
-  - Extracted **all 23 notebooks** from `01_PythonTutorial/` (plus `greeting_module.py` & Movie Reservation 4-file OOP project) into **5 new modules / 23 detailed pages**: `python_core.ts` (6), `python_collections.ts` (6), `python_sorting_dsa.ts` (2), `python_oop.ts` (5), `python_systems.ts` (4).
-  - Reordered Track 1 (`python_dsa/index.ts`) into **14 Beginner-to-Pro modules** with all existing lesson IDs preserved.
+  - [PR #15](https://github.com/pratham1659/DSA-In-Python-GenAI/pull/15) (`e173a27`) — Track 1 expanded to 14 Beginner-to-Pro modules / 57 lessons, tabbed `codeExamples[]`, 4 widgets (`45` total).
+- **Uncommitted local changes (Track 6 Stats + Track 7 Data Science + Track 8 ML Complete):**
+  - Moved **Descriptive Statistics** (6p + `BoxplotOutlierWidget`) into **Track 6 (`Math for AI/ML`)** (`order: 7`, 7 modules / 28 pages).
+  - Track 7 (`Data Science`) → **Live**: **NumPy** (5p + `NumpyBroadcastWidget`) + **Data Viz** (6p) + **Pandas** (4p) = **15 pages**.
+  - Track 8 (`Machine Learning`) → **Live** (**14 / 15 tracks live!**): **Foundations & EDA** (5p) + **Supervised Algorithms & Serving** (5p + `GradientDescentWidget`) = **10 pages** (**48 total widgets** app-wide).
 
 ## All 15 Tracks Status
 | Track | Title | Status |
@@ -23,9 +23,9 @@ Snapshot for resuming work cleanly in a new session or on another machine.
 | 3 | FastAPI | **Live** *(4 pages + official docs)* |
 | 4 | Cloud & Containers | **Live** *(4 pages + official docs)* |
 | 5 | System Design | **Live** *(Production GenAI + Interview Rounds + Scale & Arch)* |
-| 6 | Math for AI/ML | **Live** *(All 6/6 Seeing Theory chapters, 22 pages, 12 math widgets)* |
-| 7 | Data Science | Coming Soon *(notebooks in `02_DataScience/`)* |
-| 8 | Machine Learning | Coming Soon *(notebooks in `03_MachineLearning/`)* |
+| 6 | Math for AI/ML | **Live** *(All 6/6 Seeing Theory chapters + Descriptive Statistics — 7 modules, 28 pages)* |
+| 7 | Data Science | **Live** *(NumPy 5p + Data Viz 6p + Pandas 4p = 15 pages)* |
+| 8 | Machine Learning | **Live** *(Foundations 5p + Algorithms & Serving 5p + Gradient Descent widget = 10 pages)* |
 | 9 | Deep Learning | Coming Soon |
 | 10 | Prompt Engineering | **Live** |
 | 11 | Generative AI | **Live** *(blog notes + TransformerStage + Tiktokenizer + RAG Playground)* |

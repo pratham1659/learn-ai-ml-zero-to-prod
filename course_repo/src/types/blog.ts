@@ -49,7 +49,10 @@ export type BlogWidgetId =
   | 'string-slicing'
   | 'memory-refs'
   | 'sorting-visualizer'
-  | 'gil-concurrency';
+  | 'gil-concurrency'
+  | 'boxplot-outliers'
+  | 'numpy-broadcast'
+  | 'gradient-descent';
 
 export interface BlogFlowStep {
   id: string;
