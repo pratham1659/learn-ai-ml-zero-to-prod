@@ -3,18 +3,15 @@
 Snapshot for resuming work cleanly in a new session or on another machine.
 
 ## Current Git State
-- **Branch:** `main` (repo renamed to **`pratham1659/learn-ai-ml-zero-to-prod`**, protected with `CI / Build & Typecheck`)
-- **Uncommitted local changes:** Added Option A GitHub notebook links (`notebookPath` / `notebookPaths` + `src/utils/notebookLinks.ts`) across **51 lessons** rendering **Open in Colab**, **View Notebook**, and **Download `.ipynb`** buttons cleanly without duplicating files into Vercel or displaying raw paths.
+- **Branch:** `main` (repo: **`pratham1659/learn-ai-ml-zero-to-prod`**, protected with `CI / Build & Typecheck`, deployed on Vercel with Ignored Build Step)
 - **Merged PRs:**
-  - [PR #11](https://github.com/pratham1659/DSA-In-Python-GenAI/pull/11) (`a6cae2c`) — Visual blog reader, 190 pages, 20 widgets, Tracks `5, 10, 12, 14` live.
-  - [PR #12](https://github.com/pratham1659/DSA-In-Python-GenAI/pull/12) (`7ea72c1`) — Tracks `1, 3, 4, 15` live, 6 DSA widgets (`26` total), 170 LeetCode links, `plannedSyllabus.ts` empty.
-  - [PR #13](https://github.com/pratham1659/DSA-In-Python-GenAI/pull/13) (`7a54f22`) — Track 1 `Time Complexity` (Part 1 + Part 2, 14 pages, 3 widgets → **29 total widgets**).
-  - [PR #14](https://github.com/pratham1659/DSA-In-Python-GenAI/pull/14) (`0fa905a`) — Track 6 `Math for AI/ML` complete (all 6/6 *Seeing Theory* chapters, 22 pages, 12 widgets → **41 total widgets**).
-  - [PR #15](https://github.com/pratham1659/DSA-In-Python-GenAI/pull/15) (`e173a27`) — Track 1 expanded to 14 Beginner-to-Pro modules / 57 lessons, tabbed `codeExamples[]`, 4 widgets (`45` total).
-- **Uncommitted local changes (Track 6 Stats + Track 7 Data Science + Track 8 ML Complete):**
-  - Moved **Descriptive Statistics** (6p + `BoxplotOutlierWidget`) into **Track 6 (`Math for AI/ML`)** (`order: 7`, 7 modules / 28 pages).
-  - Track 7 (`Data Science`) → **Live**: **NumPy** (5p + `NumpyBroadcastWidget`) + **Data Viz** (6p) + **Pandas** (4p) = **15 pages**.
-  - Track 8 (`Machine Learning`) → **Live** (**14 / 15 tracks live!**): **Foundations & EDA** (5p) + **Supervised Algorithms & Serving** (5p + `GradientDescentWidget`) = **10 pages** (**48 total widgets** app-wide).
+  - [PR #11](https://github.com/pratham1659/learn-ai-ml-zero-to-prod/pull/11) (`a6cae2c`) — Visual blog reader, 190 pages, 20 widgets, Tracks `5, 10, 12, 14` live.
+  - [PR #12](https://github.com/pratham1659/learn-ai-ml-zero-to-prod/pull/12) (`7ea72c1`) — Tracks `1, 3, 4, 15` live, 6 DSA widgets (`26` total), 170 LeetCode links, `plannedSyllabus.ts` empty.
+  - [PR #13](https://github.com/pratham1659/learn-ai-ml-zero-to-prod/pull/13) (`7a54f22`) — Track 1 `Time Complexity` (Part 1 + Part 2, 14 pages, 3 widgets → **29 total widgets**).
+  - [PR #14](https://github.com/pratham1659/learn-ai-ml-zero-to-prod/pull/14) (`0fa905a`) — Track 6 `Math for AI/ML` complete (all 6/6 *Seeing Theory* chapters, 22 pages, 12 widgets → **41 total widgets**).
+  - [PR #15](https://github.com/pratham1659/learn-ai-ml-zero-to-prod/pull/15) (`e173a27`) — Track 1 expanded to 14 Beginner-to-Pro modules / 57 lessons, tabbed `codeExamples[]`, 4 widgets (`45` total).
+  - [PR #16](https://github.com/pratham1659/learn-ai-ml-zero-to-prod/pull/16) (`41cec15`) — Moved Descriptive Stats to Track 6 (`order: 7`, 28p), shipped Track 7 Data Science (15p) & Track 8 ML (10p), 3 widgets (`48` total), added `CI / Build & Typecheck` + `main` branch protection.
+  - [PR #17](https://github.com/pratham1659/learn-ai-ml-zero-to-prod/pull/17) (`c2ca6b8`) — Added Option A GitHub/Colab/Download `.ipynb` companion notebook bar across 51 lessons.
 
 ## All 15 Tracks Status
 | Track | Title | Status |
