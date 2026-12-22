@@ -1,10 +1,12 @@
 import type { Course, Lesson, Module } from '../../types/course';
 import { COURSE_MODULES as AGENTIC_MODULES } from '../modules';
 import { CLOUD_CONTAINERS_MODULES } from './cloud_containers';
+import { DATA_SCIENCE_MODULES } from './data_science';
 import { FASTAPI_MODULES } from './fastapi';
 import { FDE_MODULES } from './fde';
 import { FINE_TUNING_MODULES } from './fine_tuning';
 import { GENAI_MODULES } from './genai';
+import { MACHINE_LEARNING_MODULES } from './machine_learning';
 import { MATH_AIML_MODULES } from './math_aiml';
 import { MLOPS_LLMOPS_MODULES } from './mlops_llmops';
 import { PLANNED_SYLLABUS_BY_COURSE } from './plannedSyllabus';
@@ -14,7 +16,7 @@ import { SQL_MODULES } from './sql';
 import { SYSTEM_DESIGN_MODULES } from './system_design';
 
 export const APP_VERSION = 'v1.0';
-export const LAST_UPDATED = 'Dec 20, 2026';
+export const LAST_UPDATED = 'Dec 22, 2026';
 
 const BASE_COURSES: Course[] = [
   {
@@ -23,7 +25,7 @@ const BASE_COURSES: Course[] = [
     folderName: '01_PythonTutorial',
     title: 'Python & DSA',
     shortTitle: 'Python & DSA',
-    description: 'Master Python data structures and all 17 DSA patterns grouped by Arrays, Strings, Hashing, Linked Lists, Searching, Stacks, Heaps, DP, Trees & Graphs.',
+    description: 'Master Python from basics, OOP, and concurrency through time complexity, sorting, async workflows, and all 17 core DSA patterns.',
     tone: 'stone',
     status: 'live',
     difficulty: 'Beginner',
@@ -88,7 +90,7 @@ const BASE_COURSES: Course[] = [
     folderName: 'MathAIML',
     title: 'Math for AI/ML',
     shortTitle: 'Math',
-    description: 'Visual probability, statistics, inference, and regression inspired by Brown’s Seeing Theory—built topic by topic with interactive simulators.',
+    description: 'Visual probability, distributions, inference, regression, and descriptive statistics — complete with interactive simulators, boxplots, outliers, and Z-scores.',
     tone: 'amber',
     status: 'live',
     difficulty: 'Beginner',
@@ -101,13 +103,13 @@ const BASE_COURSES: Course[] = [
     folderName: '02_DataScience',
     title: 'Data Science',
     shortTitle: 'Data Science',
-    description: 'Statistics, probability, NumPy arrays, Matplotlib/Plotly visualization, and Pandas DataFrames.',
+    description: 'Master Python’s core data stack — NumPy vectorization, data visualization, and Pandas DataFrames — built step by step with runnable examples.',
     tone: 'sky',
-    status: 'coming-soon',
+    status: 'live',
     difficulty: 'Beginner',
     version: APP_VERSION,
-    plannedSections: ['Statistics & Probability', 'NumPy Python', 'Data Visualization', 'Pandas Python'],
-    modules: [],
+    plannedSections: ['NumPy Arrays', 'Data Visualization', 'Pandas DataFrames'],
+    modules: DATA_SCIENCE_MODULES,
   },
   {
     id: 'machine-learning',
@@ -115,13 +117,13 @@ const BASE_COURSES: Course[] = [
     folderName: '03_MachineLearning',
     title: 'Machine Learning',
     shortTitle: 'ML',
-    description: 'Exploratory data analysis, regression, classification, evaluation metrics, and scikit-learn projects.',
+    description: 'Build reliable models end to end: exploratory data analysis, cleaning, encoding, scaling pipelines, core algorithms, cross-validation, and deployment.',
     tone: 'amber',
-    status: 'coming-soon',
+    status: 'live',
     difficulty: 'Intermediate',
     version: APP_VERSION,
-    plannedSections: ['ML Foundations & EDA', 'Supervised Algorithms', 'End-to-End Models'],
-    modules: [],
+    plannedSections: ['Foundations & EDA', 'Supervised Algorithms', 'Model Serving'],
+    modules: MACHINE_LEARNING_MODULES,
   },
   {
     id: 'deep-learning',

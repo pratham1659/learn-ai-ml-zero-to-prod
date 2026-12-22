@@ -2,6 +2,7 @@ import type { BlogLessonData } from '../../../types/blog';
 import type { Lesson, Module } from '../../../types/course';
 import { MATH_BAYESIAN_INFERENCE_MODULE } from './bayesian_inference';
 import { MATH_COMPOUND_PROBABILITY_MODULE } from './compound_probability';
+import { MATH_DESCRIPTIVE_STATS_MODULE } from './descriptive_statistics';
 import { MATH_FREQUENTIST_INFERENCE_MODULE } from './frequentist_inference';
 import { MATH_PROB_DISTRIBUTIONS_MODULE } from './probability_distributions';
 import { MATH_REGRESSION_ANALYSIS_MODULE } from './regression_analysis';
@@ -163,4 +164,5 @@ export const MATH_AIML_MODULES: Module[] = [
   MATH_FREQUENTIST_INFERENCE_MODULE,
   MATH_BAYESIAN_INFERENCE_MODULE,
   MATH_REGRESSION_ANALYSIS_MODULE,
+  MATH_DESCRIPTIVE_STATS_MODULE,
 ];
