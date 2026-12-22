@@ -108,6 +108,11 @@ export interface BlogPracticeLink {
   url: string;
 }
 
+export interface BlogNotebookRef {
+  label: string;
+  path: string;
+}
+
 export interface BlogLessonData {
   /** Short category tag, e.g. 'LLM Foundations' */
   sectionLabel: string;
@@ -133,6 +138,9 @@ export interface BlogLessonData {
   codeExamples?: BlogCodeBlock[];
   /** Optional link to jump directly into an existing interactive playground lesson */
   crossLink?: BlogCrossLink;
+  /** Optional GitHub-hosted Jupyter notebook(s) for 1-click Colab / View / Download */
+  notebookPath?: string;
+  notebookPaths?: BlogNotebookRef[];
   /** Optional curated external practice problem list (e.g. LeetCode pattern sheet) */
   practiceLinks?: BlogPracticeLink[];
   /** Optional external blog/paper links */

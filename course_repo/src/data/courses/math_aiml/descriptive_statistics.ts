@@ -54,6 +54,7 @@ export const MATH_DESCRIPTIVE_STATS_MODULE: Module = {
         'Organize raw records into feature matrix X and target vector y, classify every column accurately, and catch numeric-label traps like ZIP codes and IDs.',
         {
           sectionLabel: 'Descriptive Statistics',
+          notebookPath: '02_DataScience/01_Statistics/02_Statistics.ipynb',
           difficulty: 'Beginner',
           readTime: '4 min read',
           leadParagraphs: [
@@ -123,6 +124,7 @@ if __name__ == "__main__":
         'Summarize single variables, compare unequal groups fairly with percentages, trace cumulative Ogive curves, and test relationships with Two-Way tables and confusion matrices.',
         {
           sectionLabel: 'Descriptive Statistics',
+          notebookPath: '02_DataScience/01_Statistics/02_Statistics.ipynb',
           difficulty: 'Beginner–Intermediate',
           readTime: '5 min read',
           leadParagraphs: [
@@ -195,6 +197,7 @@ if __name__ == "__main__":
         'Pick the right chart for categorical vs continuous data, enforce the Bar vs Histogram gap rule, choose bins with Sturges’ Rule, and read distribution shapes.',
         {
           sectionLabel: 'Descriptive Statistics',
+          notebookPath: '02_DataScience/01_Statistics/02_Statistics.ipynb',
           difficulty: 'Beginner',
           readTime: '4 min read',
           leadParagraphs: [
@@ -257,6 +260,7 @@ if __name__ == "__main__":
         'Summarize where data sits and how widely it scatters — handling odd/even medians, bimodal edge cases, range traps, IQR, and sample (n−1) vs population (N) variance.',
         {
           sectionLabel: 'Descriptive Statistics',
+          notebookPath: '02_DataScience/01_Statistics/02_Statistics.ipynb',
           difficulty: 'Beginner–Intermediate',
           readTime: '5 min read',
           leadParagraphs: [
@@ -314,6 +318,7 @@ if __name__ == "__main__":
         'Build a Five-Number Summary visually, detect anomalies with the 1.5 × IQR fence rule, watch Mean vs Median tug-of-war, and decide between trimming vs Winsorizing.',
         {
           sectionLabel: 'Descriptive Statistics',
+          notebookPath: '02_DataScience/01_Statistics/02_Statistics.ipynb',
           difficulty: 'Intermediate',
           readTime: '5 min read',
           leadParagraphs: [
@@ -371,6 +376,7 @@ if __name__ == "__main__":
         'Transition from discrete histograms to smooth KDE density curves, apply the skewness pairing rule and log transforms, and standardize features with Z-scores.',
         {
           sectionLabel: 'Descriptive Statistics',
+          notebookPath: '02_DataScience/01_Statistics/02_Statistics.ipynb',
           difficulty: 'Intermediate',
           readTime: '6 min read',
           leadParagraphs: [

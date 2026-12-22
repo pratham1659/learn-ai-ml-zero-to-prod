@@ -52,6 +52,7 @@ export const ML_ALGORITHMS_MODULE: Module = {
       'Fit a straight line h_θ(x) = θ₀ + θ₁x by minimizing MSE cost J(θ₀, θ₁) iteratively with Gradient Descent — and see how learning rate α controls convergence.',
       {
         sectionLabel: 'Algorithms & Serving',
+        notebookPath: '03_MachineLearning/02_Algorithm/01_intro.ipynb',
         difficulty: 'Intermediate',
         readTime: '5 min read',
         leadParagraphs: [
@@ -110,6 +111,7 @@ if __name__ == "__main__":
       'Why Linear Regression fails classification (unbounded outputs, outlier tilt, non-convex MSE), how Sigmoid maps scores to [0, 1], and why Binary Cross-Entropy is convex.',
       {
         sectionLabel: 'Algorithms & Serving',
+        notebookPath: '03_MachineLearning/02_Algorithm/02_classificationAlgo.ipynb',
         difficulty: 'Intermediate',
         readTime: '5 min read',
         leadParagraphs: [
@@ -166,6 +168,7 @@ if __name__ == "__main__":
       'Compare all 5 classic classifiers on scaling requirements, geometry, strengths, and run a clean head-to-head benchmark in scikit-learn.',
       {
         sectionLabel: 'Algorithms & Serving',
+        notebookPath: '03_MachineLearning/02_Algorithm/TitanicModels.ipynb',
         difficulty: 'Intermediate',
         readTime: '5 min read',
         leadParagraphs: [
@@ -230,6 +233,7 @@ if __name__ == "__main__":
       'Look past raw accuracy using Confusion Matrix, Precision, Recall, and F1 — and replace lucky single splits with stable k-fold Cross-Validation.',
       {
         sectionLabel: 'Algorithms & Serving',
+        notebookPath: '03_MachineLearning/02_Algorithm/TitanicModels.ipynb',
         difficulty: 'Intermediate',
         readTime: '4 min read',
         leadParagraphs: [
@@ -289,6 +293,7 @@ if __name__ == "__main__":
       'Persist model, scaler, and expected feature columns together, align single-row user inputs safely with zero-fill + reordering, and avoid train/serve skew.',
       {
         sectionLabel: 'Algorithms & Serving',
+        notebookPath: '03_MachineLearning/02_Algorithm/project/HeartdiseaseFinal.ipynb',
         difficulty: 'Intermediate',
         readTime: '4 min read',
         leadParagraphs: [

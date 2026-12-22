@@ -52,6 +52,7 @@ export const PYTHON_SYSTEMS_MODULE: Module = {
       'Handle failures gracefully without swallowing bugs: avoid bare except:, move success logic into else:, clean up in finally:, and raise domain-specific custom exceptions.',
       {
         sectionLabel: 'Exceptions, I/O & Threads',
+        notebookPath: '01_PythonTutorial/03_AdvancePython/24_ExceptionHandling.ipynb',
         difficulty: 'Intermediate',
         readTime: '4 min read',
         leadParagraphs: [
@@ -129,6 +130,7 @@ if __name__ == "__main__":
       'Safe context-managed I/O with `with open()`, all file modes (`r/w/a/x/+`), binary, EAFP vs LBYL, CSV DictReader/DictWriter, JSON, and `os` vs `pathlib`.',
       {
         sectionLabel: 'Exceptions, I/O & Threads',
+        notebookPath: '01_PythonTutorial/03_AdvancePython/25_FileHandling.ipynb',
         difficulty: 'Intermediate',
         readTime: '6 min read',
         leadParagraphs: [
@@ -234,6 +236,7 @@ if __name__ == "__main__":
       'Process vs Thread, start() vs run(), why the GIL blocks CPU-bound threads, multiprocessing for true parallelism, Lock, Semaphore, Event, Queue, and ThreadPoolExecutor.',
       {
         sectionLabel: 'Exceptions, I/O & Threads',
+        notebookPath: '01_PythonTutorial/03_AdvancePython/26_Multithreading.ipynb',
         difficulty: 'Advanced',
         readTime: '6 min read',
         leadParagraphs: [
@@ -349,6 +352,7 @@ if __name__ == "__main__":
       'Master five classic Python interview concepts with runnable proofs: shallow vs deep copy, identity vs equality, pass-by-object-reference, mutating vs rebinding, and runtime behavior of type annotations.',
       {
         sectionLabel: 'Exceptions, I/O & Threads',
+        notebookPath: '01_PythonTutorial/03_AdvancePython/20_Interview_python.ipynb',
         difficulty: 'Advanced',
         readTime: '5 min read',
         leadParagraphs: [

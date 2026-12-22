@@ -1,7 +1,8 @@
-import { ArrowUpRight, BookOpen, Check, Copy, FileText, Sparkles } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Check, Copy, Download, FileText, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { Lesson } from '../../types/course';
 import { tokenizePython } from '../../utils/highlightPython';
+import { getNotebookLinks } from '../../utils/notebookLinks';
 import { DocLinksBar } from '../DocLinksBar';
 import { BlogFlowDiagram } from './BlogFlowDiagram';
 import { BlogWidgetRenderer } from './widgets/BlogWidgetRenderer';
@@ -29,6 +30,20 @@ export function BlogLessonView({
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedFile, setCopiedFile] = useState(false);
   const [activeCodeIdx, setActiveCodeIdx] = useState(0);
+  const [activeNbIdx, setActiveNbIdx] = useState(0);
+
+  const notebookRefs = useMemo(() => {
+    if (!doc) return [];
+    if (doc.notebookPaths && doc.notebookPaths.length > 0) return doc.notebookPaths;
+    return doc.notebookPath ? [{ label: 'Notebook', path: doc.notebookPath }] : [];
+  }, [doc]);
+
+  const safeNbIdx = activeNbIdx < notebookRefs.length ? activeNbIdx : 0;
+  const activeNotebook = notebookRefs[safeNbIdx] ?? null;
+  const notebookLinks = useMemo(
+    () => (activeNotebook ? getNotebookLinks(activeNotebook.path) : null),
+    [activeNotebook]
+  );
 
   const codeBlocks = useMemo(() => {
     if (!doc) return [];
@@ -48,6 +63,7 @@ export function BlogLessonView({
     setCopiedCode(false);
     setCopiedFile(false);
     setActiveCodeIdx(0);
+    setActiveNbIdx(0);
   }, [lesson.id]);
 
   if (!doc) return null;
@@ -60,6 +76,7 @@ export function BlogLessonView({
     ...(doc.table ? [{ id: 'blog-compare', label: 'Comparison' }] : []),
     ...(doc.checklist ? [{ id: 'blog-checklist', label: 'Key Points' }] : []),
     ...(codeBlocks.length > 0 ? [{ id: 'blog-code', label: codeBlocks.length > 1 ? `Python Code (${codeBlocks.length})` : 'Python Code' }] : []),
+    ...(notebookLinks ? [{ id: 'blog-notebook', label: 'Notebook' }] : []),
     ...(doc.practiceLinks && doc.practiceLinks.length > 0 ? [{ id: 'blog-practice', label: `Practice (${doc.practiceLinks.length})` }] : []),
     ...(doc.crossLink ? [{ id: 'blog-playground', label: 'Live Playground' }] : []),
   ];
@@ -263,6 +280,43 @@ export function BlogLessonView({
               </pre>
             </div>
             {activeCode.note && <p className="code-note">{activeCode.note}</p>}
+          </section>
+        )}
+
+        {activeNotebook && notebookLinks && (
+          <section id="blog-notebook" className="blog-notebook-bar" aria-label="Companion Jupyter notebook">
+            <div className="blog-notebook-bar__info">
+              <span className="blog-crosslink__eyebrow">Companion Notebook</span>
+              {notebookRefs.length > 1 ? (
+                <div className="blog-code-tabs" style={{ marginBottom: 0, marginTop: 4 }}>
+                  {notebookRefs.map((nb, idx) => (
+                    <button
+                      key={nb.path}
+                      type="button"
+                      className={`blog-preset-btn ${idx === safeNbIdx ? 'is-active' : ''}`}
+                      onClick={() => setActiveNbIdx(idx)}
+                    >
+                      {nb.label}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <p className="blog-notebook-bar__desc">
+                  Run every cell live in Google Colab, inspect it on GitHub, or download the <code>.ipynb</code> file.
+                </p>
+              )}
+            </div>
+            <div className="blog-btn-row">
+              <a href={notebookLinks.colabUrl} target="_blank" rel="noreferrer" className="btn-primary blog-compact-btn">
+                Open in Colab <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+              <a href={notebookLinks.viewUrl} target="_blank" rel="noreferrer" className="blog-preset-btn blog-link-pill">
+                View Notebook
+              </a>
+              <a href={notebookLinks.downloadUrl} target="_blank" rel="noreferrer" download className="blog-preset-btn blog-link-pill">
+                <Download size={12} aria-hidden="true" /> Download .ipynb
+              </a>
+            </div>
           </section>
         )}
 

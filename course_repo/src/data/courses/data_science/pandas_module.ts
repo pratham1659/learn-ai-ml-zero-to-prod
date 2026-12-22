@@ -53,6 +53,7 @@ export const DS_PANDAS_MODULE: Module = {
       'Move from raw NumPy arrays to labeled 1D Series: lists/dicts/read_csv, attributes (.size/.dtype/.is_unique/.index/.values), negative-index gotcha, and safe .copy().',
       {
         sectionLabel: 'Pandas',
+        notebookPath: '02_DataScience/04_PandasPython/04_pandas_series.ipynb',
         difficulty: 'Beginner',
         readTime: '4 min read',
         leadParagraphs: [
@@ -115,6 +116,7 @@ if __name__ == "__main__":
       'Aggregate with describe/value_counts/sort_values, filter via compound boolean masks, and clean messy series with between, clip, drop_duplicates, fillna, isin, and apply.',
       {
         sectionLabel: 'Pandas',
+        notebookPaths: [{ label: 'Series Guide', path: '02_DataScience/04_PandasPython/04_pandas_series.ipynb' }, { label: 'Series Tasks', path: '02_DataScience/04_PandasPython/Task_04_Pandas_intro.ipynb' }],
         difficulty: 'Beginner–Intermediate',
         readTime: '4 min read',
         leadParagraphs: [
@@ -172,6 +174,7 @@ if __name__ == "__main__":
       'Build 2D tables from lists/dicts/CSVs, inspect shape/info/describe/duplicated, master inclusive loc vs exclusive iloc, add derived columns, and filter cleanly.',
       {
         sectionLabel: 'Pandas',
+        notebookPaths: [{ label: 'DataFrames Guide', path: '02_DataScience/04_PandasPython/05_pandas_dataframes.ipynb' }, { label: 'DataFrame Tasks', path: '02_DataScience/04_PandasPython/Task_05_Pandas_DataFrame.ipynb' }],
         difficulty: 'Intermediate',
         readTime: '5 min read',
         leadParagraphs: [
@@ -231,6 +234,7 @@ if __name__ == "__main__":
       'Shrink memory with astype("category"), sort by multiple columns with mixed directions and na_position, aggregate with groupby, and answer real head-to-head analytics questions.',
       {
         sectionLabel: 'Pandas',
+        notebookPaths: [{ label: 'DataFrames Guide', path: '02_DataScience/04_PandasPython/05_pandas_dataframes.ipynb' }, { label: 'Analytics Tasks', path: '02_DataScience/04_PandasPython/Task_06_Pandas_DataFrame_2.ipynb' }],
         difficulty: 'Intermediate',
         readTime: '5 min read',
         leadParagraphs: [

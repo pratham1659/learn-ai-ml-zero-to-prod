@@ -53,6 +53,7 @@ export const PYTHON_COLLECTIONS_MODULE: Module = {
       'Master Python’s full parameter signature order, mutable default argument trap, call-stack unwinding, tail vs head recursion, Euclidean GCD, and LeetCode 50/231/1137.',
       {
         sectionLabel: 'Functions & Collections',
+        notebookPath: '01_PythonTutorial/01_BasicPython/08_Function.ipynb',
         difficulty: 'Beginner–Intermediate',
         readTime: '7 min read',
         leadParagraphs: [
@@ -200,6 +201,7 @@ if __name__ == "__main__":
       'Write concise one-expression anonymous functions for sort keys, data transformations, filtering, and reduction.',
       {
         sectionLabel: 'Functions & Collections',
+        notebookPath: '01_PythonTutorial/01_BasicPython/09_Lambda.ipynb',
         difficulty: 'Beginner–Intermediate',
         readTime: '3 min read',
         leadParagraphs: [
@@ -264,6 +266,7 @@ if __name__ == "__main__":
       'Dynamic ordered arrays, list operation Big-O, shallow vs deep copies, comprehensions, Kadane’s algorithm, and 8 full LeetCode array/matrix programs.',
       {
         sectionLabel: 'Functions & Collections',
+        notebookPath: '01_PythonTutorial/01_BasicPython/10_List.ipynb',
         difficulty: 'Intermediate',
         readTime: '7 min read',
         leadParagraphs: [
@@ -432,6 +435,7 @@ if __name__ == "__main__":
       'O(1) average key-value lookups, .get() vs [], setdefault, view objects, character hashing traps, and 8 full LeetCode solutions.',
       {
         sectionLabel: 'Functions & Collections',
+        notebookPath: '01_PythonTutorial/01_BasicPython/11_Dictionary.ipynb',
         difficulty: 'Intermediate',
         readTime: '7 min read',
         leadParagraphs: [
@@ -567,6 +571,7 @@ if __name__ == "__main__":
       'Immutable ordered records: why (5,) needs a comma, swapping without temp variables, sorted() vs .sort(), and why tuples work as dict keys while lists cannot.',
       {
         sectionLabel: 'Functions & Collections',
+        notebookPath: '01_PythonTutorial/01_BasicPython/12_Tupple.ipynb',
         difficulty: 'Beginner',
         readTime: '3 min read',
         leadParagraphs: [
@@ -629,6 +634,7 @@ if __name__ == "__main__":
       'Unordered collections of unique hashable items with O(1) membership, union/intersection/difference/symmetric difference, and safe deletion.',
       {
         sectionLabel: 'Functions & Collections',
+        notebookPath: '01_PythonTutorial/01_BasicPython/13_Set.ipynb',
         difficulty: 'Beginner',
         readTime: '3 min read',
         leadParagraphs: [
