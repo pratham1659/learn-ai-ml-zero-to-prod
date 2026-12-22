@@ -1,20 +1,31 @@
 import type { BlogWidgetId } from '../../../types/blog';
 import { ArchFamiliesWidget } from './ArchFamiliesWidget';
 import { AutoregressiveWidget } from './AutoregressiveWidget';
+import { BayesUpdaterWidget } from './BayesUpdaterWidget';
 import { BfsDfsWidget } from './BfsDfsWidget';
 import { BigOGrowthWidget } from './BigOGrowthWidget';
 import { BinarySearchWidget } from './BinarySearchWidget';
+import { ChanceEventsWidget } from './ChanceEventsWidget';
+import { CltSimulatorWidget } from './CltSimulatorWidget';
+import { ConditionalProbWidget } from './ConditionalProbWidget';
+import { ConfidenceIntervalWidget } from './ConfidenceIntervalWidget';
 import { ConstraintPickerWidget } from './ConstraintPickerWidget';
+import { CorrelationAnovaWidget } from './CorrelationAnovaWidget';
 import { CosineSimilarityWidget } from './CosineSimilarityWidget';
+import { DiscreteDistWidget } from './DiscreteDistWidget';
+import { ExpectationVarianceWidget } from './ExpectationVarianceWidget';
 import { GroundednessWidget } from './GroundednessWidget';
 import { GuardrailPipelineWidget } from './GuardrailPipelineWidget';
 import { HnswLayersWidget } from './HnswLayersWidget';
 import { Int8QuantizationWidget } from './Int8QuantizationWidget';
 import { KvCacheWidget } from './KvCacheWidget';
+import { LikelihoodCurveWidget } from './LikelihoodCurveWidget';
 import { LoraRankWidget } from './LoraRankWidget';
 import { LossPerplexityWidget } from './LossPerplexityWidget';
 import { LostInMiddleWidget } from './LostInMiddleWidget';
 import { MonotonicStackWidget } from './MonotonicStackWidget';
+import { MonteCarloPiWidget } from './MonteCarloPiWidget';
+import { OlsRegressionWidget } from './OlsRegressionWidget';
 import { OomMemoryWidget } from './OomMemoryWidget';
 import { PrefixSumWidget } from './PrefixSumWidget';
 import { QuadraticCurveWidget } from './QuadraticCurveWidget';
@@ -28,6 +39,7 @@ import { SelfAttentionWidget } from './SelfAttentionWidget';
 import { SlidingWindowWidget } from './SlidingWindowWidget';
 import { TokenBudgetWidget } from './TokenBudgetWidget';
 import { TwoPointersWidget } from './TwoPointersWidget';
+import { VennSetWidget } from './VennSetWidget';
 
 interface BlogWidgetRendererProps {
   widget: BlogWidgetId;
@@ -93,6 +105,30 @@ export function BlogWidgetRenderer({ widget }: BlogWidgetRendererProps) {
       return <RecursionTreeWidget />;
     case 'constraint-picker':
       return <ConstraintPickerWidget />;
+    case 'chance-events':
+      return <ChanceEventsWidget />;
+    case 'expectation-variance':
+      return <ExpectationVarianceWidget />;
+    case 'venn-sets':
+      return <VennSetWidget />;
+    case 'conditional-prob':
+      return <ConditionalProbWidget />;
+    case 'discrete-dist':
+      return <DiscreteDistWidget />;
+    case 'clt-simulator':
+      return <CltSimulatorWidget />;
+    case 'monte-carlo-pi':
+      return <MonteCarloPiWidget />;
+    case 'confidence-intervals':
+      return <ConfidenceIntervalWidget />;
+    case 'likelihood-curve':
+      return <LikelihoodCurveWidget />;
+    case 'bayes-updater':
+      return <BayesUpdaterWidget />;
+    case 'ols-regression':
+      return <OlsRegressionWidget />;
+    case 'correlation-anova':
+      return <CorrelationAnovaWidget />;
     default:
       return null;
   }
