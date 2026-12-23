@@ -8906,6 +8906,14 @@ ol {
   justify-content: space-between;
 }
 
+@media (min-width: 1121px) {
+  .lesson-main.is-blog-wide.has-collapsed-pill .blog-layout,
+  .workbench.is-sidebar-collapsed .blog-layout {
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: 28px;
+  }
+}
+
 .blog-article {
   min-width: 0;
   background: var(--face);
