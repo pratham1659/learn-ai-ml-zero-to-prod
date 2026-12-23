@@ -137,6 +137,7 @@ export interface Lesson {
   transformerLab?: TransformerStageData;
   ragPlayground?: RagPlaygroundStageData;
   tokenizerPlayground?: TokenizerPlaygroundStageData;
+  preprocessingPlayground?: { initialTab: 'cleaning' | 'chunking' };
   blogDoc?: BlogLessonData;
   docLinks?: DocLink[];
   sourceRef?: string;

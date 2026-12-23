@@ -10,6 +10,7 @@ export function hasLessonLab(lesson: Lesson): boolean {
   if (lesson.sqlLab) return true;
   if (lesson.transformerLab) return true;
   if (lesson.tokenizerPlayground) return true;
+  if (lesson.preprocessingPlayground) return true;
   if (lesson.ragPlayground) return true;
   if (lesson.nodes.length > 0 && lesson.steps.length > 0) return true;
   return false;
