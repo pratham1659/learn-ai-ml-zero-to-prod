@@ -27,12 +27,10 @@ export const genaiLifecycleGuideModule: Module = {
         sectionLabel: "GenAI Walkthrough",
         difficulty: "Beginner",
         readTime: "6 min read",
-        leadParagraphs: [],
+        leadParagraphs: [
+          "Artificial intelligence (AI) is the field of building computers that can perform tasks such as recognising speech or planning a route.",
+        ],
         richBlocks: [
-  {
-    "type": "p",
-    "text": "Artificial intelligence (AI) is the field of building computers that can perform tasks such as recognising speech or planning a route."
-  },
   {
     "type": "h2",
     "text": "1.2 What is machine learning?",
@@ -103,7 +101,7 @@ export const genaiLifecycleGuideModule: Module = {
         }
       ]
     },
-    "caption": "Read the dark green path from top to bottom. Each indentation shows a more specific example. The pale branches show other choices."
+    "caption": "Click any layer or branch to inspect how AI, machine learning, deep learning, and Generative AI sit inside one another."
   },
   {
     "type": "details",
@@ -154,6 +152,7 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "list",
+    "variant": "chips",
     "ordered": false,
     "items": [
       "Text",
@@ -184,11 +183,11 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "Write a polite reminder about a book due tomorrow."
+    "text": "Prompt — Write a polite reminder about a book due tomorrow."
   },
   {
     "type": "p",
-    "text": "Please remember to return your book tomorrow. Thank you!"
+    "text": "Output — Please remember to return your book tomorrow. Thank you!"
   },
   {
     "type": "h3",
@@ -196,7 +195,7 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "Write a Python function that doubles a number."
+    "text": "Prompt — Write a Python function that doubles a number."
   },
   {
     "type": "code",
@@ -218,11 +217,17 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "Extract the city and name from “Asha lives in Pune”."
+    "text": "Prompt — Extract the city and name from “Asha lives in Pune”."
   },
   {
-    "type": "code",
-    "code": "{\"name\":\"Asha\", \"city\":\"Pune\"}"
+    "type": "details",
+    "summary": "Show output",
+    "blocks": [
+      {
+        "type": "code",
+        "code": "{\"name\":\"Asha\", \"city\":\"Pune\"}"
+      }
+    ]
   },
   {
     "type": "h2",
@@ -326,20 +331,22 @@ export const genaiLifecycleGuideModule: Module = {
     "id": "p1-s6"
   },
   {
-    "type": "p",
-    "text": "Training is practice with feedback. Suppose a training sequence says “A puppy is a young dog”. The model sees the prefix and predicts what follows. If it gives “dog” a low probability, the error provides a signal to adjust its internal numbers. Repeating this across many examples helps it learn patterns that work on new sentences."
+    "type": "list",
+    "variant": "cards",
+    "items": [
+      "Training (practice with feedback) — Suppose a training sequence says “A puppy is a young dog”. The model sees the prefix and predicts what follows. If it gives “dog” a low probability, the error provides a signal to adjust its internal numbers. Repeating this across many examples helps it learn patterns that work on new sentences.",
+      "Inference (using learned numbers) — If you ask “What do we call a young dog?”, the model can produce “puppy” even though your question uses a different word order. Ordinary chat generation keeps the learned weights fixed. A new message can change the answer by changing the context."
+    ]
   },
   {
-    "type": "p",
-    "text": "Inference is using those learned numbers. If you ask “What do we call a young dog?”, the model can produce “puppy” even though your question uses a different word order. Ordinary chat generation keeps the learned weights fixed. A new message can change the answer by changing the context."
-  },
-  {
-    "type": "h3",
-    "text": "Interview question — Does an LLM automatically search the internet?"
-  },
-  {
-    "type": "p",
-    "text": "No. A model can generate from its learned patterns and the text it receives. A chat application can separately call a search tool and supply results. For a question about today’s train schedule, the application needs a current source."
+    "type": "details",
+    "summary": "Interview challenge — Does an LLM automatically search the internet?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "No. A model can generate from its learned patterns and the text it receives. A chat application can separately call a search tool and supply results. For a question about today’s train schedule, the application needs a current source."
+      }
+    ]
   },
   {
     "type": "h2",
@@ -348,6 +355,7 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "list",
+    "variant": "cards",
     "ordered": false,
     "items": [
       "Classify → “Can I keep this book longer?” becomes the label renewal.",
@@ -400,8 +408,19 @@ export const genaiLifecycleGuideModule: Module = {
     "id": "p1-s9"
   },
   {
-    "type": "p",
-    "text": "Generator Retriever Tokenizer"
+    "type": "details",
+    "summary": "Quick check: Which part splits text into IDs, fetches facts, and writes the reply?",
+    "blocks": [
+      {
+        "type": "list",
+        "variant": "cards",
+        "items": [
+          "Tokenizer — Breaks text into subword units and replaces each piece with a vocabulary ID.",
+          "Retriever — Finds the closest supporting rules or documents before the model writes.",
+          "Generator — Predicts output tokens step by step to compose the final answer."
+        ]
+      }
+    ]
   },
   {
     "type": "h2",

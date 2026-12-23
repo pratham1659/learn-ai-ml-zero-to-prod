@@ -11210,6 +11210,47 @@ ol {
   font-weight: 400;
 }
 
+/* Horizontal pill chip list (e.g., What Generative AI can generate) */
+.blog-rich__chips {
+  list-style: none;
+  margin: 0 0 4px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.blog-rich__chip {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  border: 1.2px solid var(--line-strong);
+  color: var(--ink);
+}
+
+.blog-rich__chip.tone-coral {
+  background: color-mix(in srgb, var(--node-coral) 65%, var(--face));
+  border-color: color-mix(in srgb, var(--node-coral-edge) 45%, transparent);
+}
+
+.blog-rich__chip.tone-teal {
+  background: color-mix(in srgb, var(--node-sky) 65%, var(--face));
+  border-color: color-mix(in srgb, var(--node-sky-edge) 45%, transparent);
+}
+
+.blog-rich__chip.tone-amber {
+  background: color-mix(in srgb, var(--node-amber) 65%, var(--face));
+  border-color: color-mix(in srgb, var(--node-amber-edge) 45%, transparent);
+}
+
+.blog-rich__chip.tone-lavender {
+  background: color-mix(in srgb, var(--node-lavender) 65%, var(--face));
+  border-color: color-mix(in srgb, var(--node-lavender-edge) 45%, transparent);
+}
+
 /* Tactile card list (e.g., Three Everyday Examples of Generated Output) */
 .blog-rich__cards {
   list-style: none;

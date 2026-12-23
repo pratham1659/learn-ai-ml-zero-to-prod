@@ -28,10 +28,11 @@ function renderInlineCode(text: string): ReactNode {
 }
 
 function splitLeadItem(text: string): { lead: string; rest: string } | null {
-  const sep = ' — ';
-  const idx = text.indexOf(sep);
-  if (idx > 1 && idx <= 48) {
-    return { lead: text.slice(0, idx).trim(), rest: text.slice(idx + sep.length).trim() };
+  for (const sep of [' — ', ' → ']) {
+    const idx = text.indexOf(sep);
+    if (idx > 1 && idx <= 48) {
+      return { lead: text.slice(0, idx).trim(), rest: text.slice(idx + sep.length).trim() };
+    }
   }
   return null;
 }
@@ -62,6 +63,17 @@ function isGlossaryParagraph(block: BlogRichBlock): { term: string; def: string 
 }
 
 function renderRichParagraph(text: string, key: number) {
+  const promptMatch = text.match(/^(Prompt|Output)\s+—\s+(.+)$/s);
+  if (promptMatch) {
+    const isOut = /^output$/i.test(promptMatch[1]);
+    return (
+      <div key={key} className={`blog-rich__callout ${isOut ? 'tone-teal' : 'tone-amber'}`}>
+        <span className={`blog-rich__tag ${isOut ? 'tone-teal' : 'tone-amber'}`}>{promptMatch[1]}</span>
+        <p className="blog-rich__callout-text">{renderInlineCode(promptMatch[2])}</p>
+      </div>
+    );
+  }
+
   const demoMatch = text.match(/^Demo challenge\s+—\s+(.+)$/s);
   if (demoMatch) {
     return (
@@ -632,6 +644,18 @@ export function BlogRichBlocks({ blocks }: { blocks: BlogRichBlock[] }) {
         elements.push(renderRichParagraph(block.text, idx));
         break;
       case 'list':
+        if (block.variant === 'chips') {
+          elements.push(
+            <ul key={idx} className="blog-rich__chips">
+              {block.items.map((it, i) => (
+                <li key={i} className={`blog-rich__chip tone-${CARD_TONES[i % CARD_TONES.length]}`}>
+                  {it}
+                </li>
+              ))}
+            </ul>
+          );
+          break;
+        }
         if (block.variant === 'cards') {
           elements.push(
             <ul key={idx} className="blog-rich__cards">
