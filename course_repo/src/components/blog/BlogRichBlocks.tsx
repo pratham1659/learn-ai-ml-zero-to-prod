@@ -84,7 +84,7 @@ function renderRichParagraph(text: string, key: number) {
     );
   }
 
-  const phaseMatch = text.match(/^(Phases?\s+[\d,\sand]+)\s+·\s+([^.]+)\.\s+(.+)$/s);
+  const phaseMatch = text.match(/^(Phases?\s+[\d,\sand–-]+|Math & ML|Deep Learning|Embeddings & RAG|APIs & Agents|Prompting & LLMs|LLMOps & Fine-Tuning)\s+·\s+([^.]+)\.\s+(.+)$/s);
   if (phaseMatch) {
     return (
       <div key={key} className="blog-rich__phase-card">

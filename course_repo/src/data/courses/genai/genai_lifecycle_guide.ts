@@ -286,7 +286,7 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "The model converts the IDs into lists of numbers called embeddings. Its layers combine information across the sentence. “Capital” could mean money, a city or an uppercase letter. “Of India” helps narrow the likely meaning to a city. Later, Phase 6 explains how attention helps combine these clues."
+    "text": "The model converts the IDs into lists of numbers called embeddings. Its layers combine information across the sentence. “Capital” could mean money, a city or an uppercase letter. “Of India” helps narrow the likely meaning to a city. Later, the Deep Learning & Transformers course explains how attention helps combine these clues."
   },
   {
     "type": "h3",
@@ -524,12 +524,10 @@ export const genaiLifecycleGuideModule: Module = {
         sectionLabel: "GenAI Walkthrough",
         difficulty: "Beginner",
         readTime: "4 min read",
-        leadParagraphs: [],
+        leadParagraphs: [
+          "Imagine you are building a library assistant. A reader asks “Can I renew my book, and what will the new due date be?” The answer depends on a written rule, a live record and a calculation. Each course module below solves one piece of the puzzle.",
+        ],
         richBlocks: [
-  {
-    "type": "p",
-    "text": "Imagine you are building a library assistant. A reader asks “Can I renew my book, and what will the new due date be?” The answer depends on a written rule, a live record and a calculation. Each part of the course helps solve a different piece."
-  },
   {
     "type": "tree",
     "variant": "branches",
@@ -560,11 +558,11 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "Phases 2 and 3 · Numbers and learning. Vectors hold numbers, matrices organise them and neural networks transform them. Training uses errors to adjust the network’s weights. An application can use a model that somebody has already trained. You do not have to repeat training for every question."
+    "text": "Math & ML · Numbers and learning. Vectors hold numbers, matrices organise them and neural networks transform them. Training uses errors to adjust the network’s weights. An application can use a model that somebody has already trained. You do not have to repeat training for every question."
   },
   {
     "type": "p",
-    "text": "Phases 5 and 8 · Preparing documents. Split the handbook into passages. An embedding model turns each passage into a vector. A searchable index stores those vectors with page references. Updating the handbook means refreshing the relevant entries. The language model’s weights can stay the same."
+    "text": "Embeddings & RAG · Preparing documents. Split the handbook into passages. An embedding model turns each passage into a vector. A searchable index stores those vectors with page references. Updating the handbook means refreshing the relevant entries. The language model’s weights can stay the same."
   },
   {
     "type": "h2",
@@ -573,19 +571,19 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "Phases 5 and 8 · Finding evidence. The words “keep it longer” may be close in meaning to “renew”. Embed the question and compare it with the indexed passages. Retrieve the actual text of the closest rules so the generator can read the conditions."
+    "text": "Embeddings & RAG · Finding evidence. The words “keep it longer” may be close in meaning to “renew”. Embed the question and compare it with the indexed passages. Retrieve the actual text of the closest rules so the generator can read the conditions."
   },
   {
     "type": "p",
-    "text": "Phases 7 and 9 · Connecting the application. An API carries requests between programs. A tool is a particular operation, such as checking a loan. A fixed workflow can run the steps shown above. An agent becomes useful when the next step depends on what it discovers, such as finding a separate policy for reserved books."
+    "text": "APIs & Agents · Connecting the application. An API carries requests between programs. A tool is a particular operation, such as checking a loan. A fixed workflow can run the steps shown above. An agent becomes useful when the next step depends on what it discovers, such as finding a separate policy for reserved books."
   },
   {
     "type": "p",
-    "text": "Phases 4, 6 and 7 · Writing the answer. The prompt combines instructions, the question and evidence. The tokenizer turns it into IDs. The transformer turns those IDs into internal vectors and uses attention to connect the dates and conditions. It predicts one output token at a time until the reply is complete."
+    "text": "Prompting & LLMs · Writing the answer. The prompt combines instructions, the question and evidence. The tokenizer turns it into IDs. The transformer turns those IDs into internal vectors and uses attention to connect the dates and conditions. It predicts one output token at a time until the reply is complete."
   },
   {
     "type": "p",
-    "text": "Two meanings of embedding. Search usually compares one vector per passage with a question vector. Inside the language model, each token starts with its own vector. Both represent information with numbers, but they serve different jobs and may come from different models."
+    "text": "Note — Two meanings of embedding: Search usually compares one vector per passage with a question vector. Inside the language model, each token starts with its own vector. Both represent information with numbers, but they serve different jobs and may come from different models."
   },
   {
     "type": "h2",
@@ -594,7 +592,7 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "Phases 10–12 · Measure, improve and operate. Check whether the assistant found the right rule, used the correct date and avoided claiming it had renewed the loan. If it missed the rule, improve search. If it ignored the date, inspect the prompt. If it consistently fails a learned writing task despite good examples, consider fine-tuning. Deployment makes the whole workflow available to readers and lets you monitor failures."
+    "text": "LLMOps & Fine-Tuning · Measure, improve and operate. Check whether the assistant found the right rule, used the correct date and avoided claiming it had renewed the loan. If it missed the rule, improve search. If it ignored the date, inspect the prompt. If it consistently fails a learned writing task despite good examples, consider fine-tuning. Deployment makes the whole workflow available to readers and lets you monitor failures."
   },
   {
     "type": "details",
