@@ -96,6 +96,26 @@ function renderRichParagraph(text: string, key: number) {
     );
   }
 
+  const checkMatch = text.match(/^(Check your understanding\.)\s+(.+)$/s);
+  if (checkMatch) {
+    return (
+      <p key={key} className="blog-rich__p">
+        <strong className="blog-rich__q-lead">{checkMatch[1]}</strong>{' '}
+        <span className="blog-rich__q-lead">{renderInlineCode(checkMatch[2])}</span>
+      </p>
+    );
+  }
+
+  const qMatch = text.match(/^([^?.!]{6,110}\?)\s+(.+)$/s);
+  if (qMatch) {
+    return (
+      <p key={key} className="blog-rich__p">
+        <strong className="blog-rich__q-lead">{qMatch[1]}</strong>{' '}
+        <span className="blog-rich__q-answer">{renderInlineCode(qMatch[2])}</span>
+      </p>
+    );
+  }
+
   return (
     <p key={key} className="blog-rich__p">
       {renderInlineCode(text)}
@@ -118,7 +138,7 @@ function parseH2Meta(text: string): { kind: 'default' | 'qc' | 'examples' | 'int
 
   const secMatch = t.match(/^(\d+\.\d+)\s+(.+)$/);
   if (secMatch) {
-    return { kind: 'numbered', badge: secMatch[1], title: secMatch[2] };
+    return { kind: 'default', title: secMatch[2] };
   }
 
   return { kind: 'default', title: t };
@@ -159,6 +179,8 @@ function parseDetailsMeta(summary: string): { kind: DetailsKind; badge?: string;
   if (/^how it works,\s*step by step$/i.test(s)) return { kind: 'deep', badge: 'Deep dive', title: s, hint: 'Expand' };
   if (/^python lab with output$/i.test(s)) return { kind: 'lab', badge: 'Python lab', title: s, hint: 'Open lab' };
   if (/^show output$/i.test(s)) return { kind: 'output', badge: 'Output', title: 'Show output' };
+  const recap = s.match(/^Quick recap\s*[—:-]\s*(.+)$/i);
+  if (recap) return { kind: 'reasoning', badge: 'Quick recap', title: recap[1].trim(), hint: 'Reveal answer' };
   if (/^show the reasoning$/i.test(s)) return { kind: 'reasoning', badge: 'Reasoning', title: s };
 
   const prac = s.match(/^Practical question\s+·\s+(.+)$/i);

@@ -106,12 +106,24 @@ export const genaiLifecycleGuideModule: Module = {
     "caption": "Read the dark green path from top to bottom. Each indentation shows a more specific example. The pale branches show other choices."
   },
   {
-    "type": "p",
-    "text": "What does deep mean? Think of looking at a cat photo. An early layer might respond to edges. Later layers can combine those signals into textures, ears and larger shapes. The model learns useful combinations from examples. You do not have to write a rule for each possible ear shape."
+    "type": "details",
+    "summary": "Quick recap — What does deep mean?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Think of looking at a cat photo. An early layer might respond to edges. Later layers can combine those signals into textures, ears and larger shapes. The model learns useful combinations from examples. You do not have to write a rule for each possible ear shape."
+      }
+    ]
   },
   {
-    "type": "p",
-    "text": "Why does GenAI appear under deep learning? Most modern text and image generators use deep neural networks. Deep learning describes how a model is built. Generative describes what it can do. The tree illustrates a common route. Older generative models can also work without deep networks, and one model can perform several tasks."
+    "type": "details",
+    "summary": "Quick recap — Why does GenAI appear under deep learning?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Most modern text and image generators use deep neural networks. Deep learning describes how a model is built. Generative describes what it can do. The tree illustrates a common route. Older generative models can also work without deep networks, and one model can perform several tasks."
+      }
+    ]
   },
   {
     "type": "p",
