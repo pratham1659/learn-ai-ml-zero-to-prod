@@ -242,7 +242,10 @@ plan = TokenBudget(
     evidence_tokens=3000,
     output_reserve=1000,
 )
-print(f"Remaining headroom: {check_budget(plan)} tokens")`,
+print(f"Remaining headroom: {check_budget(plan)} tokens")
+
+# Expected Output:
+# Remaining headroom: 2000 tokens`,
           note: 'Always measure with the exact tokenizer used by your target model rather than multiplying word counts.',
         },
         crossLink: {

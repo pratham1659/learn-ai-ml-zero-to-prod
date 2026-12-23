@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Lesson } from '../../types/course';
 import { tokenizePython } from '../../utils/highlightPython';
 import { getNotebookLinks } from '../../utils/notebookLinks';
+import { splitCodeOutput } from '../../utils/splitCodeOutput';
 import { DocLinksBar } from '../DocLinksBar';
 import { BlogFlowDiagram } from './BlogFlowDiagram';
 import { BlogRichBlocks } from './BlogRichBlocks';
@@ -55,21 +56,12 @@ export function BlogLessonView({
   const safeCodeIdx = activeCodeIdx < codeBlocks.length ? activeCodeIdx : 0;
   const activeCode = codeBlocks[safeCodeIdx] ?? null;
 
-  const { mainSnippet, hiddenOutput } = useMemo(() => {
-    if (!activeCode) return { mainSnippet: '', hiddenOutput: '' };
-    const lines = activeCode.snippet.split('\n');
-    const splitIdx = lines.findIndex((line) =>
-      /^#\s*(?:Sample Output|Sample Run|Expected Output|Run directly)\b/i.test(line.trim())
-    );
-    if (splitIdx <= 0) return { mainSnippet: activeCode.snippet, hiddenOutput: '' };
-    const codePart = lines.slice(0, splitIdx).join('\n').trimEnd();
-    const outPart = lines
-      .slice(splitIdx)
-      .map((l) => l.replace(/^#\s?/, ''))
-      .join('\n')
-      .trim();
-    return { mainSnippet: codePart, hiddenOutput: outPart };
-  }, [activeCode]);
+  const isGenAi = courseShortTitle === 'Generative AI';
+
+  const { mainSnippet, hiddenOutput } = useMemo(
+    () => (activeCode ? splitCodeOutput(activeCode.snippet, isGenAi) : { mainSnippet: '', hiddenOutput: '' }),
+    [activeCode, isGenAi]
+  );
 
   const codeTokens = useMemo(
     () => (mainSnippet ? tokenizePython(mainSnippet) : []),
@@ -312,8 +304,13 @@ export function BlogLessonView({
             </div>
             {activeCode.note && <p className="code-note">{activeCode.note}</p>}
             {hiddenOutput && (
-              <details className="blog-rich__details" style={{ marginTop: 10 }}>
-                <summary className="blog-rich__summary">Show sample output</summary>
+              <details className="blog-rich__details kind-output" style={{ marginTop: 10 }}>
+                <summary className="blog-rich__summary">
+                  <span className="blog-acc-summary">
+                    <span className="blog-rich__badge kind-output">Output</span>
+                    <span className="blog-acc-title">Show output</span>
+                  </span>
+                </summary>
                 <div className="blog-rich__details-body">
                   <div className="code-wrap blog-rich-code">
                     <pre className="code-pre">

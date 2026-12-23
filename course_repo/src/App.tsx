@@ -502,6 +502,7 @@ export function App() {
                 )}
                 <LessonPanel
                   lesson={lesson}
+                  courseShortTitle={lessonCourse.shortTitle}
                   isCompleted={isCompleted}
                   onPassQuiz={() => markComplete(lesson.id)}
                 />
@@ -560,6 +561,7 @@ export function App() {
                 {!blogDoc && (
                   <LessonPanel
                     lesson={lesson}
+                    courseShortTitle={lessonCourse.shortTitle}
                     isCompleted={isCompleted}
                     onPassQuiz={() => markComplete(lesson.id)}
                   />

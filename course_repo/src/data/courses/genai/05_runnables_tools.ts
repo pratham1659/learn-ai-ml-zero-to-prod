@@ -74,7 +74,10 @@ summarize = RunnableLambda(lambda d: "Adds retry backoff")
 score_risk = RunnableLambda(lambda d: "low")
 
 pipeline = RunnableParallel(summary=summarize, risk=score_risk)
-print(pipeline.invoke({"diff": "retry=3"}))`,
+print(pipeline.invoke({"diff": "retry=3"}))
+
+# Expected Output:
+# {'summary': 'Adds retry backoff', 'risk': 'low'}`,
         note: 'Every Runnable also supports .batch(items) and .stream(input) out of the box.',
       },
       quiz: {

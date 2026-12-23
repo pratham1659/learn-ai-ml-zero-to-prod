@@ -183,7 +183,17 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "code",
-    "code": "def double(n):\n    return n * 2\n\nprint(double(6))  # 12"
+    "code": "def double(n):\n    return n * 2\n\nprint(double(6))"
+  },
+  {
+    "type": "details",
+    "summary": "Show output",
+    "blocks": [
+      {
+        "type": "code",
+        "code": "12"
+      }
+    ]
   },
   {
     "type": "h3",
@@ -277,7 +287,17 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "code",
-    "code": "choices = {\"New Delhi\": 85, \"Mumbai\": 8,\n           \"Bangalore\": 5, \"Chennai\": 2}\nwinner = max(choices, key=choices.get)\nprint(winner)  # New Delhi"
+    "code": "choices = {\"New Delhi\": 85, \"Mumbai\": 8,\n           \"Bangalore\": 5, \"Chennai\": 2}\nwinner = max(choices, key=choices.get)\nprint(winner)"
+  },
+  {
+    "type": "details",
+    "summary": "Show output",
+    "blocks": [
+      {
+        "type": "code",
+        "code": "New Delhi"
+      }
+    ]
   },
   {
     "type": "p",

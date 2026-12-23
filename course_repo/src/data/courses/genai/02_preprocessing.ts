@@ -81,7 +81,10 @@ def normalize_log(payload: LogPayload) -> str:
     no_html = re.sub(r"<[^>]+>", " ", payload.raw)
     return " ".join(no_html.lower().split())
 
-print(normalize_log(LogPayload(raw="<b>502   ERR</b>\\n")))`,
+print(normalize_log(LogPayload(raw="<b>502   ERR</b>\\n")))
+
+# Expected Output:
+# 502 err`,
         note: 'Always apply the exact same normalization function during both indexing and query time.',
       },
       quiz: {
@@ -168,7 +171,11 @@ def split_doc(doc: DocInput) -> list[str]:
         chunk_size=doc.chunk_size,
         chunk_overlap=doc.chunk_overlap,
     )
-    return splitter.split_text(doc.content)`,
+    return splitter.split_text(doc.content)
+
+# Sample Output:
+# split_doc(DocInput(content="API Gateway Runbook\\n\\nCheck upstream health."))
+# ['API Gateway Runbook\\n\\nCheck upstream health.']`,
         note: 'Tune chunk size against real questions—not guesswork.',
       },
       quiz: {
@@ -241,7 +248,10 @@ def inspect_tokens(req: TokenRequest) -> dict:
     pieces = [enc.decode([i]) for i in ids]
     return {"encoding": enc.name, "count": len(ids), "pieces": pieces}
 
-print(inspect_tokens(TokenRequest(text="HTTP 502: Upstream timeout 🚀")))`,
+print(inspect_tokens(TokenRequest(text="HTTP 502: Upstream timeout 🚀")))
+
+# Expected Output:
+# {'encoding': 'o200k_base', 'count': 9, 'pieces': ['HTTP', ' ', '502', ':', ' Up', 'stream', ' timeout', ' \\xf0\\x9f', '\\x9a\\x80']}`,
         note: 'Install with `pip install tiktoken pydantic`. Always count tokens using the exact model encoding you ship in production.',
       },
       comparison: {
@@ -318,7 +328,10 @@ def count_chat_tokens(messages: list[ChatMessage], model: str = "gpt-4o") -> int
         total += 3 + len(enc.encode(msg.role)) + len(enc.encode(msg.content))
     return total
 
-print(count_chat_tokens([ChatMessage(role="user", content="Ping API status")]))`,
+print(count_chat_tokens([ChatMessage(role="user", content="Ping API status")]))
+
+# Expected Output:
+# 10`,
         note: 'In production, also check `response.usage.prompt_tokens` returned by the API to verify exact billing.',
       },
       comparison: {
@@ -399,7 +412,10 @@ def compare_encodings(item: BenchInput) -> dict[str, int]:
         for name in item.encodings
     }
 
-print(compare_encodings(BenchInput(text='{"status": 502, "msg": "नमस्ते 🚀"}')))`,
+print(compare_encodings(BenchInput(text='{"status": 502, "msg": "नमस्ते 🚀"}')))
+
+# Expected Output:
+# {'o200k_base': 17, 'cl100k_base': 20, 'p50k_base': 25, 'r50k_base': 25}`,
         note: 'Pair this check with `RecursiveCharacterTextSplitter.from_tiktoken_encoder(...)` for exact token-bounded RAG chunks.',
       },
       quiz: {
