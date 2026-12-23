@@ -369,9 +369,11 @@ print(f"Remaining headroom: {check_budget(plan)} tokens")
       {
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
-        readTime: '2 min read',
+        readTime: '4 min read',
         leadParagraphs: [
-          'Tokenization converts raw text into discrete units and maps those units to numeric IDs from a vocabulary. Subword approaches split unfamiliar words into smaller reusable pieces instead of requiring every possible word to exist in the vocabulary.',
+          'Tokenization converts raw text (words, punctuation, code, or symbols) into small reusable pieces called tokens and assigns each piece a numeric ID from the model’s fixed vocabulary.',
+          'Think of it like building with LEGO bricks. Instead of memorizing every possible castle as a single giant piece, a tokenizer keeps a vocabulary of common bricks (subwords like “un” + “availability”) and snaps them together to represent even brand-new words.',
+          'LLMs never read letters directly — they only consume integer token IDs. Subword tokenization strikes the sweet spot between character-level (far too long) and word-level (vocabulary explodes with typos and rare terms).',
         ],
         diagram: {
           caption: 'Vocabulary compatibility is essential. The same text may split differently across tokenizers.',
@@ -393,8 +395,8 @@ print(f"Remaining headroom: {check_budget(plan)} tokens")
             {
               id: 'ids',
               label: 'Token IDs',
-              sublabel: '[359, 4120, 198]',
-              detail: 'Maps each subword string to its integer index inside the model vocabulary.',
+              sublabel: '[373, 98153]',
+              detail: 'Maps each subword string to its integer index inside the model vocabulary (o200k_base).',
               tone: 'amber',
             },
             {
@@ -409,6 +411,63 @@ print(f"Remaining headroom: {check_budget(plan)} tokens")
         bodyParagraphs: [
           'The model learns representations for these IDs. At inference time, the tokenizer and model must be compatible; using a different vocabulary can completely change the meaning of the input.',
         ],
+        richBlocks: [
+          { type: 'h2', text: 'Real Tokenization Examples (o200k_base)' },
+          {
+            type: 'table',
+            headers: ['Input text', 'Token pieces', 'Count', 'Token IDs'],
+            rows: [
+              ['"unavailability"', '["un", "availability"]', '2', '[373, 98153]'],
+              ['"Hello world"', '["Hello", " world"]', '2', '[13225, 2375]'],
+              ['"def retry():"', '["def", " retry", "():"]', '3', '[1314, 45364, 9442]'],
+              ['"HTTP 502: Upstream timeout"', '["HTTP", " ", "502", ":", " Up", "stream", " timeout"]', '7', '[17893, 220, 32451, 25, 4686, 8598, 20451]'],
+            ],
+          },
+          { type: 'h3', text: 'Three Tokenization Strategies Side by Side' },
+          {
+            type: 'table',
+            headers: ['Approach', 'How it splits text', 'Strength', 'Trade-off'],
+            rows: [
+              ['Character-level', 'One token per letter/symbol', 'Tiny vocabulary, no unknown words', 'Very long sequences, slower compute'],
+              ['Word-level', 'One token per dictionary word', 'Short sequences for common words', 'Huge vocabulary; fails on typos & code'],
+              ['Subword (BPE / SentencePiece)', 'Common words whole; rare words split', 'Best balance for text & code', 'Leading spaces & non-English vary'],
+            ],
+          },
+          { type: 'h3', text: 'Three Practical Gotchas' },
+          {
+            type: 'list',
+            variant: 'cards',
+            items: [
+              'Spaces are part of tokens — Notice " world" and " retry" include their leading space directly inside the token.',
+              'Code & non-English cost more — Punctuation, digits, emojis, and non-Latin scripts often split into extra tokens, increasing cost and latency.',
+              'Tokenizer mismatch breaks everything — Always pair a model with the exact tokenizer it was trained with; ID 373 in one vocabulary means something completely different in another.',
+            ],
+          },
+          {
+            type: 'details',
+            summary: 'Quick check: Can you encode a prompt with Tokenizer A and feed the IDs into Model B?',
+            blocks: [
+              {
+                type: 'p',
+                text: 'No. Token IDs are just lookup indices — like locker numbers. If Model B expects a different vocabulary table, the same ID points to a completely unrelated word piece and produces gibberish.',
+              },
+            ],
+          },
+        ],
+        code: {
+          filename: 'tokenize_demo.py',
+          snippet: `import tiktoken
+
+enc = tiktoken.get_encoding("o200k_base")
+text = "unavailability"
+ids = enc.encode(text)
+pieces = [enc.decode([i]) for i in ids]
+print({"pieces": pieces, "ids": ids, "count": len(ids)})
+
+# Expected Output:
+# {'pieces': ['un', 'availability'], 'ids': [373, 98153], 'count': 2}`,
+          note: 'Install with pip install tiktoken. Use encoding_for_model(...) in production so counts match your exact model.',
+        },
         crossLink: {
           label: 'Compare Tokenizer Encodings',
           description: 'See how different vocabularies split identical text into different token IDs.',
@@ -425,9 +484,11 @@ print(f"Remaining headroom: {check_budget(plan)} tokens")
       {
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
-        readTime: '2 min read',
+        readTime: '4 min read',
         leadParagraphs: [
-          'An embedding is a learned numerical vector that represents a token or another input in a continuous space.',
+          'An embedding is a learned list of numbers (a dense vector) that represents the meaning of a token, sentence, or document inside a continuous space.',
+          'Think of it like GPS coordinates for meaning. On a map, two coffee shops on the same street share nearly identical latitude and longitude. In embedding space, “password reset” and “OAuth token” point in nearly the same direction, while “button color” sits far away.',
+          'Token IDs alone cannot do this: ID 500 is not “close in meaning” to ID 501 — they are just random roll numbers. Converting each ID into an embedding vector gives the LLM geometry it can actually calculate with.',
         ],
         table: {
           headers: ['Representation', 'Token embedding', 'Document embedding'],
@@ -440,6 +501,79 @@ print(f"Remaining headroom: {check_budget(plan)} tokens")
         bodyParagraphs: [
           'Token embeddings and document embeddings serve related but distinct purposes.',
         ],
+        richBlocks: [
+          { type: 'h2', text: 'How Token IDs Become Embeddings' },
+          {
+            type: 'flow',
+            steps: ['Token ID', 'Lookup row', 'Static vector', 'Contextual vector'],
+            details: [
+              'The tokenizer outputs an integer ID — e.g. 373 for "un".',
+              'The model indexes row 373 of a giant learned embedding matrix (vocab_size × d_model).',
+              'It gets a starting dense vector of floats (e.g. 768 to 4,096+ numbers) representing that token in isolation.',
+              'Transformer attention layers blend neighboring words so "bank" shifts toward river bank vs finance bank.',
+            ],
+          },
+          { type: 'h3', text: 'Concrete Example: Meaning as Coordinates' },
+          {
+            type: 'table',
+            headers: ['Text', 'Toy vector [auth, db, ui]', 'Cosine similarity to "password reset"'],
+            rows: [
+              ['"password reset"', '[0.95, 0.15, 0.05]', '1.000 (same text)'],
+              ['"OAuth token"', '[0.92, 0.18, 0.08]', '0.999 (very close meaning)'],
+              ['"button color"', '[0.05, 0.10, 0.96]', '0.119 (unrelated topic)'],
+            ],
+          },
+          { type: 'h3', text: 'Key Distinctions to Remember' },
+          {
+            type: 'list',
+            variant: 'cards',
+            items: [
+              'Token embedding (inside the LLM) — Gives every token its own vector that changes across layers based on surrounding context.',
+              'Document embedding (for RAG search) — Compresses an entire chunk or question into one vector so vector databases can find similar passages fast.',
+              'Incompatible vector spaces — Vectors from two different embedding models cannot be compared directly; always use the exact same model for indexing and querying.',
+            ],
+          },
+          {
+            type: 'details',
+            summary: 'Quick check: If token ID 500 is “cat” and 501 is “dog”, are they close because 500 is next to 501?',
+            blocks: [
+              {
+                type: 'p',
+                text: 'No. Token IDs are arbitrary dictionary positions with zero semantic ordering. Similarity only appears after mapping those IDs to learned embedding vectors.',
+              },
+            ],
+          },
+          {
+            type: 'details',
+            summary: 'Interview challenge — Can you query a vector database with a different embedding model than the one used to index it?',
+            blocks: [
+              {
+                type: 'p',
+                text: 'No. Each embedding model defines its own coordinate system and dimensions. Comparing vectors from Model A against Model B is meaningless — you must re-index stored documents whenever you switch embedding models.',
+              },
+            ],
+          },
+        ],
+        code: {
+          filename: 'llm_embedding_lookup.py',
+          snippet: `import math
+
+def cosine(a: list[float], b: list[float]) -> float:
+    dot = sum(x * y for x, y in zip(a, b))
+    return round(dot / (math.hypot(*a) * math.hypot(*b)), 3)
+
+pw_reset = [0.95, 0.15, 0.05]
+oauth_tok = [0.92, 0.18, 0.08]
+btn_color = [0.05, 0.10, 0.96]
+
+print("password vs OAuth:", cosine(pw_reset, oauth_tok))
+print("password vs button:", cosine(pw_reset, btn_color))
+
+# Expected Output:
+# password vs OAuth: 0.999
+# password vs button: 0.119`,
+          note: 'Real LLMs use hundreds to thousands of learned floating-point dimensions per vector instead of 3 hand-picked axes.',
+        },
         crossLink: {
           label: 'Explore Embeddings & Vector Space',
           description: 'See how sparse vs dense vectors behave in semantic search.',
