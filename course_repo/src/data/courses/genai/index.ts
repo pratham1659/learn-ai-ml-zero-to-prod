@@ -18,26 +18,31 @@ const pickGuideLesson = (id: string) =>
 const reindex = (moduleId: string, lessons: Lesson[]): Lesson[] =>
   lessons.map((l, idx) => ({ ...l, moduleId, order: idx + 1 }));
 
+const pickFoundationLesson = (id: string) =>
+  genaiBlogFoundations.lessons.find((l) => l.id === id);
+
+const genVsDiscLesson = pickFoundationLesson('genai-blog-gen-vs-disc');
+
 const walkthroughOverview: Module = {
   ...genaiLifecycleGuideModule,
   title: 'Generative AI Walkthrough',
   shortTitle: 'GenAI Walkthrough',
   description:
-    'Start here for the big-picture map of AI, ML, deep learning, and Generative AI, plus how RAG, live tools, and Python work together end to end.',
+    'Start here for the big-picture map of AI, ML, deep learning, Generative vs Discriminative AI, and how RAG, live tools, and Python work together end to end.',
   lessons: reindex(
     genaiLifecycleGuideModule.id,
-    genaiLifecycleGuideModule.lessons.filter(
-      (l) =>
-        l.id === 'genai-guide-ai-ml-dl-llm' ||
-        l.id === 'genai-guide-lifecycle-branches'
-    )
+    [
+      pickGuideLesson('genai-guide-ai-ml-dl-llm'),
+      genVsDiscLesson,
+      pickGuideLesson('genai-guide-lifecycle-branches'),
+    ].filter((l): l is Lesson => Boolean(l))
   ),
 };
 
 const tokensTempLesson = pickGuideLesson('genai-guide-tokens-temp');
 const foundationLessons: Lesson[] = (() => {
   const base = genaiBlogFoundations.lessons.filter(
-    (l) => l.id !== 'genai-blog-what-is-genai'
+    (l) => l.id !== 'genai-blog-what-is-genai' && l.id !== 'genai-blog-gen-vs-disc'
   );
   if (!tokensTempLesson) return base;
   const autoIdx = base.findIndex((l) => l.id === 'genai-blog-autoregressive');
