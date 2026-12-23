@@ -523,11 +523,16 @@ export const genaiLifecycleGuideModule: Module = {
       blogDoc: {
         sectionLabel: "GenAI Walkthrough",
         difficulty: "Beginner",
-        readTime: "4 min read",
+        readTime: "5 min read",
         leadParagraphs: [
-          "Imagine you are building a library assistant. A reader asks “Can I renew my book, and what will the new due date be?” The answer depends on a written rule, a live record and a calculation. Each course module below solves one piece of the puzzle.",
+          "Imagine you are building a library assistant. Every real AI application combines three kinds of work: written rules, live data, and deterministic code. No single LLM call should guess all three on its own.",
+          "Below is the complete end-to-end map of how every course topic works together for one single user request — before the question arrives, while the user waits, and after the reply is sent.",
         ],
         richBlocks: [
+  {
+    "type": "p",
+    "text": "Prompt — “Can I renew my book, and what will the new due date be?”"
+  },
   {
     "type": "tree",
     "variant": "branches",
@@ -550,6 +555,29 @@ export const genaiLifecycleGuideModule: Module = {
       ]
     },
     "caption": "These are fictional rules. The date calculation depends on the first two results. Actually renewing the loan would require a separate action."
+  },
+  {
+    "type": "h3",
+    "text": "Step-by-step Request Lifecycle"
+  },
+  {
+    "type": "flow",
+    "steps": [
+      "User asks",
+      "Retrieve policy",
+      "Fetch live record",
+      "Calculate date",
+      "Draft reply",
+      "Evaluate & log"
+    ],
+    "details": [
+      "The user sends a natural-language question through the web app or API.",
+      "RAG embeds the question and retrieves the matching handbook rule (R2: +14 days if not reserved).",
+      "A tool call queries the live database for renewals used, reservation flag, and current due date.",
+      "Plain Python applies the rule deterministically (10 June + 14 days = 24 June) — no LLM math guessing.",
+      "The LLM combines instructions, policy text, and Python result into a clear, grounded answer.",
+      "Monitoring logs latency, retrieved sources, and checks whether the reply stayed faithful to the facts."
+    ]
   },
   {
     "type": "h2",
@@ -592,7 +620,72 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "LLMOps & Fine-Tuning · Measure, improve and operate. Check whether the assistant found the right rule, used the correct date and avoided claiming it had renewed the loan. If it missed the rule, improve search. If it ignored the date, inspect the prompt. If it consistently fails a learned writing task despite good examples, consider fine-tuning. Deployment makes the whole workflow available to readers and lets you monitor failures."
+    "text": "LLMOps & Fine-Tuning · Measure, improve and operate. Check whether the assistant found the right rule, used the correct date and avoided claiming it had renewed the loan. Deployment makes the whole workflow available to readers and lets you monitor failures."
+  },
+  {
+    "type": "table",
+    "headers": [
+      "What went wrong",
+      "Which layer to fix",
+      "Concrete action"
+    ],
+    "rows": [
+      [
+        "Missed the renewal rule",
+        "Embeddings & RAG",
+        "Improve chunking, search ranking, or metadata filters"
+      ],
+      [
+        "Read the rule but ignored the due date",
+        "Prompting & LLMs",
+        "Clarify prompt instructions and verify output structure"
+      ],
+      [
+        "Wrong live loan or reservation status",
+        "APIs & Tool call",
+        "Check tool schema, permissions, and database response"
+      ],
+      [
+        "Consistently fails a learned style/format",
+        "Fine-Tuning",
+        "Train on curated examples after prompting hits a ceiling"
+      ],
+      [
+        "Slow, expensive, or silent outages",
+        "LLMOps & Deployment",
+        "Add tracing, automated evals, caching, and error alerts"
+      ]
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Python lab with output",
+    "blocks": [
+      {
+        "type": "code",
+        "code": "from datetime import date, timedelta\n\nloan = {\"due\": date(2026, 6, 10), \"renewals_used\": 0, \"reserved\": False}\nif loan[\"renewals_used\"] == 0 and not loan[\"reserved\"]:\n    new_due = loan[\"due\"] + timedelta(days=14)\n    print(f\"Eligible — new due date: {new_due.isoformat()}\")\nelse:\n    print(\"Not eligible for renewal\")"
+      },
+      {
+        "type": "details",
+        "summary": "Show output",
+        "blocks": [
+          {
+            "type": "code",
+            "code": "Eligible — new due date: 2026-06-24"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Quick check: Why use Python instead of the LLM to add 14 days?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Adding dates is exact arithmetic with clear rules (including month lengths and leap years). Plain Python computes 2026-06-24 reliably every time, while the LLM focuses on explaining the result in friendly language."
+      }
+    ]
   },
   {
     "type": "details",
