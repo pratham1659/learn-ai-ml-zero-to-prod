@@ -40,7 +40,15 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "Machine learning (ML) is a way for computers to learn patterns from examples. A spam filter learns from emails marked spam or safe."
+    "text": "Machine learning (ML) is a way for computers to learn patterns from examples instead of being given every rule by hand. A spam filter learns from emails already marked as spam or safe, then uses those patterns to judge new emails it has never seen before."
+  },
+  {
+    "type": "p",
+    "text": "Think of it like learning from flashcards. With traditional programming, a developer writes exact instructions (if a message contains these words, block it). With machine learning, you show the computer thousands of examples and it figures out the patterns on its own."
+  },
+  {
+    "type": "p",
+    "text": "That is why ML works so well for messy real-world tasks — predicting house prices, flagging suspicious payments, recommending videos, or spotting cats in photos — where writing fixed rules for every case would be nearly impossible."
   },
   {
     "type": "h2",
