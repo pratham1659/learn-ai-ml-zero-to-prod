@@ -314,9 +314,11 @@ export const genaiBlogFoundations: Module = {
       {
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
-        readTime: '3 min read',
+        readTime: '4 min read',
         leadParagraphs: [
-          'Tokens are the units a language model processes, usually words, word fragments, punctuation, or bytes depending on the tokenizer. A sentence becomes a sequence of token IDs before entering the model.',
+          'Tokens are the small pieces of text a language model reads, counts, and generates — usually whole common words, subword chunks, punctuation marks, or spaces depending on the tokenizer.',
+          'Think of a context window like a fixed-size desk and tokens like index cards. Every system instruction, chat message, retrieved document, and reply must share that desk. Once the desk is full, older cards fall off or the request fails.',
+          'Because models process and bill by tokens (not words or characters), measuring exact token counts is one of the first habits of production AI engineering.',
         ],
         widget: 'token-budget',
         callout: {
@@ -326,6 +328,39 @@ export const genaiBlogFoundations: Module = {
         },
         bodyParagraphs: [
           'Token counts determine how much content can fit into a context window and often influence inference cost and latency. Different tokenizers can produce different counts for exactly the same text.',
+        ],
+        richBlocks: [
+          { type: 'h2', text: 'Why Tokens Matter in Production' },
+          {
+            type: 'list',
+            variant: 'cards',
+            items: [
+              'Context window capacity — Everything sent in (system prompt, history, RAG chunks) plus output headroom must fit inside one limit.',
+              'Cost & billing — Most API providers price input tokens and output tokens separately, with output tokens typically costing more.',
+              'Latency & speed — More input tokens slow down time-to-first-token (prefill), and more output tokens extend total generation time.',
+            ],
+          },
+          { type: 'h3', text: 'Rough Token Estimates (Always Measure Exactly!)' },
+          {
+            type: 'table',
+            headers: ['Content type', 'Rough rule of thumb', 'Why it varies'],
+            rows: [
+              ['Plain English prose', '~100 tokens ≈ 75 words', 'Common words stay whole'],
+              ['Python / JSON / SQL', 'Often 25–60% more tokens than prose', 'Braces, symbols, indentation & identifiers split'],
+              ['Non-Latin scripts & emoji', 'Can cost 2×–4× more tokens', 'Fewer whole words in English-heavy vocabularies'],
+              ['Chat message wrapper', '+3 to +6 overhead tokens per message', 'Hidden role & turn-boundary markers'],
+            ],
+          },
+          {
+            type: 'details',
+            summary: 'Quick check: Your input fills 7,900 of an 8,000-token window. What happens to a 500-token answer?',
+            blocks: [
+              {
+                type: 'p',
+                text: 'Only 100 tokens remain for output — so the reply gets cut off mid-sentence (or the API rejects the request if max_tokens exceeds remaining space). Always reserve output headroom before stuffing extra documents into the prompt.',
+              },
+            ],
+          },
         ],
         code: {
           filename: 'token_budget.py',
@@ -507,11 +542,35 @@ print({"pieces": pieces, "ids": ids, "count": len(ids)})
             type: 'flow',
             steps: ['Token ID', 'Lookup row', 'Static vector', 'Contextual vector'],
             details: [
-              'The tokenizer outputs an integer ID — e.g. 373 for "un".',
-              'The model indexes row 373 of a giant learned embedding matrix (vocab_size × d_model).',
-              'It gets a starting dense vector of floats (e.g. 768 to 4,096+ numbers) representing that token in isolation.',
-              'Transformer attention layers blend neighboring words so "bank" shifts toward river bank vs finance bank.',
+              'The tokenizer outputs an integer ID — e.g. 373 for "un" and 98153 for "availability".',
+              'The model indexes that exact row inside a giant learned embedding table (shape: vocab_size × d_model).',
+              'It retrieves a fixed-length vector of floats representing that token before seeing neighbors.',
+              'Positional info is added, then Transformer attention layers blend context so each token reflects the full sentence.',
             ],
+          },
+          {
+            type: 'list',
+            variant: 'cards',
+            items: [
+              'Step 1 — Integer ID (no meaning yet) — Text enters as dictionary IDs like [373, 98153]. On their own, those numbers carry zero similarity.',
+              'Step 2 — Matrix row lookup — Rather than multiplying a massive one-hot array full of zeros, PyTorch simply fetches row k from the embedding table (nn.Embedding).',
+              'Step 3 — Add position signal — Because “dog chased user” ≠ “user chased dog”, positional encoding (or RoPE) marks where each token sits.',
+              'Step 4 — Blend with neighbors — Self-attention layers update every vector using surrounding words, turning “bank” into either river bank or financial bank.',
+            ],
+          },
+          {
+            type: 'table',
+            headers: ['Stage', 'Example shape (5 tokens)', 'What it holds'],
+            rows: [
+              ['Token IDs', '(5,)', 'Five integers from the vocabulary'],
+              ['Embedding table (weights)', '(200,000 × 4,096)', 'One learned row per vocabulary token'],
+              ['Lookup output', '(5 × 4,096)', 'One static vector per input token'],
+              ['After Transformer layers', '(5 × 4,096)', 'Context-aware vectors ready to predict the next token'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Note — Why row lookup beats one-hot encoding: A one-hot vector for a 200,000-token vocabulary stores 199,999 zeros and a single 1 — huge waste and zero concept of similarity. Fetching row k directly is instant in memory and lets training adjust every dimension smoothly.',
           },
           { type: 'h3', text: 'Concrete Example: Meaning as Coordinates' },
           {
@@ -590,9 +649,11 @@ print("password vs button:", cosine(pw_reset, btn_color))
       {
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
-        readTime: '3 min read',
+        readTime: '4 min read',
         leadParagraphs: [
-          'Autoregressive generation predicts one new token conditioned on the prompt and previously generated tokens. The selected token is appended to the sequence, and the process repeats until a stopping condition is reached.',
+          'Autoregressive generation builds an answer one single token at a time: predict the next token, stick it onto the end of the sequence, and feed the longer sequence right back in to predict the token after that.',
+          'The word “autoregressive” literally means predicting the next value from your own previous outputs. Think of typing on a keyboard where every word you pick immediately influences what autocomplete suggests next.',
+          'Every reply from a standard decoder-only LLM (chat, code, JSON, summaries) is produced by repeating this exact loop until a stop condition fires.',
         ],
         diagram: {
           caption: 'If the stopping condition is not met, the newly extended sequence becomes the input for the next step.',
@@ -636,6 +697,75 @@ print("password vs button:", cosine(pw_reset, btn_color))
         bodyParagraphs: [
           'This is why longer responses typically require more decoding time. Unlike training, where many positions can be processed in parallel under causal masking, standard inference must respect the sequential dependency of generation.',
         ],
+        richBlocks: [
+          { type: 'h2', text: 'Step-by-Step Trace of One Reply' },
+          {
+            type: 'table',
+            headers: ['Decode step', 'Sequence fed in', 'Picked next token', 'Stop?'],
+            rows: [
+              ['1', '"HTTP 502 means"', '" bad"', 'No'],
+              ['2', '"HTTP 502 means bad"', '" gateway"', 'No'],
+              ['3', '"HTTP 502 means bad gateway"', '"."', 'No'],
+              ['4', '"HTTP 502 means bad gateway."', '"<EOS>"', 'Yes — stop'],
+            ],
+          },
+          { type: 'h3', text: 'Training vs Inference (Why Decoding Feels Slower)' },
+          {
+            type: 'table',
+            headers: ['Aspect', 'Training (Teacher Forcing)', 'Inference (Decoding)'],
+            rows: [
+              ['Future tokens known?', 'Yes — full target text is already available', 'No — each token must be generated first'],
+              ['Parallelism', 'All positions scored in parallel (causal mask)', 'One new token per forward step'],
+              ['Speed optimization', 'Batched GPU matrix multiplies', 'KV cache reuses past keys/values'],
+            ],
+          },
+          { type: 'h3', text: 'Three Ways the Loop Stops' },
+          {
+            type: 'list',
+            variant: 'cards',
+            items: [
+              '<EOS> end token — The model outputs its special stop token to signal the answer is complete.',
+              'max_tokens cap — Your API parameter halts generation once the output budget is reached (useful for cost safety).',
+              'Stop sequence — A custom marker like "END" or "\\n\\n" cuts off generation as soon as it appears.',
+            ],
+          },
+          {
+            type: 'details',
+            summary: 'Quick check: Why can’t a standard LLM write all 100 output tokens in one single step?',
+            blocks: [
+              {
+                type: 'p',
+                text: 'Because token #2 depends on whichever token was actually chosen for position #1 (and so on). With sampling or greedy choices, later positions cannot be conditioned on earlier outputs until those outputs exist.',
+              },
+            ],
+          },
+        ],
+        code: {
+          filename: 'autoregressive_demo.py',
+          snippet: `next_token = {
+    "HTTP 502 means": " bad",
+    "HTTP 502 means bad": " gateway",
+    "HTTP 502 means bad gateway": ".",
+    "HTTP 502 means bad gateway.": "<EOS>",
+}
+
+seq = "HTTP 502 means"
+for step in range(1, 6):
+    tok = next_token.get(seq, "<EOS>")
+    print(f"Step {step}: picked {tok!r}")
+    if tok == "<EOS>":
+        break
+    seq += tok
+print("Final:", seq)
+
+# Expected Output:
+# Step 1: picked ' bad'
+# Step 2: picked ' gateway'
+# Step 3: picked '.'
+# Step 4: picked '<EOS>'
+# Final: HTTP 502 means bad gateway.`,
+          note: 'Real decoders run the Transformer forward pass with a KV cache instead of a dictionary lookup.',
+        },
       }
     ),
     makeBlogLesson(
