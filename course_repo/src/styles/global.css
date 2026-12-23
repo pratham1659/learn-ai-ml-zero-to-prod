@@ -8967,11 +8967,13 @@ ol {
 .blog-prose {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 14px;
   font-family: var(--font-sans);
-  font-size: 15.5px;
-  line-height: 1.72;
-  color: var(--ink-2);
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 1.75;
+  letter-spacing: -0.006em;
+  color: var(--ink);
 }
 
 .blog-prose p {
@@ -9527,9 +9529,10 @@ ol {
 
 .blog-callout__body {
   margin: 0;
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 450;
+  line-height: 1.68;
+  color: var(--ink);
 }
 
 .blog-table-wrap {
@@ -9563,9 +9566,10 @@ ol {
   background: var(--card);
   border: 1.2px solid var(--line-strong);
   border-radius: 10px;
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 450;
+  line-height: 1.65;
+  color: var(--ink);
 }
 
 .blog-crosslink {
@@ -10888,8 +10892,11 @@ ol {
 
 .blog-rich__p {
   margin: 0;
-  font-size: 15.5px;
-  line-height: 1.72;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 1.75;
+  letter-spacing: -0.006em;
   color: var(--ink);
 }
 
@@ -10898,9 +10905,11 @@ ol {
   padding-left: 22px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 15px;
-  line-height: 1.65;
+  gap: 7px;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 450;
+  line-height: 1.68;
   color: var(--ink);
 }
 
