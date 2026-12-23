@@ -3148,7 +3148,8 @@ ol {
 }
 
 .lesson-main.has-collapsed-pill {
-  padding-top: 66px;
+  padding-top: 24px;
+  padding-left: 72px;
 }
 
 .lesson-main.is-sql-full.has-collapsed-pill {
