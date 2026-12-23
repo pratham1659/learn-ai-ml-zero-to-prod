@@ -9,6 +9,8 @@ import { genaiScaleStructuredModule } from './blog_context_scale';
 import { genaiBlogEmbeddings } from './blog_embeddings';
 import { genaiBlogFoundations } from './blog_foundations';
 import { genaiBlogRagPipeline } from './blog_rag_pipeline';
+import { genaiCapstoneProjectsModule } from './capstone_projects';
+import { genaiLifecycleGuideModule } from './genai_lifecycle_guide';
 
 const runnablesOnly: Module = {
   ...genaiModule05,
@@ -28,6 +30,7 @@ const lcelOnly: Module = {
 
 export const GENAI_MODULES: Module[] = [
   genaiBlogFoundations,
+  genaiLifecycleGuideModule,
   genaiModule02,
   genaiBlogEmbeddings,
   genaiModule03,
@@ -37,4 +40,5 @@ export const GENAI_MODULES: Module[] = [
   runnablesOnly,
   lcelOnly,
   genaiScaleStructuredModule,
+  genaiCapstoneProjectsModule,
 ].map((mod, idx) => ({ ...mod, order: idx + 1 }));
