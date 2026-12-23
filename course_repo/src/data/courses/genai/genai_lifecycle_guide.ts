@@ -28,7 +28,9 @@ export const genaiLifecycleGuideModule: Module = {
         difficulty: "Beginner",
         readTime: "6 min read",
         leadParagraphs: [
-          "Artificial intelligence (AI) is the field of building computers that can perform tasks such as recognising speech or planning a route.",
+          "Artificial intelligence (AI) means building computer programs that can do tasks that normally need human thinking — like understanding speech, reading text, spotting objects in a photo, or planning the fastest route home.",
+          "Think of it like teaching a computer to be a helpful assistant. Instead of only doing simple math or following a fixed checklist, an AI system can recognize patterns, make decisions, or create useful replies.",
+          "Not all AI learns from data: some older AI programs simply follow hand-written rules (if X happens, do Y). Modern AI usually learns patterns from lots of examples — which is where machine learning, deep learning, and Generative AI come in.",
         ],
         richBlocks: [
   {
