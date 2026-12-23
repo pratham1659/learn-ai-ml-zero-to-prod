@@ -1,4 +1,4 @@
-import type { Module } from '../../../types/course';
+import type { Lesson, Module } from '../../../types/course';
 import { genaiModule02 } from './02_preprocessing';
 import { genaiModule03 } from './03_embeddings';
 import { genaiModule04 } from './04_rag_pipeline';
@@ -12,11 +12,77 @@ import { genaiBlogRagPipeline } from './blog_rag_pipeline';
 import { genaiCapstoneProjectsModule } from './capstone_projects';
 import { genaiLifecycleGuideModule } from './genai_lifecycle_guide';
 
+const pickGuideLesson = (id: string) =>
+  genaiLifecycleGuideModule.lessons.find((l) => l.id === id);
+
+const reindex = (moduleId: string, lessons: Lesson[]): Lesson[] =>
+  lessons.map((l, idx) => ({ ...l, moduleId, order: idx + 1 }));
+
+const walkthroughOverview: Module = {
+  ...genaiLifecycleGuideModule,
+  title: 'Generative AI Walkthrough',
+  shortTitle: 'GenAI Walkthrough',
+  description:
+    'Start here for the big-picture map of AI, ML, deep learning, and Generative AI, plus how RAG, live tools, and Python work together end to end.',
+  lessons: reindex(
+    genaiLifecycleGuideModule.id,
+    genaiLifecycleGuideModule.lessons.filter(
+      (l) =>
+        l.id === 'genai-guide-ai-ml-dl-llm' ||
+        l.id === 'genai-guide-lifecycle-branches'
+    )
+  ),
+};
+
+const tokensTempLesson = pickGuideLesson('genai-guide-tokens-temp');
+const foundationLessons: Lesson[] = (() => {
+  const base = [...genaiBlogFoundations.lessons];
+  if (!tokensTempLesson) return base;
+  const autoIdx = base.findIndex((l) => l.id === 'genai-blog-autoregressive');
+  const renamed: Lesson = {
+    ...tokensTempLesson,
+    shortTitle: 'Sampling & Temperature',
+  };
+  if (autoIdx === -1) return [...base, renamed];
+  base.splice(autoIdx + 1, 0, renamed);
+  return base;
+})();
+
+const foundationsClean: Module = {
+  ...genaiBlogFoundations,
+  description:
+    'Core concepts behind generative vs discriminative models, LLMs, tokens, embeddings, autoregressive decoding, sampling temperature, parameters, training vs inference, and hallucinations.',
+  lessons: reindex(genaiBlogFoundations.id, foundationLessons),
+};
+
+const embeddingsKwLesson = pickGuideLesson('genai-guide-embeddings-kw');
+const embeddingsNotesClean: Module = {
+  ...genaiBlogEmbeddings,
+  lessons: reindex(
+    genaiBlogEmbeddings.id,
+    embeddingsKwLesson
+      ? [embeddingsKwLesson, ...genaiBlogEmbeddings.lessons]
+      : genaiBlogEmbeddings.lessons
+  ),
+};
+
+const ragDebugLesson = pickGuideLesson('genai-guide-rag-debugging');
+const ragNotesClean: Module = {
+  ...genaiBlogRagPipeline,
+  lessons: reindex(
+    genaiBlogRagPipeline.id,
+    ragDebugLesson
+      ? [ragDebugLesson, ...genaiBlogRagPipeline.lessons]
+      : genaiBlogRagPipeline.lessons
+  ),
+};
+
 const runnablesOnly: Module = {
   ...genaiModule05,
   title: 'Runnables',
   shortTitle: 'Runnables',
-  description: 'Compose prompts, models, and parsers with the uniform invoke, batch, and stream Runnable interface.',
+  description:
+    'Compose prompts, models, and parsers with the uniform invoke, batch, and stream Runnable interface.',
   lessons: genaiModule05.lessons.filter((l) => l.id !== 'genai-m5-l2-tool-calling'),
 };
 
@@ -24,17 +90,18 @@ const lcelOnly: Module = {
   ...genaiModule06,
   title: 'LangChain & LCEL',
   shortTitle: 'LangChain & LCEL',
-  description: 'Build composable Prompt → Model → Pydantic Parser chains using LCEL pipe syntax.',
+  description:
+    'Build composable Prompt → Model → Pydantic Parser chains using LCEL pipe syntax.',
   lessons: genaiModule06.lessons.filter((l) => l.id !== 'genai-m6-l2-langserve'),
 };
 
 export const GENAI_MODULES: Module[] = [
-  genaiBlogFoundations,
-  genaiLifecycleGuideModule,
+  walkthroughOverview,
+  foundationsClean,
   genaiModule02,
-  genaiBlogEmbeddings,
+  embeddingsNotesClean,
   genaiModule03,
-  genaiBlogRagPipeline,
+  ragNotesClean,
   genaiBlogAdvancedRag,
   genaiModule04,
   runnablesOnly,
