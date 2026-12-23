@@ -3,11 +3,13 @@ import {
   ChevronDown,
   ChevronRight,
   File,
+  FlaskConical,
   Folder,
   PanelLeftClose,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { Course } from '../types/course';
+import { countModuleLabs, hasLessonLab } from '../utils/labMeta';
 
 interface SidebarProps {
   course: Course;
@@ -121,8 +123,15 @@ export function Sidebar({
                       {modNum}. {mod.shortTitle}
                     </span>
                   </span>
-                  <span className="sidebar__mod-count">
-                    {doneInMod}/{mod.lessons.length}
+                  <span className="sidebar__mod-meta">
+                    {countModuleLabs(mod) > 0 && (
+                      <span className="sidebar__lab-dot" title={`${countModuleLabs(mod)} interactive lab(s)`}>
+                        <FlaskConical size={10} aria-hidden="true" />
+                      </span>
+                    )}
+                    <span className="sidebar__mod-count">
+                      {doneInMod}/{mod.lessons.length}
+                    </span>
                   </span>
                 </button>
 
@@ -131,6 +140,7 @@ export function Sidebar({
                     {mod.lessons.map((lesson) => {
                       const isActive = lesson.id === activeLessonId;
                       const isDone = doneSet.has(lesson.id);
+                      const isLab = hasLessonLab(lesson);
 
                       return (
                         <li key={lesson.id}>
@@ -138,7 +148,7 @@ export function Sidebar({
                             type="button"
                             className={`sidebar__item ${isActive ? 'is-active' : ''} ${
                               isDone ? 'is-done' : ''
-                            }`}
+                            } ${isLab ? 'is-lab' : ''}`}
                             onClick={() => {
                               onSelectLesson(lesson.id);
                               onCloseMobile();
@@ -160,6 +170,11 @@ export function Sidebar({
                               )}
                             </span>
                             <span className="sidebar__item-label">{lesson.shortTitle}</span>
+                            {isLab && (
+                              <span className="lab-pill-mini" aria-label="Contains interactive lab">
+                                Lab
+                              </span>
+                            )}
                           </button>
                         </li>
                       );

@@ -1,7 +1,8 @@
-import { Archive, ArrowRight, Award, BookOpen, Check, Clock, Play } from 'lucide-react';
+import { Archive, ArrowRight, Award, BookOpen, Check, Clock, FlaskConical, Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { APP_VERSION } from '../data/courses';
 import { countPlannedTopics } from '../data/courses/plannedSyllabus';
+import { countCourseLabs } from '../utils/labMeta';
 import type { ImportResult } from '../hooks/useProgress';
 import type { Course, DiagramEdge, DiagramNode, DiagramStep } from '../types/course';
 import { BackupDialog } from './BackupDialog';
@@ -215,11 +216,14 @@ export function LandingHero({
               0
             );
             const pct = lessonCount > 0 ? Math.round((doneCount / lessonCount) * 100) : 0;
+            const labCount = isLive ? countCourseLabs(course) : 0;
 
             return (
               <article
                 key={course.id}
-                className={`module-card ${isLive ? 'course-card--live' : 'course-card--soon'}`}
+                className={`module-card ${isLive ? 'course-card--live' : 'course-card--soon'} ${
+                  labCount > 0 ? 'has-lab-strip' : ''
+                }`}
               >
                 <div className="module-card__top">
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
@@ -230,6 +234,12 @@ export function LandingHero({
                       {course.difficulty === 'Final' && <Award size={10} aria-hidden="true" />}
                       {course.difficulty}
                     </span>
+                    {labCount > 0 && (
+                      <span className="lab-badge" title={`Contains ${labCount} interactive labs`}>
+                        <FlaskConical size={10} aria-hidden="true" />
+                        {labCount} {labCount === 1 ? 'Lab' : 'Labs'}
+                      </span>
+                    )}
                   </div>
                   {isLive ? (
                     <span className="status-badge status-badge--live">Live · {course.version}</span>

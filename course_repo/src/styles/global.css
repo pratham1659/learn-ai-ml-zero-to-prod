@@ -10870,6 +10870,69 @@ ol {
   text-decoration: none;
 }
 
+/* Lab indicator strip & badges (Course cards, Module cards & Sidebar) */
+.module-card.has-lab-strip {
+  border-top: 3.5px solid var(--role-b);
+}
+
+.lab-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--role-b-soft);
+  color: var(--role-b-ink);
+  border: 1px solid color-mix(in srgb, var(--role-b) 45%, transparent);
+}
+
+.lab-pill-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: var(--role-b-soft);
+  color: var(--role-b-ink);
+  flex-shrink: 0;
+}
+
+.module-lesson-btn .lab-pill-mini + .module-lesson-btn__time {
+  margin-left: 6px;
+}
+
+.sidebar__mod-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.sidebar__lab-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--role-b-soft);
+  color: var(--role-b-ink);
+}
+
+.sidebar__item.is-lab {
+  border-left: 2.5px solid var(--role-b);
+}
+
 .blog-rich {
   display: flex;
   flex-direction: column;
