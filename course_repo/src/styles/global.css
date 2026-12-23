@@ -10911,24 +10911,6 @@ ol {
   margin-left: 6px;
 }
 
-.sidebar__mod-meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
-}
-
-.sidebar__lab-dot {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 999px;
-  background: var(--role-b-soft);
-  color: var(--role-b-ink);
-}
-
 .blog-rich {
   display: flex;
   flex-direction: column;

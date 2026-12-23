@@ -3,13 +3,12 @@ import {
   ChevronDown,
   ChevronRight,
   File,
-  FlaskConical,
   Folder,
   PanelLeftClose,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { Course } from '../types/course';
-import { countModuleLabs, hasLessonLab } from '../utils/labMeta';
+import { hasLessonLab } from '../utils/labMeta';
 
 interface SidebarProps {
   course: Course;
@@ -123,15 +122,8 @@ export function Sidebar({
                       {modNum}. {mod.shortTitle}
                     </span>
                   </span>
-                  <span className="sidebar__mod-meta">
-                    {countModuleLabs(mod) > 0 && (
-                      <span className="sidebar__lab-dot" title={`${countModuleLabs(mod)} interactive lab(s)`}>
-                        <FlaskConical size={10} aria-hidden="true" />
-                      </span>
-                    )}
-                    <span className="sidebar__mod-count">
-                      {doneInMod}/{mod.lessons.length}
-                    </span>
+                  <span className="sidebar__mod-count">
+                    {doneInMod}/{mod.lessons.length}
                   </span>
                 </button>
 
