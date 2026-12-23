@@ -777,9 +777,11 @@ print("Final:", seq)
       {
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
-        readTime: '2 min read',
+        readTime: '4 min read',
         leadParagraphs: [
-          'Parameters are learned numerical values, such as weights in linear layers and embedding matrices, adjusted during training to reduce the model’s loss.',
+          'Parameters are the learned internal numbers (weights and biases) stored inside a neural network and adjusted during training to reduce prediction errors.',
+          'Think of a giant music studio mixing board. Parameters are the thousands or billions of dials that the training optimizer tunes automatically from data. Hyperparameters are the settings you, the engineer, choose beforehand — like learning rate, batch size, or inference temperature.',
+          'When people say an LLM is “7B” or “70B”, they mean it has roughly 7 billion or 70 billion learned parameters — which directly impacts memory needed to host it, inference speed, and deployment cost.',
         ],
         table: {
           headers: ['Component', 'Parameters', 'Hyperparameters'],
@@ -792,6 +794,64 @@ print("Final:", seq)
         bodyParagraphs: [
           'Parameters should not be confused with configurable inference hyperparameters.',
         ],
+        richBlocks: [
+          { type: 'h2', text: 'Where Parameters Live Inside an LLM' },
+          {
+            type: 'list',
+            variant: 'cards',
+            items: [
+              'Embedding table — One learned row vector for every token in the vocabulary (e.g. vocab_size × d_model).',
+              'Attention matrices (Q, K, V, O) — Learned linear projections deciding which earlier tokens to attend to.',
+              'Feed-forward layers (MLP) — The largest share of parameters in most Transformers, transforming representations at each position.',
+              'Layer norms & output head — Small scaling factors and the final projection scoring every vocabulary token.',
+            ],
+          },
+          { type: 'h3', text: 'Rough Memory Rule for Model Sizes' },
+          {
+            type: 'table',
+            headers: ['Model size', 'Raw weights at FP16 (2 bytes)', 'Raw weights at 4-bit (~0.55 bytes)', 'Typical fit'],
+            rows: [
+              ['3B parameters', '~6 GB', '~1.7 GB', 'Laptop / edge device'],
+              ['8B parameters', '~16 GB', '~4.4 GB', 'Single consumer GPU / Mac'],
+              ['70B parameters', '~140 GB', '~38.5 GB', 'Multi-GPU server'],
+            ],
+          },
+          {
+            type: 'details',
+            summary: 'Quick check: Is temperature = 0.2 a parameter or a hyperparameter?',
+            blocks: [
+              {
+                type: 'p',
+                text: 'A hyperparameter. You configure temperature manually before inference to control sampling randomness — the training optimizer never learns or stores it as a model weight.',
+              },
+            ],
+          },
+          {
+            type: 'details',
+            summary: 'Interview challenge — Does a 70B model always require 140 GB of GPU memory?',
+            blocks: [
+              {
+                type: 'p',
+                text: 'Only raw FP16 weights take ~140 GB (2 bytes × 70B). Quantization (e.g. 4-bit) shrinks weights dramatically (~38–42 GB), though real serving also needs extra memory for the KV cache, activations, and batching.',
+              },
+            ],
+          },
+        ],
+        code: {
+          filename: 'count_params.py',
+          snippet: `def estimate_gb(params_billion: float, bytes_per_param: float) -> float:
+    return round(params_billion * bytes_per_param, 1)
+
+print("8B @ FP16:", estimate_gb(8, 2.0), "GB")
+print("8B @ 4-bit:", estimate_gb(8, 0.55), "GB")
+print("70B @ FP16:", estimate_gb(70, 2.0), "GB")
+
+# Expected Output:
+# 8B @ FP16: 16.0 GB
+# 8B @ 4-bit: 4.4 GB
+# 70B @ FP16: 140.0 GB`,
+          note: 'Always add headroom for KV cache and runtime buffers on top of raw weight size.',
+        },
       }
     ),
     makeBlogLesson(
@@ -803,9 +863,11 @@ print("Final:", seq)
       {
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
-        readTime: '2 min read',
+        readTime: '4 min read',
         leadParagraphs: [
-          'Training adjusts model parameters by evaluating a loss function, computing gradients, and applying optimizer updates to examples.',
+          'Training is when a model learns from examples by updating its weights; inference is when you run that already-trained model with frozen weights to answer new requests.',
+          'Think of studying for an exam vs taking the exam. During training (studying), you check your answers, measure your mistakes, and adjust what you know. During inference (the exam), your knowledge is locked — you simply apply it to answer fresh questions.',
+          'Crucially, pasting documents into a chat prompt (like in RAG) happens purely at inference time. It helps answer that single question without changing a single parameter inside the model.',
         ],
         table: {
           headers: ['Aspect', 'Training', 'Inference'],
@@ -818,6 +880,66 @@ print("Final:", seq)
         bodyParagraphs: [
           'An application can provide external context or conversation history during inference without actually teaching the model through parameter updates.',
         ],
+        richBlocks: [
+          { type: 'h2', text: 'Inference Lifecycle (Weights Stay Frozen)' },
+          {
+            type: 'flow',
+            steps: ['Prompt arrives', 'Forward pass', 'Decode tokens', 'Reply sent'],
+            details: [
+              'User query, instructions, and retrieved docs are tokenized inside the context window.',
+              'Frozen weights compute logits across the layers — zero gradients, zero backprop.',
+              'Tokens are selected one by one using decoding settings (temperature, top-p, max_tokens).',
+              'Once the request finishes, the model forgets that prompt unless your app stores chat history.',
+            ],
+          },
+          { type: 'h3', text: 'Context vs Fine-Tuning vs Pre-Training' },
+          {
+            type: 'table',
+            headers: ['Approach', 'Updates weights?', 'Typical compute cost', 'Best for'],
+            rows: [
+              ['Prompting / RAG', 'No (inference only)', 'Very low', 'Fresh facts, citations, quick iteration'],
+              ['LoRA / Fine-tuning', 'Yes (small subset or full)', 'Medium', 'Consistent style, format, or narrow skill'],
+              ['Pre-training', 'Yes (from scratch)', 'Massive', 'Building a new foundation model'],
+            ],
+          },
+          {
+            type: 'list',
+            variant: 'cards',
+            items: [
+              'No memory in weights — A chat app remembers your last turn only because your code resends the conversation history on every inference call.',
+              'Training needs far more VRAM — Storing gradients and optimizer states multiplies memory usage compared to inference.',
+              'Latency matters at inference — Users wait live for tokens, so serving optimizes throughput with batching, quantization, and KV caching.',
+            ],
+          },
+          {
+            type: 'details',
+            summary: 'Quick check: If you paste a company handbook into a chat prompt, did the model permanently learn it?',
+            blocks: [
+              {
+                type: 'p',
+                text: 'No. That happens strictly at inference time — weights remain frozen. Remove the handbook from the next request and the model will no longer have access to it.',
+              },
+            ],
+          },
+        ],
+        code: {
+          filename: 'train_vs_infer.py',
+          snippet: `# Training step: adjust weight using error
+x, y, w, lr = 2.0, 6.0, 1.0, 0.1
+loss = (w * x - y) ** 2
+grad = 2 * x * (w * x - y)
+w = round(w - lr * grad, 2)
+print(f"After training step -> w={w}, prev_loss={loss}")
+
+# Inference step: weight stays frozen
+pred = round(w * 3.0, 2)
+print(f"Inference on x=3 -> pred={pred}, w still={w}")
+
+# Expected Output:
+# After training step -> w=2.6, prev_loss=16.0
+# Inference on x=3 -> pred=7.8, w still=2.6`,
+          note: 'Notice inference reads w without modifying it; only training applies optimizer updates.',
+        },
       }
     ),
     makeBlogLesson(
@@ -829,9 +951,11 @@ print("Final:", seq)
       {
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
-        readTime: '2 min read',
+        readTime: '4 min read',
         leadParagraphs: [
-          'LLMs generate plausible continuations based on learned patterns rather than directly verifying every statement against reality.',
+          'An LLM hallucinates when it generates a fluent, confident statement that is factually wrong, outdated, or unsupported by its input — because its job is to predict plausible next tokens, not to check truth.',
+          'Think of a talented improv actor who hates saying “I don’t know”. Hand them an incomplete script and they will smoothly invent a convincing detail to keep the scene moving. LLMs behave the same way when evidence is missing.',
+          'You cannot fix hallucinations by simply asking the model to “try harder”. Reliable systems reduce them through engineering: grounding answers in real sources, verifying tool outputs, and explicitly permitting abstention.',
         ],
         checklist: [
           {
@@ -859,6 +983,50 @@ print("Final:", seq)
             { id: 'gate', label: 'Abstain option', sublabel: 'if missing', detail: 'Allow uncertainty instead of inventing a fluent but false answer.', tone: 'amber' },
           ],
         },
+        richBlocks: [
+          { type: 'h2', text: 'Four Common Triggers' },
+          {
+            type: 'list',
+            variant: 'cards',
+            items: [
+              'Missing evidence — Asking about private company rules or undocumented APIs the model has never seen.',
+              'Outdated knowledge — Asking about live prices, breaking changes, or today’s build status after training cutoff.',
+              'Ambiguous questions — Underspecified prompts let the model fill gaps with the most statistically common guess.',
+              'Pressure to answer — Without permission to say “unknown”, the model invents a plausible-sounding reply.',
+            ],
+          },
+          { type: 'h3', text: 'Engineering Mitigations Side by Side' },
+          {
+            type: 'table',
+            headers: ['Problem', 'Engineering fix', 'What it achieves'],
+            rows: [
+              ['Missing internal docs', 'RAG with exact chunk citations', 'Grounds the model in verified text'],
+              ['Live / changing data', 'Tool calls & SQL queries', 'Pulls real-time facts instead of guessing'],
+              ['Unsupported claims', 'Explicit abstention prompt + verifier', 'Returns “not found” when evidence is absent'],
+              ['Broken citations or format', 'Automated evals & schema checks', 'Catches unsupported details before users see them'],
+            ],
+          },
+          {
+            type: 'details',
+            summary: 'Quick check: If an LLM includes a link or citation, does that guarantee the answer is true?',
+            blocks: [
+              {
+                type: 'p',
+                text: 'No. A model can cite a real document ID while misstating its condition, or even fabricate a URL that looks real. Always verify that the quoted source actually supports the claim.',
+              },
+            ],
+          },
+          {
+            type: 'details',
+            summary: 'Interview challenge — Does setting temperature = 0 eliminate hallucinations?',
+            blocks: [
+              {
+                type: 'p',
+                text: 'No. Temperature = 0 simply makes the output repeatable by always picking the highest-scoring token. If the model lacks evidence or learned an outdated pattern, the top-scoring continuation can still be confidently wrong.',
+              },
+            ],
+          },
+        ],
       }
     ),
   ],

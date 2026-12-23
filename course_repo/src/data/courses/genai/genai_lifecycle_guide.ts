@@ -717,13 +717,13 @@ export const genaiLifecycleGuideModule: Module = {
       blogDoc: {
         sectionLabel: "GenAI Walkthrough",
         difficulty: "Beginner",
-        readTime: "4 min read",
-        leadParagraphs: [],
+        readTime: "5 min read",
+        leadParagraphs: [
+          "A token is one small piece of text a language model processes at a time — and when the model finishes scoring every possible next token, sampling settings like temperature decide which one gets picked.",
+          "Think of temperature like a focus dial. Turn it down toward 0 and the model picks the single safest, most likely word every time. Turn it up and lower-ranked alternatives get a real chance to win, making answers more varied and creative.",
+          "Crucial rule: changing temperature only reshapes probabilities among options the model already scored. It never searches the web or checks whether a claim is actually true.",
+        ],
         richBlocks: [
-  {
-    "type": "p",
-    "text": "A token is one small piece of text a language model processes at a time."
-  },
   {
     "type": "flow",
     "steps": [
@@ -731,6 +731,12 @@ export const genaiLifecycleGuideModule: Module = {
       "Token IDs",
       "Next token",
       "Longer text"
+    ],
+    "details": [
+      "Incoming text enters the tokenizer — words, spaces, and punctuation are split into pieces.",
+      "Each token piece is mapped to its integer ID from the model vocabulary.",
+      "The model scores every candidate next token; softmax turns scores into probabilities, and decoding picks one.",
+      "The picked token is appended to the sequence and fed right back in for the next step."
     ]
   },
   {
@@ -739,26 +745,26 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "Complete “I drink hot …” using ten example endings, seven tea and three coffee."
+    "text": "Prompt — Complete “I drink hot …” using ten example endings, seven tea and three coffee."
   },
   {
     "type": "p",
-    "text": "A simple count model gives tea a 70% chance and coffee a 30% chance. Tea is more likely. The speaker may still prefer coffee."
+    "text": "Output — A simple count model gives tea a 70% chance and coffee a 30% chance. Tea is more likely. The speaker may still prefer coffee."
   },
   {
     "type": "bars",
     "title": "Next word out of ten examples",
     "items": [
       {
-        "label": "Tea · 7",
+        "label": "Tea · 7 (70%)",
         "pct": 100.0
       },
       {
-        "label": "Coffee · 3",
+        "label": "Coffee · 3 (30%)",
         "pct": 42.9
       }
     ],
-    "caption": "Seven of ten examples end in tea. Change the counts below."
+    "caption": "Seven of ten examples end in tea. Repeated sampling can still pick coffee about 3 in 10 times."
   },
   {
     "type": "h2",
@@ -786,12 +792,43 @@ export const genaiLifecycleGuideModule: Module = {
     "text": "It changes how strongly the model favours high-scoring options. At a lower temperature the favourite tends to dominate. At a higher one the alternatives get more chances. If all available information is wrong, changing the temperature cannot supply the missing fact."
   },
   {
+    "type": "table",
+    "headers": [
+      "Temperature",
+      "Behavior",
+      "Best used for"
+    ],
+    "rows": [
+      [
+        "0.0 (greedy)",
+        "Always picks the top-scoring token",
+        "Code, JSON extraction, classification"
+      ],
+      [
+        "0.2 – 0.4",
+        "Focused with slight flexibility",
+        "RAG answers, technical summaries"
+      ],
+      [
+        "0.7 – 0.9",
+        "Balanced variety and coherence",
+        "Chat, drafting emails, explanations"
+      ],
+      [
+        "1.2+",
+        "Flatter distribution, surprising choices",
+        "Brainstorming (higher risk of nonsense)"
+      ]
+    ]
+  },
+  {
     "type": "h2",
     "text": "Three more examples",
     "id": "p4-s3"
   },
   {
     "type": "list",
+    "variant": "cards",
     "ordered": false,
     "items": [
       "Counts → “read books” occurs twice and “read poems” once. Given read, a count model gives books 2/3 and poems 1/3.",
@@ -844,8 +881,14 @@ export const genaiLifecycleGuideModule: Module = {
     "id": "p4-s5"
   },
   {
-    "type": "p",
-    "text": "It always searches the web The most likely continuation can be false Greedy decoding retrains it"
+    "type": "details",
+    "summary": "Quick check: Why can even greedy decoding (temperature = 0) produce a wrong answer?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "The most likely continuation can still be false. Greedy decoding never searches the web and never retrains the model — it simply chooses whichever token has the highest predicted probability."
+      }
+    ]
   },
   {
     "type": "h2",
@@ -889,8 +932,14 @@ export const genaiLifecycleGuideModule: Module = {
         ]
       },
       {
-        "type": "p",
-        "text": "Add “read comics” twice. Predict the probabilities before running the cell. Check your reasoningBooks and comics each get 2/5. Poems gets 1/5. This bigram model only uses one previous word, so it cannot distinguish “children read” from “adults read”."
+        "type": "details",
+        "summary": "Quick recap — Add “read comics” twice. Predict the probabilities before running the cell.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Books and comics each get 2/5. Poems gets 1/5. This bigram model only uses one previous word, so it cannot distinguish “children read” from “adults read”."
+          }
+        ]
       }
     ]
   }
