@@ -154,7 +154,15 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "Generative AI is a type of artificial intelligence that learns patterns from existing data and uses those patterns to generate new content."
+    "text": "Generative AI is a type of artificial intelligence that learns patterns from existing data and uses those patterns to create brand-new content — instead of only picking a label or score."
+  },
+  {
+    "type": "p",
+    "text": "Think of it like a chef who has tasted thousands of recipes. Instead of just naming a dish, they can invent a new one from whatever ingredients (your prompt) you hand them — writing an email, drafting Python code, or sketching a new image."
+  },
+  {
+    "type": "p",
+    "text": "Because it builds each output from learned probabilities step by step, the result feels natural and creative — though it is not guaranteed to be factually right, so important claims still need checking."
   },
   {
     "type": "p",
