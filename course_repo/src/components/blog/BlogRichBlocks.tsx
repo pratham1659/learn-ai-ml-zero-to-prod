@@ -10,7 +10,7 @@ const LAYER_STYLES = [
   { key: 'llm', badge: 'Core Example', short: 'LLM' },
 ] as const;
 
-const CARD_TONES = ['coral', 'teal', 'amber'] as const;
+const CARD_TONES = ['coral', 'teal', 'amber', 'lavender'] as const;
 
 function renderInlineCode(text: string): ReactNode {
   const jsonRe = /(\{"[^"]+":[^}]+\})/g;
@@ -46,6 +46,130 @@ function renderListItemContent(text: string) {
       <span className="blog-rich__item-desc">{renderInlineCode(split.rest)}</span>
     </>
   );
+}
+
+function isGlossaryParagraph(block: BlogRichBlock): { term: string; def: string } | null {
+  if (block.type !== 'p') return null;
+  const text = block.text.trim();
+  const sep = ' — ';
+  const idx = text.indexOf(sep);
+  if (idx <= 1 || idx > 28) return null;
+  const term = text.slice(0, idx).trim();
+  const def = text.slice(idx + sep.length).trim();
+  if (!def || /^demo challenge$/i.test(term)) return null;
+  if (!/^[A-Z][A-Za-z0-9\s\-()]+$/.test(term)) return null;
+  return { term, def };
+}
+
+function renderRichParagraph(text: string, key: number) {
+  const demoMatch = text.match(/^Demo challenge\s+—\s+(.+)$/s);
+  if (demoMatch) {
+    return (
+      <div key={key} className="blog-rich__callout tone-amber">
+        <span className="blog-rich__tag tone-amber">Demo challenge</span>
+        <p className="blog-rich__callout-text">{renderInlineCode(demoMatch[1])}</p>
+      </div>
+    );
+  }
+
+  const phaseMatch = text.match(/^(Phases?\s+[\d,\sand]+)\s+·\s+([^.]+)\.\s+(.+)$/s);
+  if (phaseMatch) {
+    return (
+      <div key={key} className="blog-rich__phase-card">
+        <div className="blog-rich__phase-head">
+          <span className="blog-rich__phase-pill">{phaseMatch[1]}</span>
+          <strong className="blog-rich__phase-title">{phaseMatch[2]}</strong>
+        </div>
+        <p className="blog-rich__phase-body">{renderInlineCode(phaseMatch[3])}</p>
+      </div>
+    );
+  }
+
+  const lead = splitLeadItem(text);
+  if (lead && /^(Note|Tip|Warning|Important|Key idea|Remember|Intent)$/i.test(lead.lead)) {
+    const tone = /^warning$/i.test(lead.lead) ? 'coral' : 'teal';
+    return (
+      <div key={key} className={`blog-rich__callout tone-${tone}`}>
+        <span className={`blog-rich__tag tone-${tone}`}>{lead.lead}</span>
+        <p className="blog-rich__callout-text">{renderInlineCode(lead.rest)}</p>
+      </div>
+    );
+  }
+
+  return (
+    <p key={key} className="blog-rich__p">
+      {renderInlineCode(text)}
+    </p>
+  );
+}
+
+function parseH2Meta(text: string): { kind: 'default' | 'qc' | 'examples' | 'interview' | 'deep' | 'project' | 'numbered'; badge?: string; title: string } {
+  const t = text.trim();
+  if (/^quick check$/i.test(t)) return { kind: 'qc', badge: 'Quick check', title: 'Test Your Understanding' };
+  if (/^three more examples$/i.test(t)) return { kind: 'examples', badge: 'Examples', title: t };
+  if (/^interview q&a$/i.test(t)) return { kind: 'interview', badge: 'Interview Prep', title: t };
+  if (/^go deeper$/i.test(t)) return { kind: 'deep', badge: 'Deep Dive', title: t };
+
+  const projMatch = t.match(/^(\d+)\.\s+(.+)$/);
+  if (projMatch) {
+    const num = projMatch[1].padStart(2, '0');
+    return { kind: 'project', badge: `Project ${num}`, title: projMatch[2] };
+  }
+
+  const secMatch = t.match(/^(\d+\.\d+)\s+(.+)$/);
+  if (secMatch) {
+    return { kind: 'numbered', badge: secMatch[1], title: secMatch[2] };
+  }
+
+  return { kind: 'default', title: t };
+}
+
+function parseH3Meta(text: string): { kind: 'default' | 'example' | 'step' | 'interview' | 'numbered'; badge?: string; tone?: 'coral' | 'teal' | 'amber' | 'lavender'; title: string } {
+  const t = text.trim();
+  const exMatch = t.match(/^Example\s+(\d+)\s+—\s+(.+)$/i);
+  if (exMatch) {
+    const n = Number(exMatch[1]) || 1;
+    return { kind: 'example', badge: `Example ${exMatch[1]}`, tone: CARD_TONES[(n - 1) % CARD_TONES.length], title: exMatch[2] };
+  }
+
+  const stepMatch = t.match(/^Step\s+(\d+)\s+—\s+(.+)$/i);
+  if (stepMatch) {
+    return { kind: 'step', badge: `Step ${stepMatch[1]}`, tone: 'teal', title: stepMatch[2] };
+  }
+
+  const intMatch = t.match(/^Interview question\s+—\s+(.+)$/i);
+  if (intMatch) {
+    return { kind: 'interview', badge: 'Interview Q', tone: 'coral', title: intMatch[1] };
+  }
+
+  const numMatch = t.match(/^(\d+\.\d+)\s+(.+)$/);
+  if (numMatch) {
+    return { kind: 'numbered', badge: numMatch[1], tone: 'lavender', title: numMatch[2] };
+  }
+
+  return { kind: 'default', title: t };
+}
+
+type DetailsKind = 'default' | 'qc' | 'deep' | 'lab' | 'output' | 'tryit' | 'interview' | 'reasoning' | 'qa';
+
+function parseDetailsMeta(summary: string): { kind: DetailsKind; badge?: string; title: string; hint?: string } {
+  const s = summary.trim();
+  const qc = s.match(/^quick check\s*:?\s*(.*)$/i);
+  if (qc) return { kind: 'qc', badge: 'Quick check', title: qc[1].trim() || s, hint: 'Reveal answer' };
+  if (/^how it works,\s*step by step$/i.test(s)) return { kind: 'deep', badge: 'Deep dive', title: s, hint: 'Expand' };
+  if (/^python lab with output$/i.test(s)) return { kind: 'lab', badge: 'Python lab', title: s, hint: 'Open lab' };
+  if (/^show output$/i.test(s)) return { kind: 'output', badge: 'Output', title: 'Show output' };
+  if (/^show the reasoning$/i.test(s)) return { kind: 'reasoning', badge: 'Reasoning', title: s };
+
+  const prac = s.match(/^Practical question\s+·\s+(.+)$/i);
+  if (prac) return { kind: 'tryit', badge: 'Try it', title: prac[1], hint: 'Reveal note' };
+
+  const intC = s.match(/^Interview challenge\s+—\s+(.+)$/i);
+  if (intC) return { kind: 'interview', badge: 'Interview', title: intC[1], hint: 'Reveal answer' };
+
+  if (s.endsWith('?')) return { kind: 'qa', badge: 'Q', title: s, hint: 'Answer' };
+
+  return { kind: 'default', title: s };
 }
 
 function TreeBranch({ node }: { node: BlogTreeNode }) {
@@ -149,6 +273,36 @@ function NestedHierarchyIllustration({ root, caption }: { root: BlogTreeNode; ca
   );
 }
 
+function BranchFanIllustration({ root, caption }: { root: BlogTreeNode; caption?: string }) {
+  const branches = root.children ?? [];
+  return (
+    <figure className="blog-rich__figure blog-branches-wrap">
+      <div className="blog-branches__root">
+        <span className="blog-branches__root-tag">Start</span>
+        <strong>{root.title}</strong>
+        {root.note && <span>{root.note}</span>}
+      </div>
+      <div className="blog-branches__stem" aria-hidden="true" />
+      <div className="blog-branches__grid">
+        {branches.map((branch, idx) => {
+          const tone = CARD_TONES[idx % CARD_TONES.length];
+          const [label, role] = branch.title.split(' · ');
+          return (
+            <div key={`${branch.title}-${idx}`} className={`blog-branches__card tone-${tone}`}>
+              <div className="blog-branches__card-head">
+                <span className={`blog-rich__tag tone-${tone}`}>{role ?? `Branch ${idx + 1}`}</span>
+                <strong>{label}</strong>
+              </div>
+              {branch.note && <p>{branch.note}</p>}
+            </div>
+          );
+        })}
+      </div>
+      {caption && <figcaption className="blog-rich__figcap">{caption}</figcaption>}
+    </figure>
+  );
+}
+
 function RichCode({ code, label }: { code: string; label?: string }) {
   const tokens = useMemo(() => tokenizePython(code), [code]);
   return (
@@ -175,176 +329,233 @@ function RichCode({ code, label }: { code: string; label?: string }) {
   );
 }
 
-function parseQuickCheckSummary(summary: string): string | null {
-  const match = summary.match(/^quick check\s*:?\s*(.*)$/i);
-  if (!match) return null;
-  return match[1].trim() || summary;
-}
-
 export function BlogRichBlocks({ blocks }: { blocks: BlogRichBlock[] }) {
-  return (
-    <div className="blog-rich">
-      {blocks.map((block, idx) => {
-        switch (block.type) {
-          case 'h2': {
-            const isQuickCheck = /^quick check$/i.test(block.text.trim());
-            return (
-              <h2
-                key={idx}
-                id={block.id}
-                className={`blog-rich__h2 ${isQuickCheck ? 'is-quick-check-h2' : ''}`}
-              >
-                {isQuickCheck && <span className="blog-qc-badge">Quick check</span>}
-                {isQuickCheck ? 'Test Your Understanding' : block.text}
-              </h2>
-            );
-          }
-          case 'h3':
-            return (
-              <h3 key={idx} className="blog-rich__h3">
-                {block.text}
-              </h3>
-            );
-          case 'p':
-            return (
-              <p key={idx} className="blog-rich__p">
-                {renderInlineCode(block.text)}
-              </p>
-            );
-          case 'list':
-            if (block.variant === 'cards') {
-              return (
-                <ul key={idx} className="blog-rich__cards">
-                  {block.items.map((it, i) => {
-                    const split = splitLeadItem(it);
-                    const tone = CARD_TONES[i % CARD_TONES.length];
-                    return (
-                      <li key={i} className={`blog-rich__card tone-${tone}`}>
-                        <span className="blog-rich__card-num" aria-hidden="true">
-                          0{i + 1}
-                        </span>
-                        <div className="blog-rich__card-body">
-                          {split ? (
-                            <>
-                              <strong className="blog-rich__card-title">{split.lead}</strong>
-                              <p className="blog-rich__card-desc">{renderInlineCode(split.rest)}</p>
-                            </>
-                          ) : (
-                            <p className="blog-rich__card-desc">{renderInlineCode(it)}</p>
-                          )}
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              );
-            }
-            return block.ordered ? (
-              <ol key={idx} className="blog-rich__list is-ordered">
-                {block.items.map((it, i) => (
-                  <li key={i}>{renderListItemContent(it)}</li>
-                ))}
-              </ol>
-            ) : (
-              <ul key={idx} className="blog-rich__list">
-                {block.items.map((it, i) => (
-                  <li key={i}>{renderListItemContent(it)}</li>
-                ))}
-              </ul>
-            );
-          case 'flow':
-            return (
-              <div key={idx} className="blog-rich__flow" role="img" aria-label={block.steps.join(' to ')}>
-                {block.steps.map((step, i) => (
-                  <Fragment key={i}>
-                    <span className="blog-rich__flow-step">{step}</span>
-                    {i < block.steps.length - 1 && <span className="blog-rich__flow-arrow" aria-hidden="true">→</span>}
-                  </Fragment>
-                ))}
+  const elements: ReactNode[] = [];
+
+  for (let idx = 0; idx < blocks.length; idx++) {
+    const block = blocks[idx];
+
+    // Group 3+ consecutive "Term — Definition" paragraphs into a crisp 2-column Glossary grid
+    const maybeGlossary = isGlossaryParagraph(block);
+    if (maybeGlossary) {
+      const items = [maybeGlossary];
+      let j = idx + 1;
+      while (j < blocks.length) {
+        const nextG = isGlossaryParagraph(blocks[j]);
+        if (!nextG) break;
+        items.push(nextG);
+        j++;
+      }
+      if (items.length >= 3) {
+        elements.push(
+          <dl key={`glossary-${idx}`} className="blog-glossary">
+            {items.map((it, gIdx) => (
+              <div key={gIdx} className={`blog-glossary__item tone-${CARD_TONES[gIdx % CARD_TONES.length]}`}>
+                <dt className="blog-glossary__term">{it.term}</dt>
+                <dd className="blog-glossary__def">{it.def}</dd>
               </div>
-            );
-          case 'bars':
-            return (
-              <figure key={idx} className="blog-rich__figure">
-                <div className="blog-rich__fig-title">{block.title}</div>
-                <div className="blog-rich__bars">
-                  {block.items.map((it, i) => (
-                    <div key={i} className="blog-rich__bar-row">
-                      <span className="blog-rich__bar-lbl">{it.label}</span>
-                      <div className="blog-rich__bar-track">
-                        <div className="blog-rich__bar-fill" style={{ width: `${Math.max(0, Math.min(100, it.pct))}%` }} />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                {block.caption && <figcaption className="blog-rich__figcap">{block.caption}</figcaption>}
-              </figure>
-            );
-          case 'tree':
-            if (block.variant === 'nested') {
-              return <NestedHierarchyIllustration key={idx} root={block.root} caption={block.caption} />;
-            }
-            return (
-              <figure key={idx} className="blog-rich__figure">
-                <ul className="blog-tree__list is-root">
-                  <TreeBranch node={block.root} />
-                </ul>
-                {block.caption && <figcaption className="blog-rich__figcap">{block.caption}</figcaption>}
-              </figure>
-            );
-          case 'code':
-            return <RichCode key={idx} code={block.code} label={block.label} />;
-          case 'table':
-            return (
-              <div key={idx} className="compare-table-wrap blog-table-wrap">
-                <table className="compare-table">
-                  <thead>
-                    <tr>
-                      {block.headers.map((h, i) => (
-                        <th key={i}>{h}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {block.rows.map((row, rIdx) => (
-                      <tr key={rIdx}>
-                        {row.map((cell, cIdx) => (
-                          <td key={cIdx}>{cell}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            );
-          case 'details': {
-            const qcQuestion = parseQuickCheckSummary(block.summary);
-            return (
-              <details
-                key={idx}
-                className={`blog-rich__details ${qcQuestion ? 'is-quick-check' : ''}`}
-              >
-                <summary className="blog-rich__summary">
-                  {qcQuestion ? (
-                    <span className="blog-qc-summary">
-                      <span className="blog-qc-badge">Quick check</span>
-                      <span className="blog-qc-question">{qcQuestion}</span>
-                      <span className="blog-qc-hint">Reveal answer</span>
+            ))}
+          </dl>
+        );
+        idx = j - 1;
+        continue;
+      }
+    }
+
+    switch (block.type) {
+      case 'h2': {
+        const meta = parseH2Meta(block.text);
+        elements.push(
+          <h2 key={idx} id={block.id} className={`blog-rich__h2 kind-${meta.kind}`}>
+            {meta.badge && <span className={`blog-rich__badge kind-${meta.kind}`}>{meta.badge}</span>}
+            <span>{meta.title}</span>
+          </h2>
+        );
+        break;
+      }
+      case 'h3': {
+        const meta = parseH3Meta(block.text);
+        elements.push(
+          <h3 key={idx} className={`blog-rich__h3 kind-${meta.kind}`}>
+            {meta.badge && (
+              <span className={`blog-rich__tag tone-${meta.tone ?? 'teal'}`}>{meta.badge}</span>
+            )}
+            <span>{meta.title}</span>
+          </h3>
+        );
+        break;
+      }
+      case 'p':
+        elements.push(renderRichParagraph(block.text, idx));
+        break;
+      case 'list':
+        if (block.variant === 'cards') {
+          elements.push(
+            <ul key={idx} className="blog-rich__cards">
+              {block.items.map((it, i) => {
+                const split = splitLeadItem(it);
+                const tone = CARD_TONES[i % CARD_TONES.length];
+                return (
+                  <li key={i} className={`blog-rich__card tone-${tone}`}>
+                    <span className="blog-rich__card-num" aria-hidden="true">
+                      0{i + 1}
                     </span>
-                  ) : (
-                    block.summary
-                  )}
-                </summary>
-                <div className="blog-rich__details-body">
-                  <BlogRichBlocks blocks={block.blocks} />
-                </div>
-              </details>
-            );
-          }
-          default:
-            return null;
+                    <div className="blog-rich__card-body">
+                      {split ? (
+                        <>
+                          <strong className="blog-rich__card-title">{split.lead}</strong>
+                          <p className="blog-rich__card-desc">{renderInlineCode(split.rest)}</p>
+                        </>
+                      ) : (
+                        <p className="blog-rich__card-desc">{renderInlineCode(it)}</p>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          );
+          break;
         }
-      })}
-    </div>
-  );
+        elements.push(
+          block.ordered ? (
+            <ol key={idx} className="blog-rich__list is-ordered">
+              {block.items.map((it, i) => (
+                <li key={i}>{renderListItemContent(it)}</li>
+              ))}
+            </ol>
+          ) : (
+            <ul key={idx} className="blog-rich__list">
+              {block.items.map((it, i) => (
+                <li key={i}>{renderListItemContent(it)}</li>
+              ))}
+            </ul>
+          )
+        );
+        break;
+      case 'flow':
+        elements.push(
+          <div key={idx} className="blog-rich__flow" role="img" aria-label={block.steps.join(' to ')}>
+            {block.steps.map((step, i) => {
+              const tone = CARD_TONES[i % CARD_TONES.length];
+              return (
+                <Fragment key={i}>
+                  <span className={`blog-rich__flow-step tone-${tone}`}>
+                    <span className="blog-rich__flow-num" aria-hidden="true">{i + 1}</span>
+                    {step}
+                  </span>
+                  {i < block.steps.length - 1 && (
+                    <span className="blog-rich__flow-arrow" aria-hidden="true">→</span>
+                  )}
+                </Fragment>
+              );
+            })}
+          </div>
+        );
+        break;
+      case 'bars':
+        elements.push(
+          <figure key={idx} className="blog-rich__figure blog-rich__bars-card">
+            <div className="blog-rich__fig-head">
+              <span className="blog-rich__tag tone-teal">Visual comparison</span>
+              <div className="blog-rich__fig-title">{block.title}</div>
+            </div>
+            <div className="blog-rich__bars">
+              {block.items.map((it, i) => {
+                const tone = CARD_TONES[i % CARD_TONES.length];
+                return (
+                  <div key={i} className="blog-rich__bar-row">
+                    <div className="blog-rich__bar-meta">
+                      <span className="blog-rich__bar-lbl">{it.label}</span>
+                      <span className="blog-rich__bar-pct">{Math.round(it.pct)}%</span>
+                    </div>
+                    <div className="blog-rich__bar-track">
+                      <div
+                        className={`blog-rich__bar-fill tone-${tone}`}
+                        style={{ width: `${Math.max(0, Math.min(100, it.pct))}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            {block.caption && <figcaption className="blog-rich__figcap">{block.caption}</figcaption>}
+          </figure>
+        );
+        break;
+      case 'tree':
+        if (block.variant === 'nested') {
+          elements.push(<NestedHierarchyIllustration key={idx} root={block.root} caption={block.caption} />);
+          break;
+        }
+        if (block.variant === 'branches') {
+          elements.push(<BranchFanIllustration key={idx} root={block.root} caption={block.caption} />);
+          break;
+        }
+        elements.push(
+          <figure key={idx} className="blog-rich__figure blog-nested-wrap">
+            <ul className="blog-tree__list is-root">
+              <TreeBranch node={block.root} />
+            </ul>
+            {block.caption && <figcaption className="blog-rich__figcap">{block.caption}</figcaption>}
+          </figure>
+        );
+        break;
+      case 'code':
+        elements.push(<RichCode key={idx} code={block.code} label={block.label} />);
+        break;
+      case 'table':
+        elements.push(
+          <div key={idx} className="compare-table-wrap blog-table-wrap">
+            <table className="compare-table">
+              <thead>
+                <tr>
+                  {block.headers.map((h, i) => (
+                    <th key={i}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row, rIdx) => (
+                  <tr key={rIdx}>
+                    {row.map((cell, cIdx) => (
+                      <td key={cIdx}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+        break;
+      case 'details': {
+        const meta = parseDetailsMeta(block.summary);
+        elements.push(
+          <details key={idx} className={`blog-rich__details kind-${meta.kind}`}>
+            <summary className="blog-rich__summary">
+              {meta.kind !== 'default' ? (
+                <span className="blog-acc-summary">
+                  {meta.badge && (
+                    <span className={`blog-rich__badge kind-${meta.kind}`}>{meta.badge}</span>
+                  )}
+                  <span className="blog-acc-title">{meta.title}</span>
+                  {meta.hint && <span className="blog-acc-hint">{meta.hint}</span>}
+                </span>
+              ) : (
+                block.summary
+              )}
+            </summary>
+            <div className="blog-rich__details-body">
+              <BlogRichBlocks blocks={block.blocks} />
+            </div>
+          </details>
+        );
+        break;
+      }
+      default:
+        break;
+    }
+  }
+
+  return <div className="blog-rich">{elements}</div>;
 }

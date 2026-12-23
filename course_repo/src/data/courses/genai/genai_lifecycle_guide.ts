@@ -53,6 +53,7 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "tree",
+    "variant": "nested",
     "root": {
       "title": "Artificial intelligence (AI)",
       "note": "The broad field of building intelligent systems",
@@ -441,6 +442,7 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "tree",
+    "variant": "branches",
     "root": {
       "title": "Reader’s question",
       "highlight": true,

@@ -132,7 +132,7 @@ export type BlogRichBlock =
   | { type: 'list'; ordered?: boolean; variant?: 'cards'; items: string[] }
   | { type: 'flow'; steps: string[] }
   | { type: 'bars'; title: string; items: BlogBarItem[]; caption?: string }
-  | { type: 'tree'; root: BlogTreeNode; variant?: 'nested'; caption?: string }
+  | { type: 'tree'; root: BlogTreeNode; variant?: 'nested' | 'branches'; caption?: string }
   | { type: 'code'; code: string; label?: string }
   | { type: 'details'; summary: string; blocks: BlogRichBlock[] }
   | { type: 'table'; headers: string[]; rows: string[][] };
