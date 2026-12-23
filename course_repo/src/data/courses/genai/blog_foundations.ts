@@ -142,18 +142,10 @@ export const genaiBlogFoundations: Module = {
       {
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
-        readTime: '5 min read',
+        readTime: '4 min read',
         leadParagraphs: [
-          'Every machine learning system broadly falls into one of two families based on what it learns from data: discriminative models and generative models. Understanding the difference tells you which tool fits a task—and when a fast classifier beats a large language model.',
-          'Discriminative AI learns the decision boundary that separates existing labels or predicts a continuous number from an input. Mathematically, it models the conditional probability P(y | x): given input features x (an email, a server log, or flat details), what is the probability of label or target y? Because it only focuses on separating answers, discriminative models are typically smaller, faster, cheaper, and easier to evaluate with exact metrics like precision, recall, F1, or RMSE.',
-          'Generative AI learns the underlying patterns and structure of the data itself so it can produce brand-new content conditioned on a prompt or context. Instead of choosing only from a fixed list of classes, it models either the joint distribution P(x, y) or the conditional sequence probability P(x | y)—such as predicting the next token, pixel, or audio frame one step at a time. That makes it ideal for open-ended drafting, summarization, code generation, and extracting structured JSON from messy text.',
-          'In production engineering, the two often work together inside the same pipeline: a discriminative model quickly scores, filters, or routes traffic (spam detection, priority triage, toxicity checks), and a generative model drafts the response, explanation, or summary only when rich new output is needed.',
+          'Discriminative models learn to distinguish classes or predict target values from inputs, such as deciding whether an email is spam.',
         ],
-        callout: {
-          kind: 'note',
-          title: 'Rule of thumb: when to choose which',
-          body: 'If your output is a fixed label, probability, or numeric prediction and you have labeled training data, start with a discriminative model—it is faster and cheaper. If you need new text, code, summaries, or zero-shot flexibility across many formats, reach for a generative model.',
-        },
         table: {
           headers: ['Aspect', 'Generative', 'Discriminative'],
           rows: [
