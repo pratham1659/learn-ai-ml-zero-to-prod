@@ -8900,7 +8900,7 @@ ol {
 
 .blog-layout {
   display: grid;
-  grid-template-columns: minmax(0, 74ch) 210px;
+  grid-template-columns: minmax(0, 80ch) 210px;
   gap: calc(36px + 1cm);
   align-items: start;
   justify-content: space-between;
@@ -8908,6 +8908,17 @@ ol {
 
 .blog-article {
   min-width: 0;
+  background: var(--face);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 32px 38px;
+  box-shadow: 0 1px 0 rgba(31, 29, 26, 0.04), 0 12px 32px -22px rgba(31, 29, 26, 0.22);
+}
+
+:root[data-theme='dark'] .blog-article {
+  background: var(--ui-face);
+  border-color: var(--line);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 14px 36px -24px rgba(0, 0, 0, 0.65);
 }
 
 .blog-header {
@@ -9652,6 +9663,10 @@ ol {
 }
 
 @media (max-width: 640px) {
+  .blog-article {
+    padding: 22px 18px;
+    border-radius: 12px;
+  }
   .blog-sliders-grid {
     grid-template-columns: 1fr;
   }
