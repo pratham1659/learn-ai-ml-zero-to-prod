@@ -36,7 +36,9 @@ const walkthroughOverview: Module = {
 
 const tokensTempLesson = pickGuideLesson('genai-guide-tokens-temp');
 const foundationLessons: Lesson[] = (() => {
-  const base = [...genaiBlogFoundations.lessons];
+  const base = genaiBlogFoundations.lessons.filter(
+    (l) => l.id !== 'genai-blog-what-is-genai'
+  );
   if (!tokensTempLesson) return base;
   const autoIdx = base.findIndex((l) => l.id === 'genai-blog-autoregressive');
   const renamed: Lesson = {
