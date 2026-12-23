@@ -71,11 +71,64 @@ export const genaiBlogFoundations: Module = {
             { id: 'out', label: 'New output', sublabel: 'SQL / text / code', detail: 'Useful draft output—still requires verification when facts matter.', tone: 'lavender' },
           ],
         },
-        crossLink: {
-          label: 'Next-Token Prediction Diagram',
-          description: 'Step through how an LLM predicts one token at a time from a prompt.',
-          lessonId: 'genai-m1-l1-next-token',
-        },
+        richBlocks: [
+          { type: 'h2', text: 'How AI, ML, Deep Learning & GenAI Connect', id: 'genai-hierarchy' },
+          {
+            type: 'tree',
+            root: {
+              title: 'Artificial intelligence (AI)',
+              note: 'The broad field of building intelligent systems',
+              highlight: true,
+              children: [
+                { title: 'Rule-based reasoning', note: 'Apply rules written by people' },
+                {
+                  title: 'Machine learning (ML)',
+                  note: 'Learn patterns from examples',
+                  highlight: true,
+                  children: [
+                    { title: 'Classical ML', note: 'A decision tree predicts a price range' },
+                    {
+                      title: 'Deep learning (DL)',
+                      note: 'Learn using many layers of calculations',
+                      highlight: true,
+                      children: [
+                        { title: 'Classification', note: 'Give a photo the label “cat”' },
+                        {
+                          title: 'Modern generative AI',
+                          note: 'Create content from learned patterns',
+                          highlight: true,
+                          children: [
+                            { title: 'Generative language models', note: 'Write “A cat sleeps on a blue chair”', highlight: true },
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+            caption: 'A model can belong to more than one box at once — modern generative language models sit inside AI, ML, and deep learning simultaneously.',
+          },
+          { type: 'h3', text: 'Three Everyday Examples of Generated Output' },
+          {
+            type: 'list',
+            items: [
+              'Text generation — turning a brief request into a clear email, explanation, or summary.',
+              'Code generation — producing a working Python helper from plain English instructions.',
+              'Structured data — extracting raw text into clean JSON such as {"name":"Asha", "city":"Pune"}.',
+            ],
+          },
+          {
+            type: 'details',
+            summary: 'Quick check: classifying an image vs generating a new image',
+            blocks: [
+              {
+                type: 'p',
+                text: 'Both tasks can use deep learning, yet only image creation is generative AI: classifying picks a fixed label and score, while generating produces brand-new pixels conditioned on your prompt.',
+              },
+            ],
+          },
+        ],
       }
     ),
     makeBlogLesson(

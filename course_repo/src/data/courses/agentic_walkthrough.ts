@@ -1,32 +1,32 @@
 import type { Module } from '../../types/course';
 
 export const agentPracticalWalkthroughModule: Module = {
-  id: "agent-practical-walkthrough",
+  id: 'agent-practical-walkthrough',
   order: 12,
-  title: "AI Agents & Tools Walkthrough",
-  shortTitle: "Agent Walkthrough",
-  description: "Understand AI agents through trip planning, inspect how tool calls work safely in Python, and see where LangChain, LangGraph, and MCP fit together.",
-  tone: "sky",
+  title: 'AI Agents & Tools Walkthrough',
+  shortTitle: 'Agent Walkthrough',
+  description: 'Understand AI agents through trip planning, inspect how tool calls work safely in Python, and see where LangChain, LangGraph, and MCP fit together.',
+  tone: 'sky',
   lessons: [
     {
-      id: "agent-trip-tools-mcp",
-      moduleId: "agent-practical-walkthrough",
+      id: 'agent-trip-tools-mcp',
+      moduleId: 'agent-practical-walkthrough',
       order: 1,
       title: "What is an AI agent?",
-      shortTitle: "Agents, Tools & MCP",
-      duration: "4 min read",
+      shortTitle: 'Agents, Tools & MCP',
+      duration: '4 min read',
       tagline: "Planning a trip, safe Python tool execution, and where LangChain, LangGraph, and MCP fit.",
-      analogy: { title: "Agent Walkthrough", body: "Planning a trip, safe Python tool execution, and where LangChain, LangGraph, and MCP fit." },
+      analogy: { title: 'Agent Walkthrough', body: "Planning a trip, safe Python tool execution, and where LangChain, LangGraph, and MCP fit." },
       keyTakeaways: [],
       nodes: [],
       edges: [],
       steps: [],
       code: { filename: 'example.py', snippet: '' },
-      quiz: { question: "Review check for Agents, Tools & MCP", options: ['Read complete'], correctIndex: 0, explanation: "Planning a trip, safe Python tool execution, and where LangChain, LangGraph, and MCP fit." },
+      quiz: { question: 'Review check for Agents, Tools & MCP', options: ['Read complete'], correctIndex: 0, explanation: "Planning a trip, safe Python tool execution, and where LangChain, LangGraph, and MCP fit." },
       blogDoc: {
-        sectionLabel: "Agent Walkthrough",
-        difficulty: "Intermediate",
-        readTime: "4 min read",
+        sectionLabel: 'Agent Walkthrough',
+        difficulty: 'Intermediate',
+        readTime: '4 min read',
         leadParagraphs: [],
         richBlocks: [
   {
@@ -169,13 +169,25 @@ export const agentPracticalWalkthroughModule: Module = {
     "summary": "Python lab with output",
     "blocks": [
       {
+        "type": "code",
+        "code": "from datetime import date, timedelta\ndef due_date(start, days):\n    if type(days) is not int or not 1 <= days <= 60:\n        raise ValueError(\"Days must be 1 to 60\")\n    return str(date.fromisoformat(start) + timedelta(days=days))\n\ntools = {\"due_date\": due_date}\nproposal = {\"name\":\"due_date\",\"args\":{\"start\":\"2026-06-10\",\"days\":14}}\nif proposal[\"name\"] in tools:\n    print(tools[proposal[\"name\"]](**proposal[\"args\"]))"
+      },
+      {
         "type": "p",
-        "text": "from datetime import date, timedelta def due_date(start, days): if type(days) is not int or not 1 <= days <= 60: raise ValueError(\"Days must be 1 to 60\") return str(date.fromisoformat(start) + timedelta(days=days)) tools = {\"due_date\": due_date} proposal = {\"name\":\"due_date\",\"args\":{\"start\":\"2026-06-10\",\"days\":14}} if proposal[\"name\"] in tools: print(tools[proposal[\"name\"]](**proposal[\"args\"]))Output2026-06-24 Change the start to 2026-12-25. What does the model need to know to calculate the date reliably?Check your reasoningThe tool returns 2027-01-08. The application must establish the policy first, including whether holidays or the first day count."
+        "text": "Output"
+      },
+      {
+        "type": "code",
+        "code": "2026-06-24"
+      },
+      {
+        "type": "p",
+        "text": "Change the start to 2026-12-25. What does the model need to know to calculate the date reliably? Check your reasoningThe tool returns 2027-01-08. The application must establish the policy first, including whether holidays or the first day count."
       }
     ]
   }
 ],
       },
-    }
+    },
   ],
 };

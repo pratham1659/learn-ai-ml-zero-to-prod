@@ -169,8 +169,22 @@ export const pePracticalWalkthroughModule: Module = {
     "summary": "Python lab with output",
     "blocks": [
       {
+        "type": "code",
+        "code": "import json\ndef parse_reply(raw, allowed):\n    data = json.loads(raw)\n    if not isinstance(data,dict) or set(data) != {\"answer\",\"source\"}:\n        raise ValueError(\"Unexpected structure\")\n    if not isinstance(data[\"answer\"],str) or not data[\"answer\"].strip():\n        raise ValueError(\"Missing answer\")\n    if data[\"answer\"] == \"unknown\":\n        if data[\"source\"] is not None: raise ValueError(\"Unexpected source\")\n    elif data[\"source\"] not in allowed:\n        raise ValueError(\"Unknown source\")\n    return data\n\n# Simulated response from a model\nprint(parse_reply('{\"answer\":\"Four books\",\"source\":\"R1\"}', [\"R1\"]))"
+      },
+      {
+        "type": "details",
+        "summary": "Show output",
+        "blocks": [
+          {
+            "type": "code",
+            "code": "{'answer': 'Four books', 'source': 'R1'}"
+          }
+        ]
+      },
+      {
         "type": "p",
-        "text": "import json def parse_reply(raw, allowed): data = json.loads(raw) if not isinstance(data,dict) or set(data) != {\"answer\",\"source\"}: raise ValueError(\"Unexpected structure\") if not isinstance(data[\"answer\"],str) or not data[\"answer\"].strip(): raise ValueError(\"Missing answer\") if data[\"answer\"] == \"unknown\": if data[\"source\"] is not None: raise ValueError(\"Unexpected source\") elif data[\"source\"] not in allowed: raise ValueError(\"Unknown source\") return data # Simulated response from a model print(parse_reply('{\"answer\":\"Four books\",\"source\":\"R1\"}', [\"R1\"]))Output{'answer': 'Four books', 'source': 'R1'} Try “Nine books” with R1. Why does the function accept it?Check your reasoningThe function checks the structure and ID only. Compare the number with the source text to catch the error. Try R9 to see a rejected ID."
+        "text": "Try “Nine books” with R1. Why does the function accept it? Check your reasoningThe function checks the structure and ID only. Compare the number with the source text to catch the error. Try R9 to see a rejected ID."
       }
     ]
   }

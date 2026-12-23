@@ -188,8 +188,22 @@ export const ftDecisionMemoryModule: Module = {
     "summary": "Python lab with output",
     "blocks": [
       {
+        "type": "code",
+        "code": "def raw_gb(billions, bits):\n    return billions * bits / 8\nfor bits in [16,8,4]:\n    print(bits, \"bits →\", raw_gb(3,bits), \"decimal GB of weights\")"
+      },
+      {
+        "type": "details",
+        "summary": "Show output",
+        "blocks": [
+          {
+            "type": "code",
+            "code": "16 bits → 6.0 decimal GB of weights\n8 bits → 3.0 decimal GB of weights\n4 bits → 1.5 decimal GB of weights"
+          }
+        ]
+      },
+      {
         "type": "p",
-        "text": "def raw_gb(billions, bits): return billions * bits / 8 for bits in [16,8,4]: print(bits, \"bits →\", raw_gb(3,bits), \"decimal GB of weights\")Output16 bits → 6.0 decimal GB of weights 8 bits → 3.0 decimal GB of weights 4 bits → 1.5 decimal GB of weights Estimate raw weight memory for 7 billion parameters at 4 bits. Would this alone prove the model fits on an 8 GB laptop?Check your reasoning3.5 GB. You also need room for the operating system, runtime, quantisation metadata, working buffers and context cache. Measure actual usage with a small context first."
+        "text": "Estimate raw weight memory for 7 billion parameters at 4 bits. Would this alone prove the model fits on an 8 GB laptop? Check your reasoning3.5 GB. You also need room for the operating system, runtime, quantisation metadata, working buffers and context cache. Measure actual usage with a small context first."
       }
     ]
   }

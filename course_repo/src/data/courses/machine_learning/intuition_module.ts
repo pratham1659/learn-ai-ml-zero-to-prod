@@ -188,8 +188,22 @@ export const ML_INTUITION_MODULE: Module = {
     "summary": "Python lab with output",
     "blocks": [
       {
+        "type": "code",
+        "code": "def estimate(features, weights, bias):\n    assert len(features) == len(weights)\n    return sum(x*w for x,w in zip(features, weights)) + bias\n\nbooks = [[10,2], [5,1], [20,0]]\nfor book in books:\n    print(estimate(book, [2,3], 3), \"minutes\")"
+      },
+      {
+        "type": "details",
+        "summary": "Show output",
+        "blocks": [
+          {
+            "type": "code",
+            "code": "29 minutes\n16 minutes\n43 minutes"
+          }
+        ]
+      },
+      {
         "type": "p",
-        "text": "def estimate(features, weights, bias): assert len(features) == len(weights) return sum(x*w for x,w in zip(features, weights)) + bias books = [[10,2], [5,1], [20,0]] for book in books: print(estimate(book, [2,3], 3), \"minutes\")Output29 minutes 16 minutes 43 minutes Predict the time for 8 pages and 4 diagrams. Then change the diagram weight to 1.Check your reasoningWith bias 3, the first estimate is 16 + 12 + 3 = 31 minutes. The second is 16 + 4 + 3 = 23. The weights here are hand-picked."
+        "text": "Predict the time for 8 pages and 4 diagrams. Then change the diagram weight to 1. Check your reasoningWith bias 3, the first estimate is 16 + 12 + 3 = 31 minutes. The second is 16 + 4 + 3 = 23. The weights here are hand-picked."
       }
     ]
   }
@@ -375,8 +389,22 @@ export const ML_INTUITION_MODULE: Module = {
     "summary": "Python lab with output",
     "blocks": [
       {
+        "type": "code",
+        "code": "x, y, w, rate = 2, 6, 1.0, 0.1\nfor step in range(6):\n    error = w*x - y\n    print(step, \"weight\", round(w,4), \"loss\", round(error**2,6))\n    w -= rate * 2*x*error\nprint(\"Prediction for 4 pages\", round(w*4,2))"
+      },
+      {
+        "type": "details",
+        "summary": "Show output",
+        "blocks": [
+          {
+            "type": "code",
+            "code": "0 weight 1.0 loss 16.0\n1 weight 2.6 loss 0.64\n2 weight 2.92 loss 0.0256\n3 weight 2.984 loss 0.001024\n4 weight 2.9968 loss 4.1e-05\n5 weight 2.9994 loss 2e-06\nPrediction for 4 pages 12.0"
+          }
+        ]
+      },
+      {
         "type": "p",
-        "text": "x, y, w, rate = 2, 6, 1.0, 0.1 for step in range(6): error = w*x - y print(step, \"weight\", round(w,4), \"loss\", round(error**2,6)) w -= rate * 2*x*error print(\"Prediction for 4 pages\", round(w*4,2))Output0 weight 1.0 loss 16.0 1 weight 2.6 loss 0.64 2 weight 2.92 loss 0.0256 3 weight 2.984 loss 0.001024 4 weight 2.9968 loss 4.1e-05 5 weight 2.9994 loss 2e-06 Prediction for 4 pages 12.0 Try rate = 0.3. Does a larger step always save time?Check your reasoningThe weight jumps from 1 to 5.8. At 5.8 the error is 5.6, so the weight becomes −0.92. Loss grows. A smaller rate works here."
+        "text": "Try rate = 0.3. Does a larger step always save time? Check your reasoningThe weight jumps from 1 to 5.8. At 5.8 the error is 5.6, so the weight becomes −0.92. Loss grows. A smaller rate works here."
       }
     ]
   }

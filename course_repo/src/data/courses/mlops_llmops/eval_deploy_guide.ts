@@ -184,8 +184,22 @@ export const mlopsEvalDeployGuideModule: Module = {
     "summary": "Python lab with output",
     "blocks": [
       {
+        "type": "code",
+        "code": "# Expected source, top two retrieved IDs, answer judged correct\nrows = [(\"R1\",[\"R1\",\"R2\"],True), (\"R2\",[\"R3\",\"R2\"],False),\n        (\"R3\",[\"R1\",\"R2\"],False), (None,[],True)]\nknown = [r for r in rows if r[0] is not None]\nfor k in [1,2]:\n    print(\"Hit@\", k, sum(s in ids[:k] for s,ids,_ in known)/len(known))\nprint(\"Answer accuracy\", sum(ok for _,_,ok in rows)/len(rows))"
+      },
+      {
+        "type": "details",
+        "summary": "Show output",
+        "blocks": [
+          {
+            "type": "code",
+            "code": "Hit@ 1 0.3333333333333333\nHit@ 2 0.6666666666666666\nAnswer accuracy 0.5"
+          }
+        ]
+      },
+      {
         "type": "p",
-        "text": "# Expected source, top two retrieved IDs, answer judged correct rows = [(\"R1\",[\"R1\",\"R2\"],True), (\"R2\",[\"R3\",\"R2\"],False), (\"R3\",[\"R1\",\"R2\"],False), (None,[],True)] known = [r for r in rows if r[0] is not None] for k in [1,2]: print(\"Hit@\", k, sum(s in ids[:k] for s,ids,_ in known)/len(known)) print(\"Answer accuracy\", sum(ok for _,_,ok in rows)/len(rows))OutputHit@ 1 0.3333333333333333 Hit@ 2 0.6666666666666666 Answer accuracy 0.5 Explain why Hit@2 is 2/3 but answer accuracy is 1/2.Check your reasoningTwo of three answerable questions retrieve the source. Only the first answer and the correct abstention are marked correct. Finding evidence and using it are separate skills."
+        "text": "Explain why Hit@2 is 2/3 but answer accuracy is 1/2. Check your reasoningTwo of three answerable questions retrieve the source. Only the first answer and the correct abstention are marked correct. Finding evidence and using it are separate skills."
       }
     ]
   }
@@ -367,8 +381,22 @@ export const mlopsEvalDeployGuideModule: Module = {
     "summary": "Python lab with output",
     "blocks": [
       {
+        "type": "code",
+        "code": "# Runnable offline baseline. The generator quotes a matched rule.\nimport re\nrules = {\"R1\": (\"borrow\", \"Members can borrow four books.\"),\n         \"R2\": (\"renew\", \"Renew once unless the book is reserved.\")}\ndef retrieve(question):\n    words = set(re.findall(\"[a-z]+\",question.lower()))\n    return {k:t for k,(tag,t) in rules.items() if tag in words}\ndef quote(question, evidence):\n    if len(evidence) != 1:\n        return {\"answer\":\"unknown\",\"source\":None}\n    key = next(iter(evidence))\n    return {\"answer\":evidence[key],\"source\":key}\ndef ask(question, generate=quote):\n    evidence = retrieve(question)\n    return generate(question,evidence)\nfor q in [\"How many books can I borrow?\", \"Can I renew?\", \"Parking?\",\n          \"How long can I borrow a book?\"]:\n    print(q, ask(q))"
+      },
+      {
+        "type": "details",
+        "summary": "Show output",
+        "blocks": [
+          {
+            "type": "code",
+            "code": "How many books can I borrow? {'answer': 'Members can borrow four books.', 'source': 'R1'}\nCan I renew? {'answer': 'Renew once unless the book is reserved.', 'source': 'R2'}\nParking? {'answer': 'unknown', 'source': None}\nHow long can I borrow a book? {'answer': 'Members can borrow four books.', 'source': 'R1'}"
+          }
+        ]
+      },
+      {
         "type": "p",
-        "text": "# Runnable offline baseline. The generator quotes a matched rule. import re rules = {\"R1\": (\"borrow\", \"Members can borrow four books.\"), \"R2\": (\"renew\", \"Renew once unless the book is reserved.\")} def retrieve(question): words = set(re.findall(\"[a-z]+\",question.lower())) return {k:t for k,(tag,t) in rules.items() if tag in words} def quote(question, evidence): if len(evidence) != 1: return {\"answer\":\"unknown\",\"source\":None} key = next(iter(evidence)) return {\"answer\":evidence[key],\"source\":key} def ask(question, generate=quote): evidence = retrieve(question) return generate(question,evidence) for q in [\"How many books can I borrow?\", \"Can I renew?\", \"Parking?\", \"How long can I borrow a book?\"]: print(q, ask(q))OutputHow many books can I borrow? {'answer': 'Members can borrow four books.', 'source': 'R1'} Can I renew? {'answer': 'Renew once unless the book is reserved.', 'source': 'R2'} Parking? {'answer': 'unknown', 'source': None} How long can I borrow a book? {'answer': 'Members can borrow four books.', 'source': 'R1'} Find the failure in the last result. Build a stronger version in three milestones.Check your reasoningThe last question asks for duration. The rule only gives quantity. First, add a duration rule and distinguish how long from how many. Second, replace retrieve with semantic or hybrid search and quote with a real model call that can abstain. Third, build 20 questions including 5 unsupported ones, compare against this baseline, then publish your API contract and results."
+        "text": "Find the failure in the last result. Build a stronger version in three milestones. Check your reasoningThe last question asks for duration. The rule only gives quantity. First, add a duration rule and distinguish how long from how many. Second, replace retrieve with semantic or hybrid search and quote with a real model call that can abstain. Third, build 20 questions including 5 unsupported ones, compare against this baseline, then publish your API contract and results."
       }
     ]
   }

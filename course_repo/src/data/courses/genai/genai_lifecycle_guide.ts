@@ -5,7 +5,7 @@ export const genaiLifecycleGuideModule: Module = {
   order: 2,
   title: "Generative AI Complete Walkthrough",
   shortTitle: "GenAI Walkthrough",
-  description: "Full step-by-step explanations covering AI, ML, DL, GenAI, tokens, temperature, embeddings, RAG, and how every piece connects across a real request \u2014 with examples, diagrams, code, and interview Q&A.",
+  description: "Full step-by-step explanations covering AI, ML, DL, GenAI, tokens, temperature, embeddings, RAG, and how every piece connects across a real request \u2014 with examples, diagrams, code, collapsible outputs, and interview Q&A.",
   tone: "sage",
   lessons: [
     {
@@ -181,8 +181,8 @@ export const genaiLifecycleGuideModule: Module = {
     "text": "Write a Python function that doubles a number."
   },
   {
-    "type": "p",
-    "text": "def double(n): return n * 2 print(double(6)) # 12"
+    "type": "code",
+    "code": "def double(n):\n    return n * 2\n\nprint(double(6))  # 12"
   },
   {
     "type": "h3",
@@ -193,8 +193,8 @@ export const genaiLifecycleGuideModule: Module = {
     "text": "Extract the city and name from “Asha lives in Pune”."
   },
   {
-    "type": "p",
-    "text": "{\"name\":\"Asha\", \"city\":\"Pune\"}"
+    "type": "code",
+    "code": "{\"name\":\"Asha\", \"city\":\"Pune\"}"
   },
   {
     "type": "h2",
@@ -393,8 +393,22 @@ export const genaiLifecycleGuideModule: Module = {
     "summary": "Python lab with output",
     "blocks": [
       {
+        "type": "code",
+        "code": "# One input, three different outputs. These are examples, not a model call.\nquestion = \"Can I keep this book longer?\"\noutputs = {\"intent\": \"renewal\", \"source\": \"R2\",\n           \"reply\": \"You can renew a book once.\"}\nfor task, value in outputs.items():\n    print(task, \"→\", value)"
+      },
+      {
+        "type": "details",
+        "summary": "Show output",
+        "blocks": [
+          {
+            "type": "code",
+            "code": "intent → renewal\nsource → R2\nreply → You can renew a book once."
+          }
+        ]
+      },
+      {
         "type": "p",
-        "text": "# One input, three different outputs. These are examples, not a model call. question = \"Can I keep this book longer?\" outputs = {\"intent\": \"renewal\", \"source\": \"R2\", \"reply\": \"You can renew a book once.\"} for task, value in outputs.items(): print(task, \"→\", value)Outputintent → renewal source → R2 reply → You can renew a book once. Design the three outputs for “How many books can I borrow?” given R1, “Members can borrow four books.”Check your reasoningIntent = borrowing limit. Source = R1. Reply = “You can borrow up to four books.” Adding a due date would introduce an unsupported detail."
+        "text": "Design the three outputs for “How many books can I borrow?” given R1, “Members can borrow four books.” Check your reasoningIntent = borrowing limit. Source = R1. Reply = “You can borrow up to four books.” Adding a due date would introduce an unsupported detail."
       }
     ]
   }
@@ -678,8 +692,22 @@ export const genaiLifecycleGuideModule: Module = {
     "summary": "Python lab with output",
     "blocks": [
       {
+        "type": "code",
+        "code": "from collections import Counter\npairs = [\"read books\", \"read poems\", \"read books\"]\ncounts = Counter(s.split()[1] for s in pairs if s.split()[0]==\"read\")\nfor word, n in counts.items():\n    print(word, round(n/sum(counts.values()), 3))"
+      },
+      {
+        "type": "details",
+        "summary": "Show output",
+        "blocks": [
+          {
+            "type": "code",
+            "code": "books 0.667\npoems 0.333"
+          }
+        ]
+      },
+      {
         "type": "p",
-        "text": "from collections import Counter pairs = [\"read books\", \"read poems\", \"read books\"] counts = Counter(s.split()[1] for s in pairs if s.split()[0]==\"read\") for word, n in counts.items(): print(word, round(n/sum(counts.values()), 3))Outputbooks 0.667 poems 0.333 Add “read comics” twice. Predict the probabilities before running the cell.Check your reasoningBooks and comics each get 2/5. Poems gets 1/5. This bigram model only uses one previous word, so it cannot distinguish “children read” from “adults read”."
+        "text": "Add “read comics” twice. Predict the probabilities before running the cell. Check your reasoningBooks and comics each get 2/5. Poems gets 1/5. This bigram model only uses one previous word, so it cannot distinguish “children read” from “adults read”."
       }
     ]
   }
@@ -865,8 +893,22 @@ export const genaiLifecycleGuideModule: Module = {
     "summary": "Python lab with output",
     "blocks": [
       {
+        "type": "code",
+        "code": "from math import sqrt\ndef cosine(a,b):\n    assert len(a)==len(b)\n    norm = lambda v: sqrt(sum(x*x for x in v))\n    if not norm(a)*norm(b):\n        raise ValueError(\"Zero vector\")\n    return sum(x*y for x,y in zip(a,b))/(norm(a)*norm(b))\n\nquery = [1,0]\nfor name,v in {\"loans\":[3,0],\"hours\":[0,2],\"mixed\":[1,1]}.items():\n    print(name, round(cosine(query,v),3))"
+      },
+      {
+        "type": "details",
+        "summary": "Show output",
+        "blocks": [
+          {
+            "type": "code",
+            "code": "loans 1.0\nhours 0.0\nmixed 0.707"
+          }
+        ]
+      },
+      {
         "type": "p",
-        "text": "from math import sqrt def cosine(a,b): assert len(a)==len(b) norm = lambda v: sqrt(sum(x*x for x in v)) if not norm(a)*norm(b): raise ValueError(\"Zero vector\") return sum(x*y for x,y in zip(a,b))/(norm(a)*norm(b)) query = [1,0] for name,v in {\"loans\":[3,0],\"hours\":[0,2],\"mixed\":[1,1]}.items(): print(name, round(cosine(query,v),3))Outputloans 1.0 hours 0.0 mixed 0.707 Change the query to [0, 1]. Which passage wins? What about [1, 1]?Check your reasoningHours wins first. Mixed wins second because the directions match exactly. Scaling a vector by a positive number leaves cosine unchanged."
+        "text": "Change the query to [0, 1]. Which passage wins? What about [1, 1]? Check your reasoningHours wins first. Mixed wins second because the directions match exactly. Scaling a vector by a positive number leaves cosine unchanged."
       }
     ]
   }
@@ -1033,8 +1075,22 @@ export const genaiLifecycleGuideModule: Module = {
     "summary": "Python lab with output",
     "blocks": [
       {
+        "type": "code",
+        "code": "import re\ndocs = {\"R1\":\"Members can borrow four books.\",\n        \"R2\":\"Renew a book once unless it is reserved.\",\n        \"R3\":\"The library opens at 9 am.\"}\ndef terms(s):\n    return set(re.findall(r\"[a-z]+\", s.lower())) - set(\n        \"the can i a it is at how many do what\".split())\ndef search(q):\n    hits = [(len(terms(q)&terms(t)), key) for key,t in docs.items()]\n    score, key = max(hits)\n    return (key, docs[key]) if score else (None,\"unknown\")\nfor q in [\"Can I renew a reserved book?\", \"Parking?\", \"Keep longer?\"]:\n    print(q, search(q))"
+      },
+      {
+        "type": "details",
+        "summary": "Show output",
+        "blocks": [
+          {
+            "type": "code",
+            "code": "Can I renew a reserved book? ('R2', 'Renew a book once unless it is reserved.')\nParking? (None, 'unknown')\nKeep longer? (None, 'unknown')"
+          }
+        ]
+      },
+      {
         "type": "p",
-        "text": "import re docs = {\"R1\":\"Members can borrow four books.\", \"R2\":\"Renew a book once unless it is reserved.\", \"R3\":\"The library opens at 9 am.\"} def terms(s): return set(re.findall(r\"[a-z]+\", s.lower())) - set( \"the can i a it is at how many do what\".split()) def search(q): hits = [(len(terms(q)&terms(t)), key) for key,t in docs.items()] score, key = max(hits) return (key, docs[key]) if score else (None,\"unknown\") for q in [\"Can I renew a reserved book?\", \"Parking?\", \"Keep longer?\"]: print(q, search(q))OutputCan I renew a reserved book? ('R2', 'Renew a book once unless it is reserved.') Parking? (None, 'unknown') Keep longer? (None, 'unknown') Try “What is the library parking fee?” Why might the answer look relevant but be useless?Check your reasoningLibrary matches R3, which contains no parking price. A shared word is weak evidence. Add an answerability check and include questions with no supporting document in evaluation."
+        "text": "Try “What is the library parking fee?” Why might the answer look relevant but be useless? Check your reasoningLibrary matches R3, which contains no parking price. A shared word is weak evidence. Add an answerability check and include questions with no supporting document in evaluation."
       }
     ]
   }

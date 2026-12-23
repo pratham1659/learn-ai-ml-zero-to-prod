@@ -55,9 +55,25 @@ export function BlogLessonView({
   const safeCodeIdx = activeCodeIdx < codeBlocks.length ? activeCodeIdx : 0;
   const activeCode = codeBlocks[safeCodeIdx] ?? null;
 
+  const { mainSnippet, hiddenOutput } = useMemo(() => {
+    if (!activeCode) return { mainSnippet: '', hiddenOutput: '' };
+    const lines = activeCode.snippet.split('\n');
+    const splitIdx = lines.findIndex((line) =>
+      /^#\s*(?:Sample Output|Sample Run|Expected Output|Run directly)\b/i.test(line.trim())
+    );
+    if (splitIdx <= 0) return { mainSnippet: activeCode.snippet, hiddenOutput: '' };
+    const codePart = lines.slice(0, splitIdx).join('\n').trimEnd();
+    const outPart = lines
+      .slice(splitIdx)
+      .map((l) => l.replace(/^#\s?/, ''))
+      .join('\n')
+      .trim();
+    return { mainSnippet: codePart, hiddenOutput: outPart };
+  }, [activeCode]);
+
   const codeTokens = useMemo(
-    () => (activeCode ? tokenizePython(activeCode.snippet) : []),
-    [activeCode]
+    () => (mainSnippet ? tokenizePython(mainSnippet) : []),
+    [mainSnippet]
   );
 
   useEffect(() => {
@@ -91,9 +107,9 @@ export function BlogLessonView({
   ];
 
   const handleCopyCode = async () => {
-    if (!activeCode) return;
+    if (!mainSnippet) return;
     try {
-      await navigator.clipboard.writeText(activeCode.snippet);
+      await navigator.clipboard.writeText(mainSnippet);
       setCopiedCode(true);
       setTimeout(() => setCopiedCode(false), 1600);
     } catch {
@@ -295,6 +311,18 @@ export function BlogLessonView({
               </pre>
             </div>
             {activeCode.note && <p className="code-note">{activeCode.note}</p>}
+            {hiddenOutput && (
+              <details className="blog-rich__details" style={{ marginTop: 10 }}>
+                <summary className="blog-rich__summary">Show sample output</summary>
+                <div className="blog-rich__details-body">
+                  <div className="code-wrap blog-rich-code">
+                    <pre className="code-pre">
+                      <code>{hiddenOutput}</code>
+                    </pre>
+                  </div>
+                </div>
+              </details>
+            )}
           </section>
         )}
 

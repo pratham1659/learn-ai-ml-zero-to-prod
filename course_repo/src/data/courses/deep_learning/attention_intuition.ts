@@ -184,8 +184,22 @@ export const dlAttentionIntuitionModule: Module = {
     "summary": "Python lab with output",
     "blocks": [
       {
+        "type": "code",
+        "code": "from math import exp\n# Scores after scaling, for two visible positions\nscores, values = [2,0], [10,5]\nraw = [exp(s-max(scores)) for s in scores]\nweights = [x/sum(raw) for x in raw]\nprint([round(w,3) for w in weights])\nprint(round(sum(w*v for w,v in zip(weights,values)),3))"
+      },
+      {
+        "type": "details",
+        "summary": "Show output",
+        "blocks": [
+          {
+            "type": "code",
+            "code": "[0.881, 0.119]\n9.404"
+          }
+        ]
+      },
+      {
         "type": "p",
-        "text": "from math import exp # Scores after scaling, for two visible positions scores, values = [2,0], [10,5] raw = [exp(s-max(scores)) for s in scores] weights = [x/sum(raw) for x in raw] print([round(w,3) for w in weights]) print(round(sum(w*v for w,v in zip(weights,values)),3))Output[0.881, 0.119] 9.404 Make both scores 2. Predict the new weights and combined value.Check your reasoningEqual scores give 0.5 each and a result of 7.5. This isolates one mixing operation. It leaves out learned projections and the rest of the network."
+        "text": "Make both scores 2. Predict the new weights and combined value. Check your reasoningEqual scores give 0.5 each and a result of 7.5. This isolates one mixing operation. It leaves out learned projections and the rest of the network."
       }
     ]
   }
