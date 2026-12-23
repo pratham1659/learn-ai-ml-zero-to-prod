@@ -201,7 +201,7 @@ function parseDetailsMeta(summary: string): { kind: DetailsKind; badge?: string;
   const intC = s.match(/^Interview challenge\s+—\s+(.+)$/i);
   if (intC) return { kind: 'interview', badge: 'Interview', title: intC[1], hint: 'Reveal answer' };
 
-  if (s.endsWith('?')) return { kind: 'qa', badge: 'Question', title: s, hint: 'Answer' };
+  if (s.endsWith('?')) return { kind: 'qa', badge: 'Question', title: s, hint: 'Reveal answer' };
 
   return { kind: 'default', title: s };
 }
