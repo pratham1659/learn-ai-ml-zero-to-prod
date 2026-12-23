@@ -276,13 +276,13 @@ export const ML_INTUITION_MODULE: Module = {
       blogDoc: {
         sectionLabel: "Training Intuition",
         difficulty: "Beginner",
-        readTime: "4 min read",
-        leadParagraphs: [],
+        readTime: "5 min read",
+        leadParagraphs: [
+          "Training means showing a model examples with known answers and gradually adjusting its internal numbers (weights) so its mistakes shrink over time.",
+          "Think of it like adjusting your aim after missing a basketball hoop or dialing in a thermostat. You make a guess, see how far off you were, nudge the setting in the right direction, and try again — instead of guessing completely at random.",
+          "Every modern AI model — from a tiny linear predictor to a massive LLM — learns through the exact same four-step feedback loop shown below.",
+        ],
         richBlocks: [
-  {
-    "type": "p",
-    "text": "Training means adjusting a model using examples so its predictions improve."
-  },
   {
     "type": "flow",
     "steps": [
@@ -290,6 +290,12 @@ export const ML_INTUITION_MODULE: Module = {
       "Measure error",
       "Adjust",
       "Repeat"
+    ],
+    "details": [
+      "Forward pass: use the current weight (e.g. 1 min/page) to compute a prediction (2 × 1 = 2 minutes).",
+      "Loss calculation: compare prediction vs actual answer (2 − 6 = −4; squared error = 16).",
+      "Gradient update: use the slope (−16) and learning rate (0.1) to nudge the weight toward 2.6.",
+      "Keep looping until predictions stay close to reality across many unseen examples."
     ]
   },
   {
@@ -298,11 +304,11 @@ export const ML_INTUITION_MODULE: Module = {
   },
   {
     "type": "p",
-    "text": "You guess a two-page story takes 2 minutes. The actual time is 6 minutes."
+    "text": "Prompt — You guess a two-page story takes 2 minutes. The actual time is 6 minutes."
   },
   {
     "type": "p",
-    "text": "You are 4 minutes short. Increase the estimated minutes per page and try again. The gap tells you how far off you were."
+    "text": "Output — You are 4 minutes short. Increase the estimated minutes per page and try again. The gap tells you how far off you were."
   },
   {
     "type": "bars",
@@ -330,15 +336,51 @@ export const ML_INTUITION_MODULE: Module = {
   },
   {
     "type": "p",
-    "text": "A student reads two pages in six minutes. We want the model to learn one number, minutes per page. Start with a guess of one minute per page. Training is a sequence of small corrections to this guess."
+    "text": "A student reads two pages in six minutes. We want the model to learn one number: minutes per page. Start with a guess of 1.0 minute per page. Each update computes the slope (gradient) of the error so the model knows which direction and how far to move."
+  },
+  {
+    "type": "table",
+    "headers": [
+      "Step",
+      "Weight (w)",
+      "Prediction (2 × w)",
+      "Error (pred − 6)",
+      "Squared loss (err²)"
+    ],
+    "rows": [
+      [
+        "0 (start)",
+        "1.0000",
+        "2.00 min",
+        "−4.00",
+        "16.0000"
+      ],
+      [
+        "1",
+        "2.6000",
+        "5.20 min",
+        "−0.80",
+        "0.6400"
+      ],
+      [
+        "2",
+        "2.9200",
+        "5.84 min",
+        "−0.16",
+        "0.0256"
+      ],
+      [
+        "3",
+        "2.9840",
+        "5.97 min",
+        "−0.032",
+        "0.0010"
+      ]
+    ]
   },
   {
     "type": "p",
-    "text": "First predict 2 × 1 = 2 minutes. Subtract the actual time, giving −4. Squaring that difference gives a loss of 16. Squaring keeps positive and negative mistakes from cancelling each other."
-  },
-  {
-    "type": "p",
-    "text": "Which way should the guess move? Try 1.1 minutes per page. The loss falls to 14.44. At 0.9 it rises to 17.64. A gradient calculates this direction and steepness without trying every possible guess. In this case the slope is −16. Subtracting 0.1 times that slope gives a new guess of 2.6."
+    "text": "Note — Why square the error? Squaring turns both overestimates (+4) and underestimates (−4) into positive penalties (16) so opposite mistakes cannot cancel out. The gradient formula 2x(wx − y) gives −16 at w = 1, and subtracting 0.1 × (−16) moves w smoothly to 2.6."
   },
   {
     "type": "h3",
@@ -346,7 +388,16 @@ export const ML_INTUITION_MODULE: Module = {
   },
   {
     "type": "p",
-    "text": "The new prediction is 5.2 minutes and the loss is 0.64. That is progress on one passage. A technical manual may take longer than a story. Try fresh passages to see whether your model learned a pattern that transfers."
+    "text": "The new prediction is 5.2 minutes and the loss dropped to 0.64 — great progress on one passage! Yet a dense technical doc reads much slower than a short story. Training needs diverse examples and separate data splits to verify the pattern truly generalizes."
+  },
+  {
+    "type": "list",
+    "variant": "cards",
+    "items": [
+      "Training set — Examples used directly to adjust the model’s weights.",
+      "Validation set — Held-out examples used to tune settings like the learning rate.",
+      "Test set — Untouched final examples used once to measure true real-world performance."
+    ]
   },
   {
     "type": "h2",
@@ -355,6 +406,7 @@ export const ML_INTUITION_MODULE: Module = {
   },
   {
     "type": "list",
+    "variant": "cards",
     "ordered": false,
     "items": [
       "One example → A 2-page passage took 6 minutes. Guess 1 minute per page. Prediction = 2, error = −4, squared loss = 16.",
@@ -407,8 +459,14 @@ export const ML_INTUITION_MODULE: Module = {
     "id": "p3-s5"
   },
   {
-    "type": "p",
-    "text": "The training labels The learned weights The current input and computed activations"
+    "type": "details",
+    "summary": "Quick check: What gets saved inside a trained model? (Training labels, learned weights, or current activations)",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "The learned weights. Training labels are only used during training to measure mistakes, and activations are temporary numbers recomputed fresh for each new input during inference."
+      }
+    ]
   },
   {
     "type": "h2",
@@ -452,8 +510,14 @@ export const ML_INTUITION_MODULE: Module = {
         ]
       },
       {
-        "type": "p",
-        "text": "Try rate = 0.3. Does a larger step always save time? Check your reasoningThe weight jumps from 1 to 5.8. At 5.8 the error is 5.6, so the weight becomes −0.92. Loss grows. A smaller rate works here."
+        "type": "details",
+        "summary": "Quick recap — Try rate = 0.3. Does a larger step always save time?",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The weight jumps from 1 to 5.8. At 5.8 the error is 5.6, so the weight becomes −0.92. Loss grows. A smaller rate works here."
+          }
+        ]
       }
     ]
   }
