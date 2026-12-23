@@ -142,7 +142,7 @@ export const genaiBlogFoundations: Module = {
       {
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
-        readTime: '2 min read',
+        readTime: '4 min read',
         leadParagraphs: [
           'Discriminative models learn to distinguish classes or predict target values from inputs, such as deciding whether an email is spam.',
         ],
@@ -150,12 +150,51 @@ export const genaiBlogFoundations: Module = {
           headers: ['Aspect', 'Generative', 'Discriminative'],
           rows: [
             ['Objective', 'Model data patterns or conditional outputs', 'Learn decision boundaries or target predictions'],
+            ['Core question', '“What new content fits this input?”', '“Which label or value matches this input?”'],
+            ['Probability modeled', 'Joint P(x, y) or conditional output P(x | y)', 'Conditional label P(y | x)'],
             ['Example', 'Generate an email reply', 'Classify email as spam'],
             ['Typical output', 'Text, image, audio or other content', 'Class label, score or numeric target'],
+            ['Typical models', 'LLMs, diffusion models, VAEs, autoregressive decoders', 'Logistic regression, decision trees, XGBoost, CNN classifiers'],
+            ['Evaluation metric', 'Groundedness, pass@k, perplexity, human review', 'Accuracy, precision, recall, F1, RMSE'],
           ],
         },
         bodyParagraphs: [
           'A generative language model can also perform classification by generating one of the permitted labels.',
+        ],
+        richBlocks: [
+          { type: 'h2', text: 'Real-World Side-by-Side Examples', id: 'gen-vs-disc-examples' },
+          {
+            type: 'table',
+            headers: ['Scenario', 'Input', 'Discriminative AI', 'Generative AI'],
+            rows: [
+              ['Email inbox', 'Incoming message', 'Flag as Spam (0.97) or Important (0.03)', 'Draft a polite two-line reply'],
+              ['CI/CD & Code review', 'Git pull request diff', 'Predict “low risk” vs “high risk” merge score', 'Write review comments and a unit test'],
+              ['SRE incident triage', 'Server error logs', 'Classify severity as P1, P2, or P3', 'Summarize root cause and draft a status update'],
+              ['Search & Support', 'Customer ticket', 'Route to Billing, Auth, or API team', 'Compose a step-by-step troubleshooting guide'],
+              ['Images & Media', 'Product photo or brief', 'Label photo as “laptop” or “keyboard”', 'Create a new banner image from a text prompt'],
+              ['Database & Pricing', 'Flat size, city & floor', 'Predict price as ₹82 lakh (regression)', 'Write a catchy listing description for the flat'],
+            ],
+          },
+          { type: 'h3', text: 'Three Mental Models to Remember' },
+          {
+            type: 'list',
+            variant: 'cards',
+            items: [
+              'Discriminative (the Judge) — Draws a boundary between existing categories and outputs a label, probability, or number.',
+              'Generative (the Creator) — Learns the structure of valid data and produces brand-new text, code, JSON, or media.',
+              'Hybrid overlap — An LLM can imitate a classifier by outputting one allowed label such as "spam" or "not_spam".',
+            ],
+          },
+          {
+            type: 'details',
+            summary: 'Quick check: predicting a flat’s price vs writing its listing description',
+            blocks: [
+              {
+                type: 'p',
+                text: 'Predicting a numeric price from size, floor, and location is discriminative AI (regression). Writing a persuasive property description from those same facts is generative AI because it creates new text.',
+              },
+            ],
+          },
         ],
       }
     ),
