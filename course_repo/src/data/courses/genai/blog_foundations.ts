@@ -130,6 +130,16 @@ export const genaiBlogFoundations: Module = {
               },
             ],
           },
+          {
+            type: 'details',
+            summary: 'Interview challenge — Why does GenAI appear under deep learning?',
+            blocks: [
+              {
+                type: 'p',
+                text: 'Most modern text and image generators use deep neural networks. Deep learning describes how a model is built. Generative describes what it can do. The tree illustrates a common route. Older generative models can also work without deep networks, and one model can perform several tasks.',
+              },
+            ],
+          },
         ],
       }
     ),
