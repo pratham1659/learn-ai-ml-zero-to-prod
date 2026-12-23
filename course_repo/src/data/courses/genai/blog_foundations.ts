@@ -75,6 +75,7 @@ export const genaiBlogFoundations: Module = {
           { type: 'h2', text: 'How AI, ML, Deep Learning & GenAI Connect', id: 'genai-hierarchy' },
           {
             type: 'tree',
+            variant: 'nested',
             root: {
               title: 'Artificial intelligence (AI)',
               note: 'The broad field of building intelligent systems',
@@ -112,6 +113,7 @@ export const genaiBlogFoundations: Module = {
           { type: 'h3', text: 'Three Everyday Examples of Generated Output' },
           {
             type: 'list',
+            variant: 'cards',
             items: [
               'Text generation — turning a brief request into a clear email, explanation, or summary.',
               'Code generation — producing a working Python helper from plain English instructions.',

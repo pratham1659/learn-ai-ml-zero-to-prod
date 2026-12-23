@@ -129,10 +129,10 @@ export type BlogRichBlock =
   | { type: 'h2'; text: string; id?: string }
   | { type: 'h3'; text: string }
   | { type: 'p'; text: string }
-  | { type: 'list'; ordered?: boolean; items: string[] }
+  | { type: 'list'; ordered?: boolean; variant?: 'cards'; items: string[] }
   | { type: 'flow'; steps: string[] }
   | { type: 'bars'; title: string; items: BlogBarItem[]; caption?: string }
-  | { type: 'tree'; root: BlogTreeNode; caption?: string }
+  | { type: 'tree'; root: BlogTreeNode; variant?: 'nested'; caption?: string }
   | { type: 'code'; code: string; label?: string }
   | { type: 'details'; summary: string; blocks: BlogRichBlock[] }
   | { type: 'table'; headers: string[]; rows: string[][] };
