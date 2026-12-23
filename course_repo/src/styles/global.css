@@ -12103,8 +12103,8 @@ ol {
   color: var(--ink);
   list-style: none;
   display: flex;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 9px;
 }
 
 .blog-rich__summary::-webkit-details-marker {
@@ -12116,6 +12116,7 @@ ol {
   color: var(--accent);
   font-size: 13px;
   flex-shrink: 0;
+  margin-top: 3px;
 }
 
 .blog-rich__details[open] > .blog-rich__summary::before {
@@ -12129,6 +12130,41 @@ ol {
   gap: 10px;
   flex: 1;
   min-width: 0;
+}
+
+/* Stack badge above question text on all screen sizes (except compact Output drawers) */
+.blog-rich__details:not(.kind-output) .blog-acc-summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'badge . hint'
+    'title title title';
+  align-items: center;
+  row-gap: 7px;
+  column-gap: 10px;
+}
+
+.blog-rich__details:not(.kind-output) .blog-acc-summary .blog-rich__badge {
+  grid-area: badge;
+  justify-self: start;
+}
+
+.blog-rich__details:not(.kind-output) .blog-acc-summary .blog-acc-title {
+  grid-area: title;
+  min-width: 0;
+}
+
+.blog-rich__details:not(.kind-output) .blog-acc-summary .blog-acc-hint {
+  grid-area: hint;
+  justify-self: end;
+}
+
+.blog-rich__details.kind-output > .blog-rich__summary {
+  align-items: center;
+}
+
+.blog-rich__details.kind-output > .blog-rich__summary::before {
+  margin-top: 0;
 }
 
 .blog-rich__q-lead {
