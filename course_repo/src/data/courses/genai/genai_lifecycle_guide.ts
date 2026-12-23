@@ -171,6 +171,11 @@ export const genaiLifecycleGuideModule: Module = {
       "Request",
       "Language model",
       "New text"
+    ],
+    "details": [
+      "Your prompt, question, or instruction enters as text — e.g. “Write a polite reminder about a book due tomorrow.”",
+      "Learned neural patterns score likely next tokens conditioned on your request and context.",
+      "Selected tokens are chained together into brand-new text, code, or structured JSON. Fluent drafts still need fact-checking."
     ]
   },
   {

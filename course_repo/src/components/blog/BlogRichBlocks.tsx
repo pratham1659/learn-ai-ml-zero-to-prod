@@ -1,4 +1,4 @@
-import { Fragment, useMemo, type ReactNode } from 'react';
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { BlogRichBlock, BlogTreeNode } from '../../types/blog';
 import { tokenizePython } from '../../utils/highlightPython';
 
@@ -212,57 +212,125 @@ function TreeBranch({ node }: { node: BlogTreeNode }) {
   );
 }
 
-function collectLayerShorts(node: BlogTreeNode, out: string[] = []): string[] {
+interface SelectedTreeNode {
+  title: string;
+  note?: string;
+  badge: string;
+  toneKey: string;
+  path: string[];
+}
+
+function collectLayerShorts(node: BlogTreeNode, out: { short: string; title: string; note?: string; key: string; badge: string; path: string[] }[] = [], trail: string[] = []) {
   const meta = LAYER_STYLES[Math.min(out.length, LAYER_STYLES.length - 1)];
-  if (out.length < 4) out.push(meta.short);
+  const nextTrail = [...trail, meta.short];
+  if (out.length < 4) {
+    out.push({ short: meta.short, title: node.title, note: node.note, key: meta.key, badge: meta.badge, path: nextTrail });
+  }
   const next = node.children?.find((c) => c.highlight);
-  if (next) return collectLayerShorts(next, out);
+  if (next) return collectLayerShorts(next, out, nextTrail);
   return out;
 }
 
-function NestedLayer({ node, depth }: { node: BlogTreeNode; depth: number }) {
+function NestedLayer({
+  node,
+  depth,
+  trail,
+  selectedTitle,
+  onSelect,
+}: {
+  node: BlogTreeNode;
+  depth: number;
+  trail: string[];
+  selectedTitle: string | null;
+  onSelect: (info: SelectedTreeNode) => void;
+}) {
   const style = LAYER_STYLES[Math.min(depth, LAYER_STYLES.length - 1)];
   const children = node.children ?? [];
   const nextFocus = children.find((c) => c.highlight);
   const siblings = children.filter((c) => c !== nextFocus);
+  const currentTrail = [...trail, style.short];
+  const isSelected = selectedTitle === node.title;
+  const hasSelection = selectedTitle !== null;
 
   if (children.length === 0) {
     return (
-      <div className={`blog-nested__core tone-${style.key}`}>
+      <button
+        type="button"
+        className={`blog-nested__core tone-${style.key} is-interactive ${isSelected ? 'is-selected' : ''} ${hasSelection && !isSelected ? 'is-dimmed' : ''}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          onSelect({ title: node.title, note: node.note, badge: style.badge, toneKey: style.key, path: currentTrail });
+        }}
+        aria-pressed={isSelected}
+      >
         <div className="blog-nested__core-head">
           <span className={`blog-nested__pill tone-${style.key}`}>{style.badge}</span>
           <strong className="blog-nested__core-title">{node.title}</strong>
         </div>
         {node.note && <p className="blog-nested__core-note">{node.note}</p>}
-      </div>
+      </button>
     );
   }
 
   return (
-    <div className={`blog-nested__ring tone-${style.key}`}>
-      <div className="blog-nested__head">
+    <div
+      className={`blog-nested__ring tone-${style.key} ${isSelected ? 'is-selected' : ''} ${hasSelection && !isSelected ? 'is-dimmed-ring' : ''}`}
+    >
+      <button
+        type="button"
+        className="blog-nested__head is-interactive"
+        onClick={(e) => {
+          e.stopPropagation();
+          onSelect({ title: node.title, note: node.note, badge: style.badge, toneKey: style.key, path: currentTrail });
+        }}
+        aria-pressed={isSelected}
+      >
         <span className={`blog-nested__pill tone-${style.key}`}>{style.badge}</span>
-        <div className="blog-nested__title-group">
+        <span className="blog-nested__title-group">
           <strong className="blog-nested__title">{node.title}</strong>
           {node.note && <span className="blog-nested__note">{node.note}</span>}
-        </div>
-      </div>
+        </span>
+      </button>
 
       <div className="blog-nested__body">
         {siblings.length > 0 && (
           <div className="blog-nested__siblings">
-            {siblings.map((sib, i) => (
-              <div key={`${sib.title}-${i}`} className="blog-nested__sibling">
-                <span className="blog-nested__sibling-tag">Also inside</span>
-                <strong>{sib.title}</strong>
-                {sib.note && <span className="blog-nested__sibling-note">— {sib.note}</span>}
-              </div>
-            ))}
+            {siblings.map((sib, i) => {
+              const sibSelected = selectedTitle === sib.title;
+              return (
+                <button
+                  type="button"
+                  key={`${sib.title}-${i}`}
+                  className={`blog-nested__sibling is-interactive ${sibSelected ? 'is-selected' : ''} ${hasSelection && !sibSelected ? 'is-dimmed' : ''}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelect({
+                      title: sib.title,
+                      note: sib.note,
+                      badge: `Inside ${style.short}`,
+                      toneKey: style.key,
+                      path: [...currentTrail, sib.title],
+                    });
+                  }}
+                  aria-pressed={sibSelected}
+                >
+                  <span className="blog-nested__sibling-tag">Also inside</span>
+                  <strong>{sib.title}</strong>
+                  {sib.note && <span className="blog-nested__sibling-note">— {sib.note}</span>}
+                </button>
+              );
+            })}
           </div>
         )}
         {nextFocus && (
           <div className="blog-nested__inner">
-            <NestedLayer node={nextFocus} depth={depth + 1} />
+            <NestedLayer
+              node={nextFocus}
+              depth={depth + 1}
+              trail={currentTrail}
+              selectedTitle={selectedTitle}
+              onSelect={onSelect}
+            />
           </div>
         )}
       </div>
@@ -271,27 +339,180 @@ function NestedLayer({ node, depth }: { node: BlogTreeNode; depth: number }) {
 }
 
 function NestedHierarchyIllustration({ root, caption }: { root: BlogTreeNode; caption?: string }) {
-  const shorts = collectLayerShorts(root);
+  const layers = useMemo(() => collectLayerShorts(root), [root]);
+  const [selected, setSelected] = useState<SelectedTreeNode | null>(null);
+
+  const handleSelect = (info: SelectedTreeNode) => {
+    setSelected((prev) => (prev?.title === info.title ? null : info));
+  };
+
   return (
     <figure className="blog-rich__figure blog-nested-wrap">
-      <div className="blog-nested__legend" aria-hidden="true">
-        {shorts.map((short, idx) => {
-          const style = LAYER_STYLES[idx];
+      <div className="blog-nested__legend" role="tablist" aria-label="Select a layer to inspect">
+        {layers.map((layer, idx) => {
+          const isSel = selected?.title === layer.title;
           return (
-            <Fragment key={short}>
-              <span className="blog-nested__legend-chip">
-                <span className={`blog-nested__dot tone-${style.key}`} />
-                {short}
-              </span>
-              {idx < shorts.length - 1 && <span className="blog-nested__superset">⊃</span>}
+            <Fragment key={layer.short}>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={isSel}
+                className={`blog-nested__legend-chip is-interactive ${isSel ? 'is-active' : ''}`}
+                onClick={() =>
+                  handleSelect({
+                    title: layer.title,
+                    note: layer.note,
+                    badge: layer.badge,
+                    toneKey: layer.key,
+                    path: layer.path,
+                  })
+                }
+              >
+                <span className={`blog-nested__dot tone-${layer.key}`} />
+                {layer.short}
+              </button>
+              {idx < layers.length - 1 && (
+                <span className="blog-nested__superset" aria-hidden="true">⊃</span>
+              )}
             </Fragment>
           );
         })}
-        <span className="blog-nested__legend-hint">each box sits inside the one around it</span>
+        {selected ? (
+          <button
+            type="button"
+            className="blog-nested__reset"
+            onClick={() => setSelected(null)}
+          >
+            All layers
+          </button>
+        ) : (
+          <span className="blog-nested__legend-hint">click any box to inspect</span>
+        )}
       </div>
-      <NestedLayer node={root} depth={0} />
+
+      <NestedLayer
+        node={root}
+        depth={0}
+        trail={[]}
+        selectedTitle={selected?.title ?? null}
+        onSelect={handleSelect}
+      />
+
+      {selected && (
+        <div className={`blog-nested__inspector tone-${selected.toneKey}`} role="status" aria-live="polite">
+          <div className="blog-nested__inspector-top">
+            <span className={`blog-nested__pill tone-${selected.toneKey}`}>{selected.badge}</span>
+            <span className="blog-nested__breadcrumb">{selected.path.join(' › ')}</span>
+          </div>
+          <strong className="blog-nested__inspector-title">{selected.title}</strong>
+          {selected.note && <p className="blog-nested__inspector-note">{selected.note}</p>}
+        </div>
+      )}
+
       {caption && <figcaption className="blog-rich__figcap">{caption}</figcaption>}
     </figure>
+  );
+}
+
+function RichFlow({ steps, details }: { steps: string[]; details?: string[] }) {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => {
+      setActiveIdx((prev) => {
+        if (prev >= steps.length - 1) {
+          setPlaying(false);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, 1500);
+    return () => window.clearInterval(timer);
+  }, [playing, steps.length]);
+
+  const handleTogglePlay = () => {
+    if (playing) {
+      setPlaying(false);
+    } else {
+      if (activeIdx >= steps.length - 1) setActiveIdx(0);
+      setPlaying(true);
+    }
+  };
+
+  const activeTone = CARD_TONES[activeIdx % CARD_TONES.length];
+  const activeDetail = details?.[activeIdx];
+
+  return (
+    <div className="blog-rich__flow-card" aria-label={`Interactive flow: ${steps.join(' to ')}`}>
+      <div className="blog-rich__flow-toolbar">
+        <span className="blog-rich__flow-status">
+          Step {activeIdx + 1} of {steps.length}
+        </span>
+        <div className="blog-rich__flow-controls">
+          <button
+            type="button"
+            className="blog-rich__flow-btn"
+            disabled={activeIdx === 0}
+            onClick={() => { setPlaying(false); setActiveIdx((i) => Math.max(0, i - 1)); }}
+          >
+            Prev
+          </button>
+          <button
+            type="button"
+            className="blog-rich__flow-btn is-primary"
+            onClick={handleTogglePlay}
+          >
+            {playing ? 'Pause' : activeIdx >= steps.length - 1 ? 'Replay' : 'Play'}
+          </button>
+          <button
+            type="button"
+            className="blog-rich__flow-btn"
+            disabled={activeIdx >= steps.length - 1}
+            onClick={() => { setPlaying(false); setActiveIdx((i) => Math.min(steps.length - 1, i + 1)); }}
+          >
+            Next
+          </button>
+        </div>
+      </div>
+
+      <div className="blog-rich__flow" role="tablist">
+        {steps.map((step, i) => {
+          const tone = CARD_TONES[i % CARD_TONES.length];
+          const isActive = i === activeIdx;
+          const isDone = i < activeIdx;
+          return (
+            <Fragment key={i}>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`blog-rich__flow-step is-interactive tone-${tone} ${isActive ? 'is-active' : ''} ${isDone ? 'is-done' : ''}`}
+                onClick={() => { setPlaying(false); setActiveIdx(i); }}
+              >
+                <span className="blog-rich__flow-num" aria-hidden="true">{i + 1}</span>
+                <span>{step}</span>
+              </button>
+              {i < steps.length - 1 && (
+                <span
+                  className={`blog-rich__flow-arrow ${i < activeIdx ? 'is-active' : ''}`}
+                  aria-hidden="true"
+                >
+                  →
+                </span>
+              )}
+            </Fragment>
+          );
+        })}
+      </div>
+
+      {activeDetail && (
+        <div className={`blog-rich__flow-detail tone-${activeTone}`} role="status" aria-live="polite">
+          <strong>{steps[activeIdx]}:</strong> {activeDetail}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -456,24 +677,7 @@ export function BlogRichBlocks({ blocks }: { blocks: BlogRichBlock[] }) {
         );
         break;
       case 'flow':
-        elements.push(
-          <div key={idx} className="blog-rich__flow" role="img" aria-label={block.steps.join(' to ')}>
-            {block.steps.map((step, i) => {
-              const tone = CARD_TONES[i % CARD_TONES.length];
-              return (
-                <Fragment key={i}>
-                  <span className={`blog-rich__flow-step tone-${tone}`}>
-                    <span className="blog-rich__flow-num" aria-hidden="true">{i + 1}</span>
-                    {step}
-                  </span>
-                  {i < block.steps.length - 1 && (
-                    <span className="blog-rich__flow-arrow" aria-hidden="true">→</span>
-                  )}
-                </Fragment>
-              );
-            })}
-          </div>
-        );
+        elements.push(<RichFlow key={idx} steps={block.steps} details={block.details} />);
         break;
       case 'bars':
         elements.push(
