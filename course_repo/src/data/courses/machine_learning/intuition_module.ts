@@ -26,13 +26,13 @@ export const ML_INTUITION_MODULE: Module = {
       blogDoc: {
         sectionLabel: "Training Intuition",
         difficulty: "Beginner",
-        readTime: "4 min read",
-        leadParagraphs: [],
+        readTime: "5 min read",
+        leadParagraphs: [
+          "A prediction model takes known details about something (called features) and runs a mathematical rule to estimate an unknown answer (called the target) — like guessing how long a chapter will take to read or estimating a flat’s monthly rent.",
+          "Think of it like a simple recipe with two knobs: a weight (how much each input matters) and a bias (your starting baseline even when the input is zero). Multiply each input by its weight, add them together, and add the bias.",
+          "Even massive neural networks and LLMs grow out of this exact same building block — features, weights, and biases — just repeated across millions or billions of numbers.",
+        ],
         richBlocks: [
-  {
-    "type": "p",
-    "text": "A prediction model uses information you give it to estimate an unknown value."
-  },
   {
     "type": "flow",
     "steps": [
@@ -40,6 +40,12 @@ export const ML_INTUITION_MODULE: Module = {
       "Multiply by 2",
       "Add 3",
       "13 minutes"
+    ],
+    "details": [
+      "Feature (x = 5): the measurable input we already know before reading starts.",
+      "Weight (w = 2): each extra page adds 2 minutes to the estimate.",
+      "Bias (b = 3): starting baseline time to open the book and settle in.",
+      "Prediction (ŷ = 13): the model’s final estimated reading time in minutes."
     ]
   },
   {
@@ -48,11 +54,11 @@ export const ML_INTUITION_MODULE: Module = {
   },
   {
     "type": "p",
-    "text": "How long will 5 pages take at 2 minutes per page, plus 3 minutes to settle in?"
+    "text": "Prompt — How long will 5 pages take at 2 minutes per page, plus 3 minutes to settle in?"
   },
   {
     "type": "p",
-    "text": "5 × 2 + 3 = 13 minutes. Each extra page adds two minutes."
+    "text": "Output — 5 × 2 + 3 = 13 minutes. Each extra page adds two minutes."
   },
   {
     "type": "bars",
@@ -80,15 +86,45 @@ export const ML_INTUITION_MODULE: Module = {
   },
   {
     "type": "p",
-    "text": "Imagine building a rent estimator. A person describes a flat as “two bedrooms, ten kilometres from work”. A model needs a consistent way to represent those details. Choose the order [bedrooms, distance in km]. This flat becomes [2, 10]. A second flat with three bedrooms and a five-kilometre commute becomes [3, 5]."
+    "text": "Imagine building a rent estimator. A person describes a flat as “two bedrooms, ten kilometres from work”. A model needs a consistent way to represent those details. Choose the fixed column order [bedrooms, distance in km]."
   },
   {
-    "type": "p",
-    "text": "One number such as 2 is a scalar. One ordered list such as [2, 10] is a vector. Stack the two lists as rows and you get a matrix with two rows and two columns."
+    "type": "list",
+    "variant": "cards",
+    "items": [
+      "Scalar (single number) — One value on its own, such as 2 bedrooms.",
+      "Vector (ordered list) — One flat represented as [2, 10] or [3, 5] in fixed order.",
+      "Matrix (table of rows) — Stacking both flats as rows gives a 2 × 2 matrix (2 examples, 2 features)."
+    ]
   },
   {
-    "type": "p",
-    "text": "For this fictional city, start at ₹10,000, add ₹5,000 per bedroom and subtract ₹200 per kilometre. The first estimate is ₹10,000 + ₹10,000 − ₹2,000 = ₹18,000. The second is ₹10,000 + ₹15,000 − ₹1,000 = ₹24,000."
+    "type": "table",
+    "headers": [
+      "Flat",
+      "Vector [bedrooms, km]",
+      "Formula (₹10k + ₹5k/bed − ₹200/km)",
+      "Predicted rent"
+    ],
+    "rows": [
+      [
+        "Flat A",
+        "[2, 10]",
+        "₹10,000 + ₹10,000 − ₹2,000",
+        "₹18,000"
+      ],
+      [
+        "Flat B",
+        "[3, 5]",
+        "₹10,000 + ₹15,000 − ₹1,000",
+        "₹24,000"
+      ],
+      [
+        "Flat A (swapped!)",
+        "[10, 2]",
+        "₹10,000 + ₹50,000 − ₹400",
+        "₹59,600"
+      ]
+    ]
   },
   {
     "type": "h3",
@@ -96,7 +132,7 @@ export const ML_INTUITION_MODULE: Module = {
   },
   {
     "type": "p",
-    "text": "The first flat becomes [10, 2]. The model now sees ten bedrooms and predicts ₹59,600. The arithmetic is correct but the meaning is wrong. Store the feature names, units and order alongside your model."
+    "text": "Warning — Passing [10, 2] instead of [2, 10] makes the model think Flat A has ten bedrooms and predicts ₹59,600. The arithmetic is completely correct, but the meaning is wrong. Always store feature names, units, and column order alongside your model."
   },
   {
     "type": "h2",
@@ -105,6 +141,7 @@ export const ML_INTUITION_MODULE: Module = {
   },
   {
     "type": "list",
+    "variant": "cards",
     "ordered": false,
     "items": [
       "Reading time → 10 pages × 2 minutes per page + 3 minutes to settle in = 23 minutes.",
@@ -157,8 +194,14 @@ export const ML_INTUITION_MODULE: Module = {
     "id": "p2-s5"
   },
   {
-    "type": "p",
-    "text": "50 × 6 6 × 50 50 × 50"
+    "type": "details",
+    "summary": "Quick check: If 50 examples each have 6 features, what is the matrix shape? (50 × 6, 6 × 50, or 50 × 50)",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "50 × 6 — rows represent individual examples (50 flats/books) and columns represent features (6 measurements per example). Swapping to 6 × 50 transposes the table, and 50 × 50 would expect 50 features."
+      }
+    ]
   },
   {
     "type": "h2",
@@ -202,8 +245,14 @@ export const ML_INTUITION_MODULE: Module = {
         ]
       },
       {
-        "type": "p",
-        "text": "Predict the time for 8 pages and 4 diagrams. Then change the diagram weight to 1. Check your reasoningWith bias 3, the first estimate is 16 + 12 + 3 = 31 minutes. The second is 16 + 4 + 3 = 23. The weights here are hand-picked."
+        "type": "details",
+        "summary": "Quick recap — Predict the time for 8 pages and 4 diagrams. Then change the diagram weight to 1.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "With bias 3, the first estimate is 16 + 12 + 3 = 31 minutes. The second is 16 + 4 + 3 = 23. The weights here are hand-picked."
+          }
+        ]
       }
     ]
   }
