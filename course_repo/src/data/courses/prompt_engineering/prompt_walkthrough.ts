@@ -26,13 +26,13 @@ export const pePracticalWalkthroughModule: Module = {
       blogDoc: {
         sectionLabel: "Prompt Walkthrough",
         difficulty: "Beginner\u2013Intermediate",
-        readTime: "4 min read",
-        leadParagraphs: [],
+        readTime: "5 min read",
+        leadParagraphs: [
+          "A prompt is the complete package of instructions, context, examples, and formatting rules you send to a model so it knows exactly what job to perform and when to stop.",
+          "Think of it like writing a ticket for a new teammate. Saying “Summarise this order” leaves scope, fields, and missing-data rules wide open. Giving clear fields, exact constraints, and a fallback (`null` when missing) produces reliable results every time.",
+          "In production apps, prompting is only half the job — always parse, validate schema, and check key values in Python after the model replies.",
+        ],
         richBlocks: [
-  {
-    "type": "p",
-    "text": "A prompt is the instruction and information you give a model to guide its response."
-  },
   {
     "type": "flow",
     "steps": [
@@ -40,6 +40,12 @@ export const pePracticalWalkthroughModule: Module = {
       "Input text",
       "Model",
       "Pune"
+    ],
+    "details": [
+      "Tell the model the exact task and output format: “Extract just the city. Return one word.”",
+      "Pass the raw data cleanly separated from instructions: “Asha lives in Pune.”",
+      "The LLM conditions on both the rule and the input text to score the best continuation.",
+      "Outputs exactly “Pune” — and stops cleanly without extra filler words."
     ]
   },
   {
@@ -48,11 +54,11 @@ export const pePracticalWalkthroughModule: Module = {
   },
   {
     "type": "p",
-    "text": "Extract just the city from “Asha lives in Pune”. Return one word."
+    "text": "Prompt — Extract just the city from “Asha lives in Pune”. Return one word."
   },
   {
     "type": "p",
-    "text": "Pune. The instruction selects the field and the format tells the model when to stop."
+    "text": "Output — Pune. The instruction selects the field and the format tells the model when to stop."
   },
   {
     "type": "h2",
@@ -64,12 +70,39 @@ export const pePracticalWalkthroughModule: Module = {
     "text": "A user types “Summarise this order”. One reply might describe the items, another might include a shipping address. Before writing the prompt, decide what the next person or program actually needs."
   },
   {
-    "type": "p",
-    "text": "Try this input. “Order B12 contains two books. Total ₹650.” Ask the model to extract the order ID, total in rupees and delivery date. Tell it to use only the text and leave missing fields as null."
+    "type": "table",
+    "headers": [
+      "Version",
+      "Prompt sent",
+      "Why it works (or fails)"
+    ],
+    "rows": [
+      [
+        "Vague",
+        "“Summarise this order.”",
+        "Ambiguous fields, free-form text, hard to parse"
+      ],
+      [
+        "Specific",
+        "“Extract order_id, total_inr, delivery_date as JSON. Use only the text; set missing fields to null.”",
+        "Fixed schema, prevents guessing absent dates"
+      ],
+      [
+        "Output",
+        "{\"order_id\":\"B12\",\"total_inr\":650,\"delivery_date\":null}",
+        "Safe for downstream code; null flags missing info"
+      ]
+    ]
   },
   {
-    "type": "p",
-    "text": "A useful result is {\"order_id\":\"B12\",\"total_inr\":650,\"delivery_date\":null}. The null tells your application that the date was absent. A guessed date could trigger a false delivery reminder."
+    "type": "list",
+    "variant": "cards",
+    "items": [
+      "Task & role — State clearly what the model should do (extract, classify, summarize, or draft).",
+      "Context & boundaries — Supply only the relevant text and forbid inventing outside facts.",
+      "Output format — Request JSON, bullet points, or a single label so code can parse it reliably.",
+      "Fallback rule — Explicitly allow null or “unknown” when required details are missing."
+    ]
   },
   {
     "type": "h3",
@@ -77,7 +110,7 @@ export const pePracticalWalkthroughModule: Module = {
   },
   {
     "type": "p",
-    "text": "Parse the text as JSON, check the required fields and compare important values with the order. A perfectly formatted response can still say ₹560. Add an example showing how to handle a missing delivery date if the model frequently guesses."
+    "text": "Warning — Parse the text as JSON, check the required fields, and compare important values against the source order. A perfectly valid JSON object can still say ₹560 instead of ₹650. Add a few-shot example showing how to return null whenever a field is absent."
   },
   {
     "type": "h2",
@@ -86,6 +119,7 @@ export const pePracticalWalkthroughModule: Module = {
   },
   {
     "type": "list",
+    "variant": "cards",
     "ordered": false,
     "items": [
       "Vague → “Explain library rules.” This leaves scope, sources and length open.",
@@ -138,8 +172,14 @@ export const pePracticalWalkthroughModule: Module = {
     "id": "p7-s5"
   },
   {
-    "type": "p",
-    "text": "Give three worked input–output pairs Use a longer timeout Update the model weights"
+    "type": "details",
+    "summary": "Quick check: What does “few-shot prompting” mean? (Three worked pairs, longer timeout, or weight updates)",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Give three worked input–output pairs inside the prompt. Zero-shot gives no examples; few-shot demonstrates the exact pattern and edge cases (like returning null for missing fields) without touching model weights."
+      }
+    ]
   },
   {
     "type": "h2",
@@ -183,8 +223,14 @@ export const pePracticalWalkthroughModule: Module = {
         ]
       },
       {
-        "type": "p",
-        "text": "Try “Nine books” with R1. Why does the function accept it? Check your reasoningThe function checks the structure and ID only. Compare the number with the source text to catch the error. Try R9 to see a rejected ID."
+        "type": "details",
+        "summary": "Quick recap — Try “Nine books” with R1. Why does the function accept it?",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The function checks the structure and ID only. Compare the number with the source text to catch the error. Try R9 to see a rejected ID."
+          }
+        ]
       }
     ]
   }

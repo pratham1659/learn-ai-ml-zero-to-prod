@@ -1165,12 +1165,12 @@ export const genaiLifecycleGuideModule: Module = {
         sectionLabel: "GenAI Walkthrough",
         difficulty: "Intermediate",
         readTime: "5 min read",
-        leadParagraphs: [],
+        leadParagraphs: [
+          "Retrieval-augmented generation (RAG) finds the most relevant passages from your own documents first, then hands those passages to the LLM so it can answer with grounded evidence and citations.",
+          "Think of an open-book exam. Instead of forcing the model to memorize a 200-page handbook inside its weights, RAG flips to the right page at question time and lets the model read the exact rule before writing its answer.",
+          "Updating knowledge becomes cheap and instant: refresh the document index when policies change, with zero retraining required.",
+        ],
         richBlocks: [
-  {
-    "type": "p",
-    "text": "Retrieval-augmented generation (RAG) means finding relevant information and giving it to a model before it answers."
-  },
   {
     "type": "flow",
     "steps": [
@@ -1178,6 +1178,12 @@ export const genaiLifecycleGuideModule: Module = {
       "Find policy",
       "Read evidence",
       "Cite answer"
+    ],
+    "details": [
+      "The user asks a question such as “Can I return this after a week?”",
+      "Search embeds the question and pulls the top matching passages (e.g. 10-day return rule).",
+      "The retrieved chunk is injected right into the prompt alongside clear grounding instructions.",
+      "The LLM writes a concise answer referencing the rule ID or page number — or returns unknown if absent."
     ]
   },
   {
@@ -1186,11 +1192,11 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "A student asks “Can I return this after a week?” The shop policy says returns are accepted within 10 days with a receipt."
+    "text": "Prompt — A student asks “Can I return this after a week?” The shop policy says returns are accepted within 10 days with a receipt."
   },
   {
     "type": "p",
-    "text": "Yes, after 7 days you are within the 10-day window. Bring the receipt. Both the time limit and condition come from the policy."
+    "text": "Output — Yes, after 7 days you are within the 10-day window. Bring the receipt. Both the time limit and condition come from the policy."
   },
   {
     "type": "h2",
@@ -1199,23 +1205,44 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "The handbook is 200 pages long. A student asks “Can I renew a reserved book?” Sending the entire handbook for every question wastes context and can bury the relevant exception."
+    "text": "The handbook is 200 pages long. A student asks “Can I renew a reserved book?” Sending the entire handbook for every question wastes context and can bury the relevant exception. Split RAG cleanly into two phases:"
   },
   {
-    "type": "p",
-    "text": "Before anyone asks, split the handbook by headings. Keep each rule with its exceptions and save the page number. Create an embedding for each passage and store it in an index. This preparation is called indexing."
-  },
-  {
-    "type": "p",
-    "text": "When the question arrives, search for matching passages. Page 18 says “Books can be renewed once unless another reader has reserved them.” Give the question and that exact passage to the model. A useful answer is “No. A reservation prevents renewal under the rule on page 18.”"
+    "type": "list",
+    "variant": "cards",
+    "items": [
+      "Indexing time (before users ask) — Split the handbook by headings while keeping each rule and its exceptions together, save page numbers, embed each chunk, and store it in an index.",
+      "Query time (while users wait) — Embed the question, retrieve the top matching chunks (e.g. page 18), and pass those exact passages to the LLM to write a cited reply."
+    ]
   },
   {
     "type": "h3",
     "text": "8.3 Where do you look if the answer is wrong?"
   },
   {
-    "type": "p",
-    "text": "Inspect the retrieved text first. If page 18 is missing, improve search. If the exception was split away, change chunk boundaries. If the whole rule was visible, inspect the generation instructions. This separates three failures that look identical to the student."
+    "type": "table",
+    "headers": [
+      "Symptom",
+      "Where the bug lives",
+      "What to fix"
+    ],
+    "rows": [
+      [
+        "Page 18 was never retrieved",
+        "Retrieval / Index",
+        "Improve embeddings, add BM25 hybrid search, or rerank"
+      ],
+      [
+        "Rule found, exception cut off",
+        "Chunking boundaries",
+        "Split by headings/paragraphs or increase overlap"
+      ],
+      [
+        "Whole rule visible, wrong reply",
+        "Prompt / Generation",
+        "Tighten instructions, allow abstention, check temp"
+      ]
+    ]
   },
   {
     "type": "h2",
@@ -1224,6 +1251,7 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "list",
+    "variant": "cards",
     "ordered": false,
     "items": [
       "Chunking → Keep “Renew once” and “except reserved books” together. Splitting off the exception can reverse the advice.",
@@ -1276,8 +1304,14 @@ export const genaiLifecycleGuideModule: Module = {
     "id": "p8-s5"
   },
   {
-    "type": "p",
-    "text": "Font size Index contents and retrieval ranking Output length"
+    "type": "details",
+    "summary": "Quick check: If page 18 is missing from the prompt, what should you inspect first? (Font size, Index & retrieval ranking, or Output length)",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Index contents and retrieval ranking. Always verify that the right evidence reached the model before tweaking generation prompts or output length."
+      }
+    ]
   },
   {
     "type": "h2",
@@ -1321,8 +1355,14 @@ export const genaiLifecycleGuideModule: Module = {
         ]
       },
       {
-        "type": "p",
-        "text": "Try “What is the library parking fee?” Why might the answer look relevant but be useless? Check your reasoningLibrary matches R3, which contains no parking price. A shared word is weak evidence. Add an answerability check and include questions with no supporting document in evaluation."
+        "type": "details",
+        "summary": "Quick recap — Try “What is the library parking fee?” Why might the answer look relevant but be useless?",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Library matches R3, which contains no parking price. A shared word is weak evidence. Add an answerability check and include questions with no supporting document in evaluation."
+          }
+        ]
       }
     ]
   }

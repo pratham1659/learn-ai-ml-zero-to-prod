@@ -26,13 +26,13 @@ export const agentPracticalWalkthroughModule: Module = {
       blogDoc: {
         sectionLabel: 'Agent Walkthrough',
         difficulty: 'Intermediate',
-        readTime: '4 min read',
-        leadParagraphs: [],
+        readTime: '5 min read',
+        leadParagraphs: [
+          'An AI agent uses an LLM as a decision-maker inside a loop: given a goal, it picks a tool, reads the real result, and decides whether to take another step or return the final answer.',
+          'Think of an engineer debugging an incident rather than answering from memory. Instead of guessing whether a service is up or a seat is available, they call a lookup tool, inspect what came back, and adapt their next move based on evidence.',
+          'Because agents take actions dynamically, every production agent needs input validation, permission checks before write actions, and a strict maximum step limit so it never loops forever.',
+        ],
         richBlocks: [
-  {
-    "type": "p",
-    "text": "An AI agent uses a model to decide which step to take next to reach a goal."
-  },
   {
     "type": "flow",
     "steps": [
@@ -40,6 +40,12 @@ export const agentPracticalWalkthroughModule: Module = {
       "Choose tool",
       "Read result",
       "Decide next step"
+    ],
+    "details": [
+      "The user gives a goal: “Find a train before noon with an available seat.”",
+      "The model proposes a tool call with structured arguments (e.g. search_trains(before=\"12:00\")).",
+      "Your application validates the arguments, runs the Python function safely, and returns real data.",
+      "The model inspects the result — either calling another tool (check_seats) or replying to the user."
     ]
   },
   {
@@ -48,11 +54,11 @@ export const agentPracticalWalkthroughModule: Module = {
   },
   {
     "type": "p",
-    "text": "Find a train before noon with an available seat."
+    "text": "Prompt — Find a train before noon with an available seat."
   },
   {
     "type": "p",
-    "text": "The agent searches departures, checks seats and suggests the 10 AM train if a seat is available. Booking needs a separate decision."
+    "text": "Output — The agent searches departures, checks seats and suggests the 10 AM train if a seat is available. Booking needs a separate decision."
   },
   {
     "type": "h2",
@@ -61,23 +67,40 @@ export const agentPracticalWalkthroughModule: Module = {
   },
   {
     "type": "p",
-    "text": "You ask “What date is 14 days after 10 June 2026?” The model can propose a call to a date calculator. A tool is ordinary code with a defined purpose and inputs."
+    "text": "You ask “What date is 14 days after 10 June 2026?” The model never actually executes Python itself — it proposes a structured function call, your code validates and executes it, and the result is sent back so the model can phrase the final reply."
   },
   {
-    "type": "p",
-    "text": "The model proposes start = 2026-06-10 and days = 14. Your program checks that the date is valid and the duration is allowed. It runs the function and gets 2026-06-24. The model can now say “Your due date is 24 June.”"
-  },
-  {
-    "type": "p",
-    "text": "An agent can continue when the result changes the plan. If the library is closed that day, it might request the closure policy before suggesting a new date. Give the agent a stopping rule so it cannot repeat the same failed lookup indefinitely."
+    "type": "table",
+    "headers": [
+      "Pattern",
+      "Who chooses the next step?",
+      "Best for"
+    ],
+    "rows": [
+      [
+        "Fixed workflow",
+        "Your Python code (predictable order)",
+        "Same steps every time (fetch → extract → save)"
+      ],
+      [
+        "AI Agent",
+        "The LLM based on live observations",
+        "Branching tasks where step 2 depends on step 1"
+      ]
+    ]
   },
   {
     "type": "h3",
     "text": "9.3 Where do LangChain, LangGraph and MCP fit?"
   },
   {
-    "type": "p",
-    "text": "LangChain helps combine model calls and tools. LangGraph can represent steps, decisions and saved state. MCP describes a common way to expose tools and resources to compatible applications. Start by writing the date function yourself so the role of each layer stays clear."
+    "type": "list",
+    "variant": "cards",
+    "items": [
+      "LangChain — Connects model calls, prompts, retrievers, and tool schemas with clean building blocks.",
+      "LangGraph — Orchestrates branching loops, retries, saved state, and human-in-the-loop checkpoints.",
+      "MCP (Model Context Protocol) — Standardizes how external tools and data sources plug into any compatible AI app."
+    ]
   },
   {
     "type": "h2",
@@ -86,6 +109,7 @@ export const agentPracticalWalkthroughModule: Module = {
   },
   {
     "type": "list",
+    "variant": "cards",
     "ordered": false,
     "items": [
       "Read → “Is book B7 available?” needs a current catalogue lookup. A policy document cannot tell you who borrowed it today.",
@@ -138,8 +162,14 @@ export const agentPracticalWalkthroughModule: Module = {
     "id": "p9-s5"
   },
   {
-    "type": "p",
-    "text": "How do I renew? What does renewal mean? Is B7 available right now?"
+    "type": "details",
+    "summary": "Quick check: Which question needs a live tool call instead of RAG policy docs? (How do I renew?, What does renewal mean?, or Is B7 available right now?)",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "“Is B7 available right now?” — live availability changes moment to moment and lives inside a database/API, not inside a static handbook."
+      }
+    ]
   },
   {
     "type": "h2",
@@ -173,16 +203,24 @@ export const agentPracticalWalkthroughModule: Module = {
         "code": "from datetime import date, timedelta\ndef due_date(start, days):\n    if type(days) is not int or not 1 <= days <= 60:\n        raise ValueError(\"Days must be 1 to 60\")\n    return str(date.fromisoformat(start) + timedelta(days=days))\n\ntools = {\"due_date\": due_date}\nproposal = {\"name\":\"due_date\",\"args\":{\"start\":\"2026-06-10\",\"days\":14}}\nif proposal[\"name\"] in tools:\n    print(tools[proposal[\"name\"]](**proposal[\"args\"]))"
       },
       {
-        "type": "p",
-        "text": "Output"
+        "type": "details",
+        "summary": "Show output",
+        "blocks": [
+          {
+            "type": "code",
+            "code": "2026-06-24"
+          }
+        ]
       },
       {
-        "type": "code",
-        "code": "2026-06-24"
-      },
-      {
-        "type": "p",
-        "text": "Change the start to 2026-12-25. What does the model need to know to calculate the date reliably? Check your reasoningThe tool returns 2027-01-08. The application must establish the policy first, including whether holidays or the first day count."
+        "type": "details",
+        "summary": "Quick recap — Change the start to 2026-12-25. What does the model need to know to calculate the date reliably?",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The tool returns 2027-01-08. The application must establish the policy first, including whether holidays or the first day count."
+          }
+        ]
       }
     ]
   }
