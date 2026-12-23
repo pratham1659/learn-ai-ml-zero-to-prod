@@ -8886,16 +8886,19 @@ ol {
 .lesson-main.is-blog-wide {
   max-width: 1240px;
   padding-left: calc(28px + 1cm);
+  padding-right: calc(28px + 1cm);
 }
 
 .lesson-main.is-blog-wide.has-collapsed-pill {
   padding-left: calc(48px + 2cm);
+  padding-right: calc(28px + 1cm);
 }
 
 @media (max-width: 900px) {
   .lesson-main.is-blog-wide,
   .lesson-main.is-blog-wide.has-collapsed-pill {
     padding-left: 16px;
+    padding-right: 16px;
   }
 }
 
