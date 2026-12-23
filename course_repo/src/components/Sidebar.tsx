@@ -148,7 +148,7 @@ export function Sidebar({
                             type="button"
                             className={`sidebar__item ${isActive ? 'is-active' : ''} ${
                               isDone ? 'is-done' : ''
-                            } ${isLab ? 'is-lab' : ''}`}
+                            }`}
                             onClick={() => {
                               onSelectLesson(lesson.id);
                               onCloseMobile();

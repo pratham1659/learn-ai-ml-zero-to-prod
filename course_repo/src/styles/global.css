@@ -10929,10 +10929,6 @@ ol {
   color: var(--role-b-ink);
 }
 
-.sidebar__item.is-lab {
-  border-left: 2.5px solid var(--role-b);
-}
-
 .blog-rich {
   display: flex;
   flex-direction: column;
