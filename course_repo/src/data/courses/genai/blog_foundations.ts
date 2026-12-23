@@ -217,9 +217,11 @@ export const genaiBlogFoundations: Module = {
       {
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
-        readTime: '2 min read',
+        readTime: '4 min read',
         leadParagraphs: [
-          'An LLM is a neural network trained on large amounts of text or other tokenized data to model language patterns.',
+          'A large language model (LLM) is a neural network trained on huge amounts of text and code so it can understand instructions and generate human-like language one token at a time.',
+          'Think of it like autocomplete on steroids. Your phone keyboard guesses the next word in a text message; an LLM looks at paragraphs of context and guesses the next word, symbol, or line of code so accurately that it can write summaries, answer questions, and debug software.',
+          'It is called “large” for two reasons: it learns from massive datasets (books, docs, web pages, and code repositories), and it stores those learned patterns inside billions of adjustable numbers called parameters.',
         ],
         checklist: [
           {
@@ -247,6 +249,60 @@ export const genaiBlogFoundations: Module = {
             { id: 'fit', label: 'Task output', sublabel: 'chat / code / extract', detail: 'Quality depends on data, tuning, and task fit—not parameter count alone.', tone: 'sage' },
           ],
         },
+        richBlocks: [
+          { type: 'h2', text: 'Four Everyday LLM Examples' },
+          {
+            type: 'list',
+            variant: 'cards',
+            items: [
+              'Chat & explanations — Explaining a Python traceback or HTTP 502 Bad Gateway error in plain English.',
+              'Code generation — Turning a short request into a working SQL query, unit test, or FastAPI route.',
+              'Summarization — Condensing a long pull request or incident log into three clear bullet points.',
+              'Structured extraction — Pulling clean JSON like {"service":"auth", "status":502} from messy text.',
+            ],
+          },
+          { type: 'h3', text: 'Watch One Reply Get Built Step by Step' },
+          {
+            type: 'flow',
+            steps: ['Prompt + context', 'Score next tokens', 'Append & repeat', 'Final reply'],
+            details: [
+              'Your question, system instructions, and any retrieved documents are tokenized and placed into the context window.',
+              'Transformer layers compute a probability score for every possible next token in the vocabulary.',
+              'One token is picked, added to the end of the text, and fed right back in to predict the token after it.',
+              'The loop stops once the model outputs an end-of-sequence token or hits your max length limit.',
+            ],
+          },
+          { type: 'h3', text: 'LLM vs Small Model vs Chatbot' },
+          {
+            type: 'table',
+            headers: ['Term', 'What it actually is', 'Example'],
+            rows: [
+              ['LLM (the engine)', 'A general-purpose neural network predicting tokens', 'GPT, Claude, Llama, Mistral models'],
+              ['Specialist / Small model', 'A smaller, faster model tuned for one narrow task', 'Spam classifier, sentiment tagger, reranker'],
+              ['Chatbot / AI app', 'A full product wrapping an LLM with UI, history & tools', 'Chat interface connected to search and docs'],
+            ],
+          },
+          {
+            type: 'details',
+            summary: 'Quick check: Is a chatbot the same thing as an LLM?',
+            blocks: [
+              {
+                type: 'p',
+                text: 'No. The LLM is just the prediction engine that generates tokens. A chatbot is the full application around it — storing conversation history, adding system instructions, rendering the UI, and optionally calling search or database tools.',
+              },
+            ],
+          },
+          {
+            type: 'details',
+            summary: 'Interview challenge — Does a larger LLM always outperform a smaller one?',
+            blocks: [
+              {
+                type: 'p',
+                text: 'No. Data quality, instruction tuning, prompt design, and task fit often matter more than raw parameter count. A well-tuned smaller model can beat a larger model on focused tasks like JSON extraction, classification, or fast low-latency search.',
+              },
+            ],
+          },
+        ],
       }
     ),
     makeBlogLesson(
