@@ -262,6 +262,22 @@ export const genaiLifecycleGuideModule: Module = {
   },
   {
     "type": "p",
+    "text": "Prompt — “The capital of India is ____.”"
+  },
+  {
+    "type": "list",
+    "variant": "chips",
+    "items": [
+      "The",
+      "capital",
+      "of",
+      "India",
+      "is",
+      "____"
+    ]
+  },
+  {
+    "type": "p",
     "text": "You can probably finish this without thinking. What would the computer need to do? First, a tokenizer breaks the sentence into pieces called tokens. It replaces each piece with a number from a vocabulary. These numbers are identifiers, like roll numbers in a classroom. A bigger ID does not mean a more important word."
   },
   {
