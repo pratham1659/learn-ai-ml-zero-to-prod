@@ -8884,14 +8884,14 @@ ol {
    ===================================================================== */
 
 .lesson-main.is-blog-wide {
-  max-width: 1240px;
-  padding-left: calc(28px + 1cm);
-  padding-right: calc(28px + 1cm);
+  max-width: 100%;
+  padding: 24px 28px 56px;
 }
 
 .lesson-main.is-blog-wide.has-collapsed-pill {
-  padding-left: calc(48px + 2cm);
-  padding-right: calc(28px + 1cm);
+  padding-top: 24px;
+  padding-left: 72px;
+  padding-right: 28px;
 }
 
 @media (max-width: 900px) {
