@@ -2,6 +2,7 @@ import type { BlogLessonData } from '../../../types/blog';
 import type { Lesson, Module } from '../../../types/course';
 import { genaiContextEngineeringModule } from '../genai/blog_context_scale';
 import { peAdvancedOpsModule } from './blog_advanced_prompting';
+import { pePracticalWalkthroughModule } from './prompt_walkthrough';
 
 const EMPTY_CODE = { filename: 'concept.py', snippet: '' };
 
@@ -365,4 +366,5 @@ print(authorize_invoice(doc, max_auto_limit=1000.0))`,
   },
   peAdvancedOpsModule,
   { ...genaiContextEngineeringModule, order: 3 },
+  pePracticalWalkthroughModule,
 ];

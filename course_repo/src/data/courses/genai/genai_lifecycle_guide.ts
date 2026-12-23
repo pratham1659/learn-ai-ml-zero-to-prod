@@ -1,118 +1,1045 @@
-import type { BlogLessonData } from '../../../types/blog';
-import type { Lesson, Module } from '../../../types/course';
-
-const EMPTY_CODE = { filename: 'genai_guide.py', snippet: '' };
-
-function makeGuideLesson(
-  id: string,
-  order: number,
-  title: string,
-  shortTitle: string,
-  tagline: string,
-  blogDoc: BlogLessonData
-): Lesson {
-  return {
-    id,
-    moduleId: 'genai-end-to-end-flow',
-    order,
-    title,
-    shortTitle,
-    duration: blogDoc.readTime,
-    tagline,
-    analogy: { title: blogDoc.sectionLabel, body: tagline },
-    keyTakeaways: [],
-    nodes: [],
-    edges: [],
-    steps: [],
-    code: blogDoc.codeExamples?.[0] ?? blogDoc.code ?? EMPTY_CODE,
-    quiz: {
-      question: `Review check for ${shortTitle}`,
-      options: ['Read complete'],
-      correctIndex: 0,
-      explanation: tagline,
-    },
-    blogDoc,
-  };
-}
+import type { Module } from '../../../types/course';
 
 export const genaiLifecycleGuideModule: Module = {
-  id: 'genai-end-to-end-flow',
+  id: "genai-end-to-end-flow",
   order: 2,
-  title: 'End-to-End LLM Request Lifecycle',
-  shortTitle: 'LLM Lifecycle',
-  description:
-    'See how AI, ML, Deep Learning, GenAI, RAG, live tools, temperature sampling, and evaluation connect across one real user request — before, during, and after the answer.',
-  tone: 'sage',
+  title: "Generative AI Complete Walkthrough",
+  shortTitle: "GenAI Walkthrough",
+  description: "Full step-by-step explanations covering AI, ML, DL, GenAI, tokens, temperature, embeddings, RAG, and how every piece connects across a real request \u2014 with examples, diagrams, code, and interview Q&A.",
+  tone: "sage",
   lessons: [
-    makeGuideLesson(
-      'genai-guide-lifecycle-branches',
-      1,
-      'How All AI Pieces Work Together (Before, While & After a Reply)',
-      'Before, While & After',
-      'Trace one user question through Policy (RAG) vs Live Data (Tool) branches, plus where pretraining ends and evaluation begins.',
+    {
+      id: "genai-guide-ai-ml-dl-llm",
+      moduleId: "genai-end-to-end-flow",
+      order: 1,
+      title: "What is artificial intelligence?",
+      shortTitle: "AI, ML, DL & GenAI",
+      duration: "6 min read",
+      tagline: "What AI, ML, deep learning, and Generative AI are — how LLMs pick continuations, where knowledge comes from, examples, and interview Q&A.",
+      analogy: { title: "GenAI Walkthrough", body: "What AI, ML, deep learning, and Generative AI are — how LLMs pick continuations, where knowledge comes from, examples, and interview Q&A." },
+      keyTakeaways: [],
+      nodes: [],
+      edges: [],
+      steps: [],
+      code: { filename: 'example.py', snippet: '' },
+      quiz: { question: "Review check for AI, ML, DL & GenAI", options: ['Read complete'], correctIndex: 0, explanation: "What AI, ML, deep learning, and Generative AI are — how LLMs pick continuations, where knowledge comes from, examples, and interview Q&A." },
+      blogDoc: {
+        sectionLabel: "GenAI Walkthrough",
+        difficulty: "Beginner",
+        readTime: "6 min read",
+        leadParagraphs: [],
+        richBlocks: [
+  {
+    "type": "p",
+    "text": "Artificial intelligence (AI) is the field of building computers that can perform tasks such as recognising speech or planning a route."
+  },
+  {
+    "type": "h2",
+    "text": "1.2 What is machine learning?",
+    "id": "p1-s2"
+  },
+  {
+    "type": "p",
+    "text": "Machine learning (ML) is a way for computers to learn patterns from examples. A spam filter learns from emails marked spam or safe."
+  },
+  {
+    "type": "h2",
+    "text": "How are AI, ML, deep learning and GenAI related?",
+    "id": "p1-s3"
+  },
+  {
+    "type": "p",
+    "text": "Imagine three photo apps. One sorts photos using a rule you write. Another learns from labelled photos to recognise cats. A third writes a sentence describing the photo. All three can be part of an AI system, but they solve different problems."
+  },
+  {
+    "type": "tree",
+    "root": {
+      "title": "Artificial intelligence (AI)",
+      "note": "The broad field of building intelligent systems",
+      "highlight": true,
+      "children": [
+        {
+          "title": "Rule-based reasoning",
+          "note": "Apply rules written by people"
+        },
+        {
+          "title": "Machine learning (ML)",
+          "note": "Learn patterns from examples",
+          "highlight": true,
+          "children": [
+            {
+              "title": "Classical ML",
+              "note": "A decision tree predicts a price range"
+            },
+            {
+              "title": "Deep learning (DL)",
+              "note": "Learn using many layers of calculations",
+              "highlight": true,
+              "children": [
+                {
+                  "title": "Classification",
+                  "note": "Give a photo the label “cat”"
+                },
+                {
+                  "title": "Modern generative AI",
+                  "note": "Create content from learned patterns",
+                  "highlight": true,
+                  "children": [
+                    {
+                      "title": "Generative language models",
+                      "note": "Write “A cat sleeps on a blue chair.”",
+                      "highlight": true
+                    },
+                    {
+                      "title": "Image and audio generators",
+                      "note": "Create a picture or a sound clip"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "caption": "Read the dark green path from top to bottom. Each indentation shows a more specific example. The pale branches show other choices."
+  },
+  {
+    "type": "p",
+    "text": "What does deep mean? Think of looking at a cat photo. An early layer might respond to edges. Later layers can combine those signals into textures, ears and larger shapes. The model learns useful combinations from examples. You do not have to write a rule for each possible ear shape."
+  },
+  {
+    "type": "p",
+    "text": "Why does GenAI appear under deep learning? Most modern text and image generators use deep neural networks. Deep learning describes how a model is built. Generative describes what it can do. The tree illustrates a common route. Older generative models can also work without deep networks, and one model can perform several tasks."
+  },
+  {
+    "type": "p",
+    "text": "Check your understanding. A photo app returns “cat, 98%”. A second app creates a picture of a cat wearing glasses. Which one generated new content?"
+  },
+  {
+    "type": "details",
+    "summary": "Show the reasoning",
+    "blocks": [
       {
-        sectionLabel: 'LLM Lifecycle',
-        difficulty: 'Beginner',
-        readTime: '4 min read',
-        leadParagraphs: [
-          'A production AI app splits cleanly into three moments: BEFORE the question (pretraining, indexing docs), WHILE the user waits (routing to RAG or live tools, generating tokens), and AFTER the reply (validation, citations, logging, and evaluation).',
-        ],
-        diagram: {
-          caption: 'The two core branches inside modern AI apps: Policy/Docs (RAG) vs Live State (Tools).',
-          steps: [
-            { id: 'pre', label: 'Before Question', sublabel: 'train & index', detail: 'Weights are frozen from training; handbooks/docs are chunked and embedded.', tone: 'stone' },
-            { id: 'q', label: 'User Question', sublabel: 'route intent', detail: 'Does this need static docs (RAG) or live mutable data (API/DB tool)?', tone: 'sky' },
-            { id: 'br', label: 'RAG or Tool Branch', sublabel: 'fetch evidence', detail: 'RAG fetches passages (e.g. renewal policy); Tools query live due dates or APIs.', tone: 'amber' },
-            { id: 'aft', label: 'After Reply', sublabel: 'verify & log', detail: 'Schema checks, page citations, latency tracking, and offline eval scoring.', tone: 'sage' },
-          ],
-        },
-        callout: {
-          kind: 'warning',
-          title: 'Interview Question: Does an LLM Automatically Search the Internet?',
-          body: 'NO. A bare LLM predicts tokens strictly from frozen training weights and the prompt you send. Live web search, private docs, or database lookups only happen when YOUR application explicitly wires a search/retrieval tool around the model.',
-        },
-        codeExamples: [
-          {
-            filename: 'next_token_sampling.py',
-            label: 'Token Choices & Temperature',
-            snippet: `import random
-
-# Illustrative probabilities (invented teaching numbers, not a live API call)
-choices = {"New Delhi": 85, "Mumbai": 8, "Bangalore": 5, "Chennai": 2}
-greedy = max(choices, key=choices.get)
-sampled = random.choices(list(choices), weights=list(choices.values()), k=5)
-
-print("Greedy (always top probability):", greedy)
-print("5 weighted samples:", sampled)`,
-            note: 'Higher temperature flattens probability gaps so lower-rank words get picked more often; temperature 0 stays near-deterministic.',
-          },
-        ],
+        "type": "p",
+        "text": "The first picked a class and assigned a score. The second produced new pixels. Both could use deep learning. Only the second task requires image generation."
       }
-    ),
-
-    makeGuideLesson(
-      'genai-guide-rag-debugging',
-      2,
-      'Debugging RAG & Why Keyword Search Still Matters',
-      'Debugging RAG Answers',
-      'Where to look first when a handbook assistant gives a wrong answer — plus the hotel-search analogy for combining embeddings with exact keywords.',
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "1.3 What is Generative AI?",
+    "id": "p1-s4"
+  },
+  {
+    "type": "p",
+    "text": "Generative AI is a type of artificial intelligence that learns patterns from existing data and uses those patterns to generate new content."
+  },
+  {
+    "type": "p",
+    "text": "It can generate"
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "items": [
+      "Text",
+      "Images",
+      "Videos",
+      "Music",
+      "Programming code",
+      "Speech",
+      "Structured data"
+    ]
+  },
+  {
+    "type": "flow",
+    "steps": [
+      "Request",
+      "Language model",
+      "New text"
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Example 1 — Text generation"
+  },
+  {
+    "type": "p",
+    "text": "Write a polite reminder about a book due tomorrow."
+  },
+  {
+    "type": "p",
+    "text": "Please remember to return your book tomorrow. Thank you!"
+  },
+  {
+    "type": "h3",
+    "text": "Example 2 — Code generation"
+  },
+  {
+    "type": "p",
+    "text": "Write a Python function that doubles a number."
+  },
+  {
+    "type": "p",
+    "text": "def double(n): return n * 2 print(double(6)) # 12"
+  },
+  {
+    "type": "h3",
+    "text": "Example 3 — Structured data"
+  },
+  {
+    "type": "p",
+    "text": "Extract the city and name from “Asha lives in Pune”."
+  },
+  {
+    "type": "p",
+    "text": "{\"name\":\"Asha\", \"city\":\"Pune\"}"
+  },
+  {
+    "type": "h2",
+    "text": "1.4 How does an LLM generate text?",
+    "id": "p1-s5"
+  },
+  {
+    "type": "p",
+    "text": "A large language model (LLM) learns patterns in language. A common way it writes an answer is to predict one small piece of text, append it to the text so far and repeat."
+  },
+  {
+    "type": "h3",
+    "text": "Step 1 — Start with a sentence"
+  },
+  {
+    "type": "p",
+    "text": "You can probably finish this without thinking. What would the computer need to do? First, a tokenizer breaks the sentence into pieces called tokens. It replaces each piece with a number from a vocabulary. These numbers are identifiers, like roll numbers in a classroom. A bigger ID does not mean a more important word."
+  },
+  {
+    "type": "h3",
+    "text": "Step 2 — Use the context"
+  },
+  {
+    "type": "p",
+    "text": "The model converts the IDs into lists of numbers called embeddings. Its layers combine information across the sentence. “Capital” could mean money, a city or an uppercase letter. “Of India” helps narrow the likely meaning to a city. Later, Phase 6 explains how attention helps combine these clues."
+  },
+  {
+    "type": "h3",
+    "text": "Step 3 — Compare possible continuations"
+  },
+  {
+    "type": "p",
+    "text": "The model gives every possible next token a score. A calculation called softmax converts those scores into probabilities adding up to 100%. For a first example, pretend each city below is a single choice."
+  },
+  {
+    "type": "bars",
+    "title": "Illustrative next-choice probabilities",
+    "items": [
       {
-        sectionLabel: 'LLM Lifecycle',
-        difficulty: 'Intermediate',
-        readTime: '3 min read',
-        leadParagraphs: [
-          'Imagine searching for a hotel: embeddings catch meaning ("quiet stay near airport" matches "soundproof terminal inn"), while keyword search catches exact identifiers ("Room 402B", error codes, SKUs). Strong RAG pipelines keep BOTH.',
-        ],
-        table: {
-          headers: ['Symptom', 'First Place to Check', 'Fastest Fix'],
-          rows: [
-            ['Right doc exists, never retrieved', 'Chunking & embedding recall', 'Tune chunk size/overlap, add BM25 hybrid search'],
-            ['Wrong doc ranked #1', 'Retrieval ranking', 'Add metadata filters + cross-encoder reranker'],
-            ['Right doc retrieved, wrong answer', 'Prompt & grounding', 'Tighten prompt constraints, require quotes/citations'],
-            ['Confident fake answer on unseen topic', 'Missing abstention rule', 'Add similarity threshold + explicit "not covered" fallback'],
-          ],
-        },
+        "label": "New Delhi · 85%",
+        "pct": 85.0
+      },
+      {
+        "label": "Mumbai · 8%",
+        "pct": 8.0
+      },
+      {
+        "label": "Bangalore · 5%",
+        "pct": 5.0
+      },
+      {
+        "label": "Chennai · 2%",
+        "pct": 2.0
       }
-    ),
+    ],
+    "caption": "These are invented teaching numbers. A real model scores tokens across its vocabulary. New Delhi may require multiple steps. The 85% describes a choice in this example, not a verified probability of truth."
+  },
+  {
+    "type": "h3",
+    "text": "Step 4 — Choose and repeat"
+  },
+  {
+    "type": "p",
+    "text": "Choosing the highest score is called greedy decoding. Sampling instead draws from the distribution. Imagine 100 tickets, 85 marked New Delhi. Picking one at random usually gives New Delhi, but another ticket can win."
+  },
+  {
+    "type": "list",
+    "ordered": true,
+    "items": [
+      "Start with “The capital of India is”.",
+      "Suppose the next token adds “ New”. The model now sees “The capital of India is New”.",
+      "Using that updated text, it predicts “ Delhi”.",
+      "It may add a full stop and then a special end token. An application can also stop generation at a length limit."
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Step 5 — Try the selection in Python"
+  },
+  {
+    "type": "code",
+    "code": "choices = {\"New Delhi\": 85, \"Mumbai\": 8,\n           \"Bangalore\": 5, \"Chennai\": 2}\nwinner = max(choices, key=choices.get)\nprint(winner)  # New Delhi"
+  },
+  {
+    "type": "p",
+    "text": "Here we supplied the numbers ourselves. The code demonstrates only the choice. Change Mumbai to 90 and New Delhi to 3. The program will now choose Mumbai even though the capital has not changed. This shows why picking the largest score cannot check a fact."
+  },
+  {
+    "type": "h2",
+    "text": "1.5 Where does the knowledge come from?",
+    "id": "p1-s6"
+  },
+  {
+    "type": "p",
+    "text": "Training is practice with feedback. Suppose a training sequence says “A puppy is a young dog”. The model sees the prefix and predicts what follows. If it gives “dog” a low probability, the error provides a signal to adjust its internal numbers. Repeating this across many examples helps it learn patterns that work on new sentences."
+  },
+  {
+    "type": "p",
+    "text": "Inference is using those learned numbers. If you ask “What do we call a young dog?”, the model can produce “puppy” even though your question uses a different word order. Ordinary chat generation keeps the learned weights fixed. A new message can change the answer by changing the context."
+  },
+  {
+    "type": "h3",
+    "text": "Interview question — Does an LLM automatically search the internet?"
+  },
+  {
+    "type": "p",
+    "text": "No. A model can generate from its learned patterns and the text it receives. A chat application can separately call a search tool and supply results. For a question about today’s train schedule, the application needs a current source."
+  },
+  {
+    "type": "h2",
+    "text": "Three more examples",
+    "id": "p1-s7"
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "items": [
+      "Classify → “Can I keep this book longer?” becomes the label renewal.",
+      "Retrieve → The app finds rule R2, “A book may be renewed once.”",
+      "Generate → The model writes “Yes, you can renew it once.” A fluent answer can still be wrong if a condition is missing."
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Interview Q&A",
+    "id": "p1-s8"
+  },
+  {
+    "type": "p",
+    "text": "Answer aloud, then open each question to compare."
+  },
+  {
+    "type": "details",
+    "summary": "How is classification different from generation?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "A classifier chooses a label such as reminder. A generator writes the actual reminder. A language model can do both when given different instructions."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Is a chatbot the same as a model?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "A model produces predictions. A chatbot also manages the conversation, displays messages and may call search tools."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Practical question · Design the three outputs for “How many books can I borrow?” given R1, “Members can borrow four books.”",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Intent = borrowing limit. Source = R1. Reply = “You can borrow up to four books.” Adding a due date would introduce an unsupported detail."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Quick check",
+    "id": "p1-s9"
+  },
+  {
+    "type": "p",
+    "text": "Generator Retriever Tokenizer"
+  },
+  {
+    "type": "h2",
+    "text": "Go deeper",
+    "id": "p1-s10"
+  },
+  {
+    "type": "details",
+    "summary": "How it works, step by step",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "AI is the broad field of making computers perform tasks such as recognising speech or making decisions. In machine learning, a program learns patterns from examples. Deep learning uses neural networks with many layers. Generative AI describes what a system does when it creates content such as text, images or audio."
+      },
+      {
+        "type": "p",
+        "text": "A large language model (LLM) learns patterns in sequences of text units. A chat app wraps a model with instructions, conversation history and sometimes search or other tools. Those parts can change independently."
+      },
+      {
+        "type": "p",
+        "text": "Imagine a campus library. We’ll build an assistant for it using fictional rules. Our first engineering decision is what the system should return."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Python lab with output",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "# One input, three different outputs. These are examples, not a model call. question = \"Can I keep this book longer?\" outputs = {\"intent\": \"renewal\", \"source\": \"R2\", \"reply\": \"You can renew a book once.\"} for task, value in outputs.items(): print(task, \"→\", value)Outputintent → renewal source → R2 reply → You can renew a book once. Design the three outputs for “How many books can I borrow?” given R1, “Members can borrow four books.”Check your reasoningIntent = borrowing limit. Source = R1. Reply = “You can borrow up to four books.” Adding a due date would introduce an unsupported detail."
+      }
+    ]
+  }
+],
+      },
+    },    {
+      id: "genai-guide-lifecycle-branches",
+      moduleId: "genai-end-to-end-flow",
+      order: 2,
+      title: "How do all these topics work together?",
+      shortTitle: "How It All Connects",
+      duration: "4 min read",
+      tagline: "Before the question, while the reader waits (RAG vs live tool branch), and after the reply.",
+      analogy: { title: "GenAI Walkthrough", body: "Before the question, while the reader waits (RAG vs live tool branch), and after the reply." },
+      keyTakeaways: [],
+      nodes: [],
+      edges: [],
+      steps: [],
+      code: { filename: 'example.py', snippet: '' },
+      quiz: { question: "Review check for How It All Connects", options: ['Read complete'], correctIndex: 0, explanation: "Before the question, while the reader waits (RAG vs live tool branch), and after the reply." },
+      blogDoc: {
+        sectionLabel: "GenAI Walkthrough",
+        difficulty: "Beginner",
+        readTime: "4 min read",
+        leadParagraphs: [],
+        richBlocks: [
+  {
+    "type": "p",
+    "text": "Imagine you are building a library assistant. A reader asks “Can I renew my book, and what will the new due date be?” The answer depends on a written rule, a live record and a calculation. Each part of the course helps solve a different piece."
+  },
+  {
+    "type": "tree",
+    "root": {
+      "title": "Reader’s question",
+      "highlight": true,
+      "children": [
+        {
+          "title": "Policy branch · RAG",
+          "note": "Search the handbook. One renewal adds 14 days if nobody has reserved the book."
+        },
+        {
+          "title": "Live data branch · Tool call",
+          "note": "Check the authorised loan record. No renewals used, no reservations, due 10 June."
+        },
+        {
+          "title": "Calculation branch · Python",
+          "note": "Apply the policy to the record. Add 14 days to 10 June to get 24 June."
+        }
+      ]
+    },
+    "caption": "These are fictional rules. The date calculation depends on the first two results. Actually renewing the loan would require a separate action."
+  },
+  {
+    "type": "h2",
+    "text": "Which parts happen before the question?",
+    "id": "connections-s2"
+  },
+  {
+    "type": "p",
+    "text": "Phases 2 and 3 · Numbers and learning. Vectors hold numbers, matrices organise them and neural networks transform them. Training uses errors to adjust the network’s weights. An application can use a model that somebody has already trained. You do not have to repeat training for every question."
+  },
+  {
+    "type": "p",
+    "text": "Phases 5 and 8 · Preparing documents. Split the handbook into passages. An embedding model turns each passage into a vector. A searchable index stores those vectors with page references. Updating the handbook means refreshing the relevant entries. The language model’s weights can stay the same."
+  },
+  {
+    "type": "h2",
+    "text": "What happens while the reader waits?",
+    "id": "connections-s3"
+  },
+  {
+    "type": "p",
+    "text": "Phases 5 and 8 · Finding evidence. The words “keep it longer” may be close in meaning to “renew”. Embed the question and compare it with the indexed passages. Retrieve the actual text of the closest rules so the generator can read the conditions."
+  },
+  {
+    "type": "p",
+    "text": "Phases 7 and 9 · Connecting the application. An API carries requests between programs. A tool is a particular operation, such as checking a loan. A fixed workflow can run the steps shown above. An agent becomes useful when the next step depends on what it discovers, such as finding a separate policy for reserved books."
+  },
+  {
+    "type": "p",
+    "text": "Phases 4, 6 and 7 · Writing the answer. The prompt combines instructions, the question and evidence. The tokenizer turns it into IDs. The transformer turns those IDs into internal vectors and uses attention to connect the dates and conditions. It predicts one output token at a time until the reply is complete."
+  },
+  {
+    "type": "p",
+    "text": "Two meanings of embedding. Search usually compares one vector per passage with a question vector. Inside the language model, each token starts with its own vector. Both represent information with numbers, but they serve different jobs and may come from different models."
+  },
+  {
+    "type": "h2",
+    "text": "What happens after the reply?",
+    "id": "connections-s4"
+  },
+  {
+    "type": "p",
+    "text": "Phases 10–12 · Measure, improve and operate. Check whether the assistant found the right rule, used the correct date and avoided claiming it had renewed the loan. If it missed the rule, improve search. If it ignored the date, inspect the prompt. If it consistently fails a learned writing task despite good examples, consider fine-tuning. Deployment makes the whole workflow available to readers and lets you monitor failures."
+  },
+  {
+    "type": "details",
+    "summary": "Interview challenge — What changes if someone reserves the book?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "The handbook and trained model can stay unchanged. The live record changes. The workflow should apply the exception, skip the date calculation and explain why renewal is unavailable. This is why retrieving a policy alone cannot establish eligibility."
+      }
+    ]
+  }
+],
+      },
+    },    {
+      id: "genai-guide-tokens-temp",
+      moduleId: "genai-end-to-end-flow",
+      order: 3,
+      title: "What is a token?",
+      shortTitle: "Tokens & Temperature",
+      duration: "4 min read",
+      tagline: "What tokens are, why outputs vary, and how temperature changes next-word sampling.",
+      analogy: { title: "GenAI Walkthrough", body: "What tokens are, why outputs vary, and how temperature changes next-word sampling." },
+      keyTakeaways: [],
+      nodes: [],
+      edges: [],
+      steps: [],
+      code: { filename: 'example.py', snippet: '' },
+      quiz: { question: "Review check for Tokens & Temperature", options: ['Read complete'], correctIndex: 0, explanation: "What tokens are, why outputs vary, and how temperature changes next-word sampling." },
+      blogDoc: {
+        sectionLabel: "GenAI Walkthrough",
+        difficulty: "Beginner",
+        readTime: "4 min read",
+        leadParagraphs: [],
+        richBlocks: [
+  {
+    "type": "p",
+    "text": "A token is one small piece of text a language model processes at a time."
+  },
+  {
+    "type": "flow",
+    "steps": [
+      "Text",
+      "Token IDs",
+      "Next token",
+      "Longer text"
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Example 1 — Predicting a word"
+  },
+  {
+    "type": "p",
+    "text": "Complete “I drink hot …” using ten example endings, seven tea and three coffee."
+  },
+  {
+    "type": "p",
+    "text": "A simple count model gives tea a 70% chance and coffee a 30% chance. Tea is more likely. The speaker may still prefer coffee."
+  },
+  {
+    "type": "bars",
+    "title": "Next word out of ten examples",
+    "items": [
+      {
+        "label": "Tea · 7",
+        "pct": 100.0
+      },
+      {
+        "label": "Coffee · 3",
+        "pct": 42.9
+      }
+    ],
+    "caption": "Seven of ten examples end in tea. Change the counts below."
+  },
+  {
+    "type": "h2",
+    "text": "4.2 Why does a model sometimes answer differently?",
+    "id": "p4-s2"
+  },
+  {
+    "type": "p",
+    "text": "Suppose a training collection has ten sentences beginning “I drink hot”. Seven continue with tea and three with coffee. A tiny model can learn these proportions by counting. A large model uses a neural network to estimate probabilities from much richer context."
+  },
+  {
+    "type": "p",
+    "text": "With greedy decoding, choose tea because 70% is the largest share. With sampling, imagine drawing one of ten slips from a bag. Seven say tea. Three say coffee. Repeated draws can produce different answers."
+  },
+  {
+    "type": "p",
+    "text": "Now add “before bed because I avoid caffeine”. A model that looks only at the last word misses much of the meaning. A model that can use the earlier words has a chance to shift its prediction toward a herbal drink."
+  },
+  {
+    "type": "h3",
+    "text": "4.3 What does temperature change?"
+  },
+  {
+    "type": "p",
+    "text": "It changes how strongly the model favours high-scoring options. At a lower temperature the favourite tends to dominate. At a higher one the alternatives get more chances. If all available information is wrong, changing the temperature cannot supply the missing fact."
+  },
+  {
+    "type": "h2",
+    "text": "Three more examples",
+    "id": "p4-s3"
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "items": [
+      "Counts → “read books” occurs twice and “read poems” once. Given read, a count model gives books 2/3 and poems 1/3.",
+      "Context budget → With a hypothetical shared limit of 4,000 tokens, 600 for instructions and 900 reserved for output leave 2,500 for history, question and sources.",
+      "Failure → “The library closes at …” might continue with a plausible time even if the model has never seen our opening hours. An unsupported invention is often called a hallucination."
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Interview Q&A",
+    "id": "p4-s4"
+  },
+  {
+    "type": "p",
+    "text": "Answer aloud, then open each question to compare."
+  },
+  {
+    "type": "details",
+    "summary": "Does one token always equal one word?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "No. A word can split into several pieces. Punctuation can also be a token. The exact split depends on the tokenizer."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Why can an LLM invent a fact?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "It predicts plausible continuations. When evidence is missing, a plausible date or name can be incorrect. Ask for supporting evidence and check it."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Practical question · Add “read comics” twice. Predict the probabilities before running the cell.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Books and comics each get 2/5. Poems gets 1/5. This bigram model only uses one previous word, so it cannot distinguish “children read” from “adults read”."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Quick check",
+    "id": "p4-s5"
+  },
+  {
+    "type": "p",
+    "text": "It always searches the web The most likely continuation can be false Greedy decoding retrains it"
+  },
+  {
+    "type": "h2",
+    "text": "Go deeper",
+    "id": "p4-s6"
+  },
+  {
+    "type": "details",
+    "summary": "How it works, step by step",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "A tokenizer splits text into units and maps them to IDs. A token might be a word, punctuation or part of a word. Our exercise uses spaces so you can see every step. Real token boundaries depend on the tokenizer."
+      },
+      {
+        "type": "p",
+        "text": "An autoregressive model predicts the next token, adds it to the sequence and repeats. A softmax converts raw scores called logits into probabilities that sum to one. Greedy decoding picks the largest. Sampling draws from the distribution."
+      },
+      {
+        "type": "p",
+        "text": "Lower positive temperature sharpens the distribution. Higher temperature flattens it. Top-p sampling keeps a set of likely tokens whose cumulative probability reaches a threshold. These settings affect variety. They cannot verify facts."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Python lab with output",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "from collections import Counter pairs = [\"read books\", \"read poems\", \"read books\"] counts = Counter(s.split()[1] for s in pairs if s.split()[0]==\"read\") for word, n in counts.items(): print(word, round(n/sum(counts.values()), 3))Outputbooks 0.667 poems 0.333 Add “read comics” twice. Predict the probabilities before running the cell.Check your reasoningBooks and comics each get 2/5. Poems gets 1/5. This bigram model only uses one previous word, so it cannot distinguish “children read” from “adults read”."
+      }
+    ]
+  }
+],
+      },
+    },    {
+      id: "genai-guide-embeddings-kw",
+      moduleId: "genai-end-to-end-flow",
+      order: 4,
+      title: "What is an embedding?",
+      shortTitle: "Embeddings & Keywords",
+      duration: "4 min read",
+      tagline: "How semantic search finds words you never typed — and why you still keep keyword search.",
+      analogy: { title: "GenAI Walkthrough", body: "How semantic search finds words you never typed — and why you still keep keyword search." },
+      keyTakeaways: [],
+      nodes: [],
+      edges: [],
+      steps: [],
+      code: { filename: 'example.py', snippet: '' },
+      quiz: { question: "Review check for Embeddings & Keywords", options: ['Read complete'], correctIndex: 0, explanation: "How semantic search finds words you never typed — and why you still keep keyword search." },
+      blogDoc: {
+        sectionLabel: "GenAI Walkthrough",
+        difficulty: "Intermediate",
+        readTime: "4 min read",
+        leadParagraphs: [],
+        richBlocks: [
+  {
+    "type": "p",
+    "text": "An embedding is a list of numbers that represents meaning so a computer can compare items."
+  },
+  {
+    "type": "flow",
+    "steps": [
+      "Search phrase",
+      "Numbers",
+      "Compare",
+      "Closest result"
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Example 1 — Finding a hotel"
+  },
+  {
+    "type": "p",
+    "text": "Search for “cheap places to stay”."
+  },
+  {
+    "type": "p",
+    "text": "A meaning-based search can return “budget hotels” even though the phrases share no words."
+  },
+  {
+    "type": "bars",
+    "title": "Similarity to the borrowing query",
+    "items": [
+      {
+        "label": "Loans · 1",
+        "pct": 100.0
+      },
+      {
+        "label": "Mixed · 0.707",
+        "pct": 70.7
+      },
+      {
+        "label": "Hours · 0",
+        "pct": 0.0
+      }
+    ],
+    "caption": "Toy scores. A longer bar means a closer match in direction."
+  },
+  {
+    "type": "h2",
+    "text": "5.2 How can a search engine find words you never typed?",
+    "id": "p5-s2"
+  },
+  {
+    "type": "p",
+    "text": "You type “my phone dies quickly”. A help article says “reduce battery drain”. An exact word search might miss the match. An embedding model has learned to place related expressions near one another in a space of numbers."
+  },
+  {
+    "type": "p",
+    "text": "Imagine a map with two directions, battery problems and display problems. Put your query at [1, 0], the battery guide at [3, 0], and a screen repair guide at [0, 2]. The battery guide points the same way as your query, although its arrow is longer."
+  },
+  {
+    "type": "p",
+    "text": "Cosine similarity compares directions. For the battery guide multiply matching coordinates and add them, giving 1 × 3 + 0 × 0 = 3. Divide by the lengths 1 × 3 to get 1. The screen guide gives 0. We return the battery guide first."
+  },
+  {
+    "type": "h3",
+    "text": "5.3 Why keep a keyword search too?"
+  },
+  {
+    "type": "p",
+    "text": "A search for a specific part number can fail if the model groups similar numbers together. Combine meaning-based results with exact matches. Real embeddings usually have many dimensions and their individual coordinates rarely carry simple labels."
+  },
+  {
+    "type": "h2",
+    "text": "Three more examples",
+    "id": "p5-s3"
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "items": [
+      "Toy axes → Imagine the two coordinates mean borrowing and opening hours. Real embedding dimensions rarely have such tidy names.",
+      "Query → [1, 0] compared with [3, 0] gives 3 / (1 × 3) = 1. Compared with [0, 2] it gives 0.",
+      "Trap → “Renewals allowed” and “Renewals prohibited” share a topic. Similarity cannot tell you which statement is current."
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Interview Q&A",
+    "id": "p5-s4"
+  },
+  {
+    "type": "p",
+    "text": "Answer aloud, then open each question to compare."
+  },
+  {
+    "type": "details",
+    "summary": "What is a vector database?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "It stores vectors with IDs and other details and helps find nearby vectors. The IDs let the app fetch the original passages."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Can similar passages contradict each other?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Yes. “Pets allowed” and “Pets prohibited” cover the same subject. Check which rule applies before answering."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Practical question · Change the query to [0, 1]. Which passage wins? What about [1, 1]?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Hours wins first. Mixed wins second because the directions match exactly. Scaling a vector by a positive number leaves cosine unchanged."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Quick check",
+    "id": "p5-s5"
+  },
+  {
+    "type": "p",
+    "text": "BK-203 Can I stay longer? Tell me about borrowing"
+  },
+  {
+    "type": "h2",
+    "text": "Go deeper",
+    "id": "p5-s6"
+  },
+  {
+    "type": "details",
+    "summary": "How it works, step by step",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "An embedding maps text to a vector. A model trained for retrieval tries to put related questions and passages near each other. Use compatible encoders for documents and queries."
+      },
+      {
+        "type": "p",
+        "text": "Cosine similarity measures alignment. Divide the dot product by the product of vector lengths. A score near 1 means similar directions. A zero vector has no direction. The numbers below are invented so you can calculate them by hand."
+      },
+      {
+        "type": "p",
+        "text": "Keyword search excels at exact identifiers like BK-203. Semantic search can connect different phrases like “keep longer” and “renew”. Hybrid retrieval combines both signals."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Python lab with output",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "from math import sqrt def cosine(a,b): assert len(a)==len(b) norm = lambda v: sqrt(sum(x*x for x in v)) if not norm(a)*norm(b): raise ValueError(\"Zero vector\") return sum(x*y for x,y in zip(a,b))/(norm(a)*norm(b)) query = [1,0] for name,v in {\"loans\":[3,0],\"hours\":[0,2],\"mixed\":[1,1]}.items(): print(name, round(cosine(query,v),3))Outputloans 1.0 hours 0.0 mixed 0.707 Change the query to [0, 1]. Which passage wins? What about [1, 1]?Check your reasoningHours wins first. Mixed wins second because the directions match exactly. Scaling a vector by a positive number leaves cosine unchanged."
+      }
+    ]
+  }
+],
+      },
+    },    {
+      id: "genai-guide-rag-debugging",
+      moduleId: "genai-end-to-end-flow",
+      order: 5,
+      title: "What is RAG?",
+      shortTitle: "RAG & Debugging Answers",
+      duration: "5 min read",
+      tagline: "Return-policy RAG, building a college handbook assistant, and tracing wrong answers step by step.",
+      analogy: { title: "GenAI Walkthrough", body: "Return-policy RAG, building a college handbook assistant, and tracing wrong answers step by step." },
+      keyTakeaways: [],
+      nodes: [],
+      edges: [],
+      steps: [],
+      code: { filename: 'example.py', snippet: '' },
+      quiz: { question: "Review check for RAG & Debugging Answers", options: ['Read complete'], correctIndex: 0, explanation: "Return-policy RAG, building a college handbook assistant, and tracing wrong answers step by step." },
+      blogDoc: {
+        sectionLabel: "GenAI Walkthrough",
+        difficulty: "Intermediate",
+        readTime: "5 min read",
+        leadParagraphs: [],
+        richBlocks: [
+  {
+    "type": "p",
+    "text": "Retrieval-augmented generation (RAG) means finding relevant information and giving it to a model before it answers."
+  },
+  {
+    "type": "flow",
+    "steps": [
+      "Question",
+      "Find policy",
+      "Read evidence",
+      "Cite answer"
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Example 1 — Checking a return policy"
+  },
+  {
+    "type": "p",
+    "text": "A student asks “Can I return this after a week?” The shop policy says returns are accepted within 10 days with a receipt."
+  },
+  {
+    "type": "p",
+    "text": "Yes, after 7 days you are within the 10-day window. Bring the receipt. Both the time limit and condition come from the policy."
+  },
+  {
+    "type": "h2",
+    "text": "8.2 How would you build a chat assistant for a college handbook?",
+    "id": "p8-s2"
+  },
+  {
+    "type": "p",
+    "text": "The handbook is 200 pages long. A student asks “Can I renew a reserved book?” Sending the entire handbook for every question wastes context and can bury the relevant exception."
+  },
+  {
+    "type": "p",
+    "text": "Before anyone asks, split the handbook by headings. Keep each rule with its exceptions and save the page number. Create an embedding for each passage and store it in an index. This preparation is called indexing."
+  },
+  {
+    "type": "p",
+    "text": "When the question arrives, search for matching passages. Page 18 says “Books can be renewed once unless another reader has reserved them.” Give the question and that exact passage to the model. A useful answer is “No. A reservation prevents renewal under the rule on page 18.”"
+  },
+  {
+    "type": "h3",
+    "text": "8.3 Where do you look if the answer is wrong?"
+  },
+  {
+    "type": "p",
+    "text": "Inspect the retrieved text first. If page 18 is missing, improve search. If the exception was split away, change chunk boundaries. If the whole rule was visible, inspect the generation instructions. This separates three failures that look identical to the student."
+  },
+  {
+    "type": "h2",
+    "text": "Three more examples",
+    "id": "p8-s3"
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "items": [
+      "Chunking → Keep “Renew once” and “except reserved books” together. Splitting off the exception can reverse the advice.",
+      "Retrieval → “Can I renew a reserved book?” should bring back R2 even when R1 also mentions books.",
+      "Update → If the limit changes from four to six, replace R1 and refresh its index entry. Check that the old copy is gone."
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Interview Q&A",
+    "id": "p8-s4"
+  },
+  {
+    "type": "p",
+    "text": "Answer aloud, then open each question to compare."
+  },
+  {
+    "type": "details",
+    "summary": "What is a chunk?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "A chunk is a smaller passage cut from a larger document for search. Keep a rule and its exceptions together so the model sees both."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "How would you handle a missing policy?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Say the available material does not answer the question. Ask for the policy or direct the user to a suitable source. Do not invent a deadline."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Practical question · Try “What is the library parking fee?” Why might the answer look relevant but be useless?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Library matches R3, which contains no parking price. A shared word is weak evidence. Add an answerability check and include questions with no supporting document in evaluation."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Quick check",
+    "id": "p8-s5"
+  },
+  {
+    "type": "p",
+    "text": "Font size Index contents and retrieval ranking Output length"
+  },
+  {
+    "type": "h2",
+    "text": "Go deeper",
+    "id": "p8-s6"
+  },
+  {
+    "type": "details",
+    "summary": "How it works, step by step",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Retrieval-augmented generation (RAG) gives a generator relevant passages at question time. Think of an open-book exam. First find the right page, then answer from it."
+      },
+      {
+        "type": "p",
+        "text": "At indexing time, extract clean text, split it into meaningful chunks, keep source IDs and versions, compute embeddings and store them. At question time, retrieve the top k candidates and optionally rerank them with a model that reads each question and passage together."
+      },
+      {
+        "type": "p",
+        "text": "Pass the best evidence to the generator with the question. Show sources alongside the answer. If evidence is missing, return unknown. The exercise below uses keyword overlap and quotes the passage so you can inspect retrieval separately."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Python lab with output",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "import re docs = {\"R1\":\"Members can borrow four books.\", \"R2\":\"Renew a book once unless it is reserved.\", \"R3\":\"The library opens at 9 am.\"} def terms(s): return set(re.findall(r\"[a-z]+\", s.lower())) - set( \"the can i a it is at how many do what\".split()) def search(q): hits = [(len(terms(q)&terms(t)), key) for key,t in docs.items()] score, key = max(hits) return (key, docs[key]) if score else (None,\"unknown\") for q in [\"Can I renew a reserved book?\", \"Parking?\", \"Keep longer?\"]: print(q, search(q))OutputCan I renew a reserved book? ('R2', 'Renew a book once unless it is reserved.') Parking? (None, 'unknown') Keep longer? (None, 'unknown') Try “What is the library parking fee?” Why might the answer look relevant but be useless?Check your reasoningLibrary matches R3, which contains no parking price. A shared word is weak evidence. Add an answerability check and include questions with no supporting document in evaluation."
+      }
+    ]
+  }
+],
+      },
+    }
   ],
 };

@@ -1,58 +1,387 @@
-import type { BlogLessonData } from '../../../types/blog';
-import type { Lesson, Module } from '../../../types/course';
-
-const EMPTY_CODE = { filename: 'intuition.py', snippet: '' };
-
-function makeIntLesson(id: string, order: number, title: string, shortTitle: string, tagline: string, blogDoc: BlogLessonData): Lesson {
-  return {
-    id, moduleId: 'ml-prediction-intuition', order, title, shortTitle,
-    duration: blogDoc.readTime, tagline,
-    analogy: { title: blogDoc.sectionLabel, body: tagline },
-    keyTakeaways: [], nodes: [], edges: [], steps: [],
-    code: blogDoc.codeExamples?.[0] ?? blogDoc.code ?? EMPTY_CODE,
-    quiz: { question: `Review check for ${shortTitle}`, options: ['Read complete'], correctIndex: 0, explanation: tagline },
-    blogDoc,
-  };
-}
+import type { Module } from '../../../types/course';
 
 export const ML_INTUITION_MODULE: Module = {
-  id: 'ml-prediction-intuition',
+  id: "ml-prediction-intuition",
   order: 3,
-  title: 'Prediction & Training Intuition (First Principles)',
-  shortTitle: 'Training Intuition',
-  description: 'Build rock-solid intuition for weighted linear predictions, column ordering bugs, and watching squared error drop step by step during training.',
-  tone: 'sky',
+  title: "Prediction & Training Walkthrough",
+  shortTitle: "Training Intuition",
+  description: "Step-by-step intuition for linear prediction models, turning inputs into numbers, why column order matters, and how training reduces squared error over multiple examples.",
+  tone: "sky",
   lessons: [
-    makeIntLesson('ml-reading-time-estimator', 1, 'Weighted Prediction Models & The Swapped-Columns Trap', 'Weights & Column Order', 'Turn real-world items into feature vectors, compute weighted predictions, and catch why swapping columns breaks a trained model silently.', {
-      sectionLabel: 'Training Intuition',
-      difficulty: 'Beginner',
-      readTime: '3 min read',
-      leadParagraphs: [
-        'Start with a simple linear rule: reading time = 3 min base + 2 min per page. In ML terms, features are inputs (e.g. pages, diagrams), weights multiply each feature, and bias sets the starting offset.',
-        'If you train on [size, bedrooms] and accidentally pass [bedrooms, size] at prediction time, Python will NOT crash — it will silently multiply the wrong weights and return nonsense!',
-      ],
-      codeExamples: [{
-        filename: 'weighted_estimator.py',
-        label: 'Feature Weights + Training Loss Loop',
-        snippet: `def estimate(features: list[float], weights: list[float], bias: float) -> float:
-    assert len(features) == len(weights), "Feature/weight count mismatch"
-    return sum(f * w for f, w in zip(features, weights)) + bias
-
-if __name__ == "__main__":
-    # Reading time = 3 + 2 * pages (bias=3, weight=2)
-    for pages in [1, 3, 5, 13]:
-        print(f"{pages:>2} pages -> {estimate([pages], [2], 3):.0f} minutes")
-
-    # Watch training reduce squared error on x=2, target y=6
-    x, y, w, rate = 2.0, 6.0, 1.0, 0.1
-    print("\\nTraining w toward 3.0:")
-    for step in range(5):
-        error = w * x - y
-        loss = error ** 2
-        print(f"  step {step}: weight={w:.3f}, loss={loss:.4f}")
-        w = w - rate * (2 * error * x)`,
-        note: 'Loss shrinks cleanly: 16.0 → 0.64 → 0.0256. Real training averages this update across many examples, not just one.',
-      }],
-    }),
+    {
+      id: "ml-reading-time-estimator",
+      moduleId: "ml-prediction-intuition",
+      order: 1,
+      title: "What is a prediction model?",
+      shortTitle: "Prediction Models",
+      duration: "4 min read",
+      tagline: "Reading time estimation, turning real-world objects into numbers, and the swapped-columns trap.",
+      analogy: { title: "Training Intuition", body: "Reading time estimation, turning real-world objects into numbers, and the swapped-columns trap." },
+      keyTakeaways: [],
+      nodes: [],
+      edges: [],
+      steps: [],
+      code: { filename: 'example.py', snippet: '' },
+      quiz: { question: "Review check for Prediction Models", options: ['Read complete'], correctIndex: 0, explanation: "Reading time estimation, turning real-world objects into numbers, and the swapped-columns trap." },
+      blogDoc: {
+        sectionLabel: "Training Intuition",
+        difficulty: "Beginner",
+        readTime: "4 min read",
+        leadParagraphs: [],
+        richBlocks: [
+  {
+    "type": "p",
+    "text": "A prediction model uses information you give it to estimate an unknown value."
+  },
+  {
+    "type": "flow",
+    "steps": [
+      "5 pages",
+      "Multiply by 2",
+      "Add 3",
+      "13 minutes"
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Example 1 — Reading time"
+  },
+  {
+    "type": "p",
+    "text": "How long will 5 pages take at 2 minutes per page, plus 3 minutes to settle in?"
+  },
+  {
+    "type": "p",
+    "text": "5 × 2 + 3 = 13 minutes. Each extra page adds two minutes."
+  },
+  {
+    "type": "bars",
+    "title": "Reading time in minutes",
+    "items": [
+      {
+        "label": "1 page · 5",
+        "pct": 38.5
+      },
+      {
+        "label": "3 pages · 9",
+        "pct": 69.2
+      },
+      {
+        "label": "5 pages · 13",
+        "pct": 100.0
+      }
+    ],
+    "caption": "Start with 3 minutes. Each extra page adds 2 minutes."
+  },
+  {
+    "type": "h2",
+    "text": "2.2 How do we turn a flat into numbers?",
+    "id": "p2-s2"
+  },
+  {
+    "type": "p",
+    "text": "Imagine building a rent estimator. A person describes a flat as “two bedrooms, ten kilometres from work”. A model needs a consistent way to represent those details. Choose the order [bedrooms, distance in km]. This flat becomes [2, 10]. A second flat with three bedrooms and a five-kilometre commute becomes [3, 5]."
+  },
+  {
+    "type": "p",
+    "text": "One number such as 2 is a scalar. One ordered list such as [2, 10] is a vector. Stack the two lists as rows and you get a matrix with two rows and two columns."
+  },
+  {
+    "type": "p",
+    "text": "For this fictional city, start at ₹10,000, add ₹5,000 per bedroom and subtract ₹200 per kilometre. The first estimate is ₹10,000 + ₹10,000 − ₹2,000 = ₹18,000. The second is ₹10,000 + ₹15,000 − ₹1,000 = ₹24,000."
+  },
+  {
+    "type": "h3",
+    "text": "2.3 What happens if we swap the columns?"
+  },
+  {
+    "type": "p",
+    "text": "The first flat becomes [10, 2]. The model now sees ten bedrooms and predicts ₹59,600. The arithmetic is correct but the meaning is wrong. Store the feature names, units and order alongside your model."
+  },
+  {
+    "type": "h2",
+    "text": "Three more examples",
+    "id": "p2-s3"
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "items": [
+      "Reading time → 10 pages × 2 minutes per page + 3 minutes to settle in = 23 minutes.",
+      "Two features → 10 pages and 2 diagrams with weights 2 and 3 give 20 + 6 = 26 minutes before bias.",
+      "Units → Changing pages to hundreds of pages requires changing the weight too."
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Interview Q&A",
+    "id": "p2-s4"
+  },
+  {
+    "type": "p",
+    "text": "Answer aloud, then open each question to compare."
+  },
+  {
+    "type": "details",
+    "summary": "What is a feature?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "A feature is one piece of input information. Page count is a feature. The time we want to predict is the target."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "How do weights and bias differ?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "A weight multiplies an input. A bias adds a starting amount even when the input is zero. Here the weight is 2 and the bias is 3."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Practical question · Predict the time for 8 pages and 4 diagrams. Then change the diagram weight to 1.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "With bias 3, the first estimate is 16 + 12 + 3 = 31 minutes. The second is 16 + 4 + 3 = 23. The weights here are hand-picked."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Quick check",
+    "id": "p2-s5"
+  },
+  {
+    "type": "p",
+    "text": "50 × 6 6 × 50 50 × 50"
+  },
+  {
+    "type": "h2",
+    "text": "Go deeper",
+    "id": "p2-s6"
+  },
+  {
+    "type": "details",
+    "summary": "How it works, step by step",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "A feature is one measurable input. A vector is an ordered list of numbers. A matrix is a table of numbers. A tensor generalises this idea to more axes. Three books with two features each give a 3 × 2 matrix."
+      },
+      {
+        "type": "p",
+        "text": "A weight controls how strongly a feature contributes. Multiply each feature by its weight and add the products. That is a dot product. Add a constant called a bias to get a simple model’s score."
+      },
+      {
+        "type": "p",
+        "text": "Python lists and functions are enough here. Next, practise NumPy arrays, matrix multiplication and reading JSON. Always write what each axis means before working with a new dataset."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Python lab with output",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "def estimate(features, weights, bias): assert len(features) == len(weights) return sum(x*w for x,w in zip(features, weights)) + bias books = [[10,2], [5,1], [20,0]] for book in books: print(estimate(book, [2,3], 3), \"minutes\")Output29 minutes 16 minutes 43 minutes Predict the time for 8 pages and 4 diagrams. Then change the diagram weight to 1.Check your reasoningWith bias 3, the first estimate is 16 + 12 + 3 = 31 minutes. The second is 16 + 4 + 3 = 23. The weights here are hand-picked."
+      }
+    ]
+  }
+],
+      },
+    },    {
+      id: "ml-training-from-mistakes",
+      moduleId: "ml-prediction-intuition",
+      order: 2,
+      title: "What is training?",
+      shortTitle: "How Training Works",
+      duration: "4 min read",
+      tagline: "Learning from a mistake, updating weights to shrink squared error, and why multiple examples matter.",
+      analogy: { title: "Training Intuition", body: "Learning from a mistake, updating weights to shrink squared error, and why multiple examples matter." },
+      keyTakeaways: [],
+      nodes: [],
+      edges: [],
+      steps: [],
+      code: { filename: 'example.py', snippet: '' },
+      quiz: { question: "Review check for How Training Works", options: ['Read complete'], correctIndex: 0, explanation: "Learning from a mistake, updating weights to shrink squared error, and why multiple examples matter." },
+      blogDoc: {
+        sectionLabel: "Training Intuition",
+        difficulty: "Beginner",
+        readTime: "4 min read",
+        leadParagraphs: [],
+        richBlocks: [
+  {
+    "type": "p",
+    "text": "Training means adjusting a model using examples so its predictions improve."
+  },
+  {
+    "type": "flow",
+    "steps": [
+      "Guess",
+      "Measure error",
+      "Adjust",
+      "Repeat"
+    ]
+  },
+  {
+    "type": "h3",
+    "text": "Example 1 — Learning from a mistake"
+  },
+  {
+    "type": "p",
+    "text": "You guess a two-page story takes 2 minutes. The actual time is 6 minutes."
+  },
+  {
+    "type": "p",
+    "text": "You are 4 minutes short. Increase the estimated minutes per page and try again. The gap tells you how far off you were."
+  },
+  {
+    "type": "bars",
+    "title": "Squared error during training",
+    "items": [
+      {
+        "label": "Before training · 16",
+        "pct": 100.0
+      },
+      {
+        "label": "After one update · 0.64",
+        "pct": 4.0
+      },
+      {
+        "label": "After two updates · 0.0256",
+        "pct": 0.2
+      }
+    ],
+    "caption": "Smaller is better. The bars shrink as the estimate approaches 3 minutes per page."
+  },
+  {
+    "type": "h2",
+    "text": "3.2 How does a model correct a bad guess?",
+    "id": "p3-s2"
+  },
+  {
+    "type": "p",
+    "text": "A student reads two pages in six minutes. We want the model to learn one number, minutes per page. Start with a guess of one minute per page. Training is a sequence of small corrections to this guess."
+  },
+  {
+    "type": "p",
+    "text": "First predict 2 × 1 = 2 minutes. Subtract the actual time, giving −4. Squaring that difference gives a loss of 16. Squaring keeps positive and negative mistakes from cancelling each other."
+  },
+  {
+    "type": "p",
+    "text": "Which way should the guess move? Try 1.1 minutes per page. The loss falls to 14.44. At 0.9 it rises to 17.64. A gradient calculates this direction and steepness without trying every possible guess. In this case the slope is −16. Subtracting 0.1 times that slope gives a new guess of 2.6."
+  },
+  {
+    "type": "h3",
+    "text": "3.3 Why do we need more than one example?"
+  },
+  {
+    "type": "p",
+    "text": "The new prediction is 5.2 minutes and the loss is 0.64. That is progress on one passage. A technical manual may take longer than a story. Try fresh passages to see whether your model learned a pattern that transfers."
+  },
+  {
+    "type": "h2",
+    "text": "Three more examples",
+    "id": "p3-s3"
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "items": [
+      "One example → A 2-page passage took 6 minutes. Guess 1 minute per page. Prediction = 2, error = −4, squared loss = 16.",
+      "One update → For loss (wx − y)² the gradient is 2x(wx − y) = −16. With rate 0.1 the new weight is 1 − 0.1 × (−16) = 2.6.",
+      "Generalisation → A model can memorise training passages. Use validation data to choose settings and untouched test data for a final estimate."
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Interview Q&A",
+    "id": "p3-s4"
+  },
+  {
+    "type": "p",
+    "text": "Answer aloud, then open each question to compare."
+  },
+  {
+    "type": "details",
+    "summary": "What is a neural network?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "It is a set of connected calculations arranged in layers. Each layer transforms the numbers it receives. Training adjusts how strongly those numbers influence each other."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "What is overfitting?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "A model learns details peculiar to its practice examples. It performs well on those examples but struggles with new ones. Compare performance on familiar and unseen data."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Practical question · Try rate = 0.3. Does a larger step always save time?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "The weight jumps from 1 to 5.8. At 5.8 the error is 5.6, so the weight becomes −0.92. Loss grows. A smaller rate works here."
+      }
+    ]
+  },
+  {
+    "type": "h2",
+    "text": "Quick check",
+    "id": "p3-s5"
+  },
+  {
+    "type": "p",
+    "text": "The training labels The learned weights The current input and computed activations"
+  },
+  {
+    "type": "h2",
+    "text": "Go deeper",
+    "id": "p3-s6"
+  },
+  {
+    "type": "details",
+    "summary": "How it works, step by step",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Training uses examples to adjust weights. Inference uses the learned weights to make predictions. A loss function measures the mistake. Squaring an error makes both overestimates and underestimates count."
+      },
+      {
+        "type": "p",
+        "text": "A gradient tells us how loss changes when a weight moves slightly. Gradient descent subtracts a small multiple of the gradient. That multiple is the learning rate. Backpropagation computes gradients through connected layers."
+      },
+      {
+        "type": "p",
+        "text": "A neuron combines inputs using weights and a bias. A nonlinear activation such as ReLU, max(0, x), lets stacked layers learn bends in a relationship. In PyTorch, practise tensors, a linear layer, loss.backward() and an optimiser step."
+      }
+    ]
+  },
+  {
+    "type": "details",
+    "summary": "Python lab with output",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "x, y, w, rate = 2, 6, 1.0, 0.1 for step in range(6): error = w*x - y print(step, \"weight\", round(w,4), \"loss\", round(error**2,6)) w -= rate * 2*x*error print(\"Prediction for 4 pages\", round(w*4,2))Output0 weight 1.0 loss 16.0 1 weight 2.6 loss 0.64 2 weight 2.92 loss 0.0256 3 weight 2.984 loss 0.001024 4 weight 2.9968 loss 4.1e-05 5 weight 2.9994 loss 2e-06 Prediction for 4 pages 12.0 Try rate = 0.3. Does a larger step always save time?Check your reasoningThe weight jumps from 1 to 5.8. At 5.8 the error is 5.6, so the weight becomes −0.92. Loss grows. A smaller rate works here."
+      }
+    ]
+  }
+],
+      },
+    }
   ],
 };

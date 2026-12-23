@@ -1,4 +1,5 @@
 import type { Lesson, Module } from '../../types/course';
+import { agentPracticalWalkthroughModule } from '../courses/agentic_walkthrough';
 import { genaiModule05 } from '../courses/genai/05_runnables_tools';
 import { module01 } from './01_foundations';
 import { module02 } from './02_state_schemas';
@@ -35,6 +36,7 @@ export const COURSE_MODULES: Module[] = [
   { ...module06, order: 9 },
   { ...module07, order: 10 },
   agentEcosystemModule,
+  agentPracticalWalkthroughModule,
 ].map((m, idx) => ({ ...m, order: idx + 1 }));
 
 export const ALL_LESSONS: Array<{ lesson: Lesson; module: Module }> = COURSE_MODULES.flatMap(

@@ -5,6 +5,7 @@ import { tokenizePython } from '../../utils/highlightPython';
 import { getNotebookLinks } from '../../utils/notebookLinks';
 import { DocLinksBar } from '../DocLinksBar';
 import { BlogFlowDiagram } from './BlogFlowDiagram';
+import { BlogRichBlocks } from './BlogRichBlocks';
 import { BlogWidgetRenderer } from './widgets/BlogWidgetRenderer';
 
 interface BlogLessonViewProps {
@@ -68,8 +69,16 @@ export function BlogLessonView({
 
   if (!doc) return null;
 
+  const richToc = useMemo(() => {
+    if (!doc?.richBlocks) return [];
+    return doc.richBlocks
+      .filter((b): b is { type: 'h2'; text: string; id?: string } => b.type === 'h2' && Boolean(b.id))
+      .map((b) => ({ id: b.id!, label: b.text }));
+  }, [doc]);
+
   const tocItems = [
-    { id: 'blog-overview', label: 'Explanation' },
+    { id: 'blog-overview', label: 'Overview' },
+    ...richToc,
     ...(doc.diagram ? [{ id: 'blog-diagram', label: 'Visual Flow' }] : []),
     ...(doc.widget ? [{ id: 'blog-interactive', label: 'Interactive Lab' }] : []),
     ...(doc.callout ? [{ id: 'blog-callout', label: doc.callout.kind === 'worked' ? 'Worked Example' : 'Example & Note' }] : []),
@@ -215,6 +224,12 @@ export function BlogLessonView({
             {doc.bodyParagraphs.map((p, idx) => (
               <p key={`body-${idx}`}>{p}</p>
             ))}
+          </section>
+        )}
+
+        {doc.richBlocks && doc.richBlocks.length > 0 && (
+          <section id="blog-rich-content" className="blog-section">
+            <BlogRichBlocks blocks={doc.richBlocks} />
           </section>
         )}
 
