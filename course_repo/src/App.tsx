@@ -186,23 +186,23 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [mode, searchOpen, ragPlayground, tokenizerPlayground, blogDoc, totalSteps, stepIndex]);
 
-  // Double-click / double-tap outside the sidebar collapses it automatically
+  // Double-click / double-tap outside the sidebar toggles it open or collapsed
   useEffect(() => {
-    if (mode !== 'lesson' || sidebarCollapsed || searchOpen) return;
+    if (mode !== 'lesson' || searchOpen) return;
 
     const shouldIgnore = (target: EventTarget | null) => {
       const el = target as HTMLElement | null;
       if (!el?.closest) return true;
       return Boolean(
         el.closest(
-          '.sidebar, .topbar, .wsq-canvas, .wsq-dock, .cmd-overlay, .backup-dialog, button, a, input, textarea, select, pre, code'
+          '.sidebar, .topbar, .wsq-canvas, .wsq-dock, .cmd-overlay, .backup-dialog, button, a, summary, input, textarea, select, pre, code'
         )
       );
     };
 
     const onDblClick = (e: MouseEvent) => {
       if (window.innerWidth <= 900 || shouldIgnore(e.target)) return;
-      setSidebarCollapsed(true);
+      setSidebarCollapsed((prev) => !prev);
     };
 
     let lastTap = 0;
@@ -210,8 +210,8 @@ export function App() {
       if (e.touches.length > 0 || shouldIgnore(e.target)) return;
       const now = Date.now();
       if (now - lastTap > 0 && now - lastTap < 300) {
-        if (window.innerWidth <= 900) setSidebarOpen(false);
-        else setSidebarCollapsed(true);
+        if (window.innerWidth <= 900) setSidebarOpen((prev) => !prev);
+        else setSidebarCollapsed((prev) => !prev);
         lastTap = 0;
       } else {
         lastTap = now;
@@ -224,7 +224,7 @@ export function App() {
       window.removeEventListener('dblclick', onDblClick);
       window.removeEventListener('touchend', onTouchEnd);
     };
-  }, [mode, sidebarCollapsed, searchOpen]);
+  }, [mode, searchOpen]);
 
   const goHub = () => {
     flashLoader('Back to All Courses...', 360);
@@ -502,6 +502,7 @@ export function App() {
                 )}
                 <LessonPanel
                   lesson={lesson}
+                  courseShortTitle={lessonCourse.shortTitle}
                   isCompleted={isCompleted}
                   onPassQuiz={() => markComplete(lesson.id)}
                 />
@@ -560,6 +561,7 @@ export function App() {
                 {!blogDoc && (
                   <LessonPanel
                     lesson={lesson}
+                    courseShortTitle={lessonCourse.shortTitle}
                     isCompleted={isCompleted}
                     onPassQuiz={() => markComplete(lesson.id)}
                   />

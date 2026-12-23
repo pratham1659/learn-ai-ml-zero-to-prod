@@ -1,5 +1,6 @@
-import { ArrowRight, Award, BookOpen, Check } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, Check, FlaskConical } from 'lucide-react';
 import { countPlannedTopics } from '../data/courses/plannedSyllabus';
+import { countModuleLabs, hasLessonLab } from '../utils/labMeta';
 import type { Course } from '../types/course';
 import { Footer } from './Footer';
 
@@ -56,10 +57,19 @@ export function CourseOverview({
       <div className="module-grid">
         {course.modules.map((mod) => {
           const modDone = mod.lessons.filter((l) => doneSet.has(l.id)).length;
+          const modLabs = countModuleLabs(mod);
           return (
-            <article key={mod.id} className="module-card">
+            <article key={mod.id} className={`module-card ${modLabs > 0 ? 'has-lab-strip' : ''}`}>
               <div className="module-card__top">
-                <span className={`module-badge tone-${mod.tone}`}>Module {mod.order}</span>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                  <span className={`module-badge tone-${mod.tone}`}>Module {mod.order}</span>
+                  {modLabs > 0 && (
+                    <span className="lab-badge" title={`${modLabs} interactive labs in this module`}>
+                      <FlaskConical size={10} aria-hidden="true" />
+                      {modLabs} {modLabs === 1 ? 'Lab' : 'Labs'}
+                    </span>
+                  )}
+                </div>
                 <span className="module-card__count">
                   {modDone}/{mod.lessons.length} done
                 </span>
@@ -73,6 +83,7 @@ export function CourseOverview({
               <div className="module-card__lessons">
                 {mod.lessons.map((lesson) => {
                   const isDone = doneSet.has(lesson.id);
+                  const isLab = hasLessonLab(lesson);
                   return (
                     <button
                       key={lesson.id}
@@ -84,6 +95,11 @@ export function CourseOverview({
                         {isDone ? <Check size={10} strokeWidth={3} /> : null}
                       </span>
                       <span>{lesson.shortTitle}</span>
+                      {isLab && (
+                        <span className="lab-pill-mini" title="Interactive lab">
+                          <FlaskConical size={9} aria-hidden="true" /> Lab
+                        </span>
+                      )}
                       <span className="module-lesson-btn__time">{lesson.duration}</span>
                     </button>
                   );

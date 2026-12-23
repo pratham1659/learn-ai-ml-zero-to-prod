@@ -2,6 +2,7 @@ import type { BlogLessonData } from '../../../types/blog';
 import type { Lesson, Module } from '../../../types/course';
 import { mlopsGuardrailsModule } from './blog_guardrails';
 import { mlopsEvalsDeepDiveModule, mlopsRolloutsModule, mlopsSafetyHardeningModule } from './blog_ops_safety';
+import { mlopsEvalDeployGuideModule } from './eval_deploy_guide';
 
 const EMPTY_CODE = { filename: 'concept.py', snippet: '' };
 
@@ -312,4 +313,5 @@ export const MLOPS_LLMOPS_MODULES: Module[] = [
   mlopsEvalsDeepDiveModule,
   mlopsRolloutsModule,
   mlopsSafetyHardeningModule,
+  mlopsEvalDeployGuideModule,
 ];

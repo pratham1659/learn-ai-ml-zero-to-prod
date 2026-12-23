@@ -3,8 +3,10 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Lesson } from '../../types/course';
 import { tokenizePython } from '../../utils/highlightPython';
 import { getNotebookLinks } from '../../utils/notebookLinks';
+import { splitCodeOutput } from '../../utils/splitCodeOutput';
 import { DocLinksBar } from '../DocLinksBar';
 import { BlogFlowDiagram } from './BlogFlowDiagram';
+import { BlogRichBlocks } from './BlogRichBlocks';
 import { BlogWidgetRenderer } from './widgets/BlogWidgetRenderer';
 
 interface BlogLessonViewProps {
@@ -54,9 +56,16 @@ export function BlogLessonView({
   const safeCodeIdx = activeCodeIdx < codeBlocks.length ? activeCodeIdx : 0;
   const activeCode = codeBlocks[safeCodeIdx] ?? null;
 
+  const isGenAi = courseShortTitle === 'Generative AI';
+
+  const { mainSnippet, hiddenOutput } = useMemo(
+    () => (activeCode ? splitCodeOutput(activeCode.snippet, isGenAi) : { mainSnippet: '', hiddenOutput: '' }),
+    [activeCode, isGenAi]
+  );
+
   const codeTokens = useMemo(
-    () => (activeCode ? tokenizePython(activeCode.snippet) : []),
-    [activeCode]
+    () => (mainSnippet ? tokenizePython(mainSnippet) : []),
+    [mainSnippet]
   );
 
   useEffect(() => {
@@ -68,8 +77,16 @@ export function BlogLessonView({
 
   if (!doc) return null;
 
+  const richToc = useMemo(() => {
+    if (!doc?.richBlocks) return [];
+    return doc.richBlocks
+      .filter((b): b is { type: 'h2'; text: string; id?: string } => b.type === 'h2' && Boolean(b.id))
+      .map((b) => ({ id: b.id!, label: b.text }));
+  }, [doc]);
+
   const tocItems = [
-    { id: 'blog-overview', label: 'Explanation' },
+    { id: 'blog-overview', label: 'Overview' },
+    ...richToc,
     ...(doc.diagram ? [{ id: 'blog-diagram', label: 'Visual Flow' }] : []),
     ...(doc.widget ? [{ id: 'blog-interactive', label: 'Interactive Lab' }] : []),
     ...(doc.callout ? [{ id: 'blog-callout', label: doc.callout.kind === 'worked' ? 'Worked Example' : 'Example & Note' }] : []),
@@ -82,9 +99,9 @@ export function BlogLessonView({
   ];
 
   const handleCopyCode = async () => {
-    if (!activeCode) return;
+    if (!mainSnippet) return;
     try {
-      await navigator.clipboard.writeText(activeCode.snippet);
+      await navigator.clipboard.writeText(mainSnippet);
       setCopiedCode(true);
       setTimeout(() => setCopiedCode(false), 1600);
     } catch {
@@ -218,6 +235,12 @@ export function BlogLessonView({
           </section>
         )}
 
+        {doc.richBlocks && doc.richBlocks.length > 0 && (
+          <section id="blog-rich-content" className="blog-section">
+            <BlogRichBlocks blocks={doc.richBlocks} />
+          </section>
+        )}
+
         {activeCode && (
           <section id="blog-code" className="blog-section">
             <h2 className="blog-h2">
@@ -280,6 +303,23 @@ export function BlogLessonView({
               </pre>
             </div>
             {activeCode.note && <p className="code-note">{activeCode.note}</p>}
+            {hiddenOutput && (
+              <details className="blog-rich__details kind-output" style={{ marginTop: 10 }}>
+                <summary className="blog-rich__summary">
+                  <span className="blog-acc-summary">
+                    <span className="blog-rich__badge kind-output">Output</span>
+                    <span className="blog-acc-title">Show output</span>
+                  </span>
+                </summary>
+                <div className="blog-rich__details-body">
+                  <div className="code-wrap blog-rich-code">
+                    <pre className="code-pre">
+                      <code>{hiddenOutput}</code>
+                    </pre>
+                  </div>
+                </div>
+              </details>
+            )}
           </section>
         )}
 

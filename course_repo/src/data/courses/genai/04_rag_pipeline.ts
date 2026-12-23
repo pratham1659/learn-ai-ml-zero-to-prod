@@ -88,7 +88,13 @@ def build_rag_input(question: str, docs: list[str]) -> dict:
     return {"question": question, "context": "\\n---\\n".join(docs)}
 
 payload = build_rag_input("TLS rotation?", ["Rotate every 90 days."])
-print(prompt.format(**payload))`,
+print(prompt.format(**payload))
+
+# Expected Output:
+# Human: Answer using only context:
+# Rotate every 90 days.
+#
+# Question: TLS rotation?`,
         note: 'Separate ingestion (runs when docs change) from querying (runs per user request).',
       },
       comparison: {
@@ -174,7 +180,11 @@ print(prompt.format(**payload))`,
         "fetch_k": 12,
         "filter": {"service": "api-gateway"},
     },
-)`,
+)
+
+# Sample Output:
+# retriever.invoke("502 timeout") -> returns 3 diverse Document objects
+# filtered to metadata {"service": "api-gateway"}`,
         note: 'Combining MMR with metadata filters keeps prompt tokens focused and non-repetitive.',
       },
       quiz: {
@@ -250,7 +260,10 @@ recursive = RecursiveCharacterTextSplitter(
 chunks = recursive.create_documents([raw_runbook])
 
 fixed = CharacterTextSplitter(separator="\\n\\n", chunk_size=320, chunk_overlap=40)
-print(len(chunks), len(fixed.split_text(raw_runbook)))`,
+print(len(chunks), len(fixed.split_text(raw_runbook)))
+
+# Expected Output:
+# 1 1`,
         note: 'Start with RecursiveCharacterTextSplitter and tune chunk_size/overlap while watching retrieval quality.',
       },
       comparison: {
@@ -327,7 +340,11 @@ def index_chunks(chunks: list[str]) -> Chroma:
         collection_name="runbooks",
     )
 
-store = index_chunks(["Rotate TLS certs every 90 days."])`,
+store = index_chunks(["Rotate TLS certs every 90 days."])
+
+# Sample Output:
+# store._collection.count() -> 1
+# Collection "runbooks" indexed with dense embedding vectors`,
         note: 'Dense neural embeddings capture synonyms ("502 error" ↔ "gateway failure") far better than raw keyword counts.',
       },
       comparison: {
@@ -394,7 +411,11 @@ store = index_chunks(["Rotate TLS certs every 90 days."])`,
         print(f"score={score:.3f} | {doc.page_content[:60]}")
     return hits
 
-results = search_runbooks(store, "How do we handle a 502 spike?", k=5)`,
+results = search_runbooks(store, "How do we handle a 502 spike?", k=5)
+
+# Sample Output:
+# score=0.184 | API Gateway Runbook: Check upstream health on 502 spikes.
+# score=0.412 | Retry policy: Use exponential backoff with jitter.`,
         note: 'Lower distance means closer match in Chroma L2 mode; higher score (up to 1.0) means closer match in cosine similarity.',
       },
       quiz: {
@@ -462,7 +483,10 @@ llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.3, max_tokens=1000)
 chain = prompt | llm | StrOutputParser()
 
 answer = chain.invoke({"context": context_text, "question": query})
-print(answer)`,
+print(answer)
+
+# Sample Output:
+# Based on the provided context, rotate TLS certificates every 90 days.`,
         note: 'Ready for Agentic RAG? Upgrade linear retrieval into a LangGraph loop that grades chunks and rewrites weak queries.',
       },
       comparison: {

@@ -48,15 +48,10 @@ Start at [`course_repo/docs/README.md`](./docs/README.md) for architecture specs
 
 Full handoff snapshot: [`course_repo/docs/09_session_handoff_context.md`](./docs/09_session_handoff_context.md).
 
-### Merged on `main` (through PR #15, commit `e173a27`)
-- **12 Live Tracks merged:** Tracks `1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15` live (incl. Track 1 full 14-module Beginner-to-Pro curriculum / 57 lessons, tabbed `codeExamples[]`, all 6/6 Seeing Theory chapters in Track 6 = 22 pages, 6-Week FDE Roadmap), **45 interactive widgets** merged.
-- **`LandingHero.tsx`:** 5-node dynamic roadmap preview auto-syncs `{liveCourses.length} of {courses.length} tracks are live`.
-
-### Uncommitted Local Work (Track 6 Stats + Track 7 Data Science + Track 8 ML)
-- Moved **Descriptive Statistics** (6p + `BoxplotOutlierWidget`) into **Track 6 (`Math for AI/ML`)** (`order: 7`, 7 modules / 28 pages).
-- Track 7 (`Data Science`) is **Live** (**NumPy** 5p + `NumpyBroadcastWidget`, **Data Viz** 6p, **Pandas** 4p = 15 pages).
-- Track 8 (`Machine Learning`) is **Live** (**14 / 15 tracks live!**) with **Foundations & EDA** (5p) + **Supervised Algorithms & Serving** (5p + `GradientDescentWidget`) = **10 pages** (**48 total widgets** app-wide).
-- Only **Track 9 (`Deep Learning`)** remains coming soon (empty folder).
+### Live State (All 15 / 15 Tracks Live!)
+- **Merged through PR #18 (`cdbec3d`)**; repo renamed to `pratham1659/learn-ai-ml-zero-to-prod` and live at `https://learn-ai-ml-zero-to-prod.vercel.app/` (protected `main` + `CI / Build & Typecheck` + Vercel Ignored Build Step).
+- **48 interactive widgets** app-wide; **51 lessons** wired with 1-click Colab / GitHub / Download `.ipynb` links via `src/utils/notebookLinks.ts`.
+- Reorganized Track 11 (`Generative AI`) so Transformer theory + `TransformerStage` live in **Track 9 (`Deep Learning`, now Live!)**, Context Engineering in **Track 10 (`Prompt Engineering`)**, LangServe in **Track 3 (`FastAPI`)**, and Tool Calling bridge in **Track 13 (`Agentic AI`)**. All lesson IDs preserved.
 
 ### Pending Next Steps (Pick Up Here)
 1. Build remaining 3 Coming-Soon Tracks (`7 Data Science`, `8 ML`, `9 Deep Learning`), updating `LandingHero.tsx` as each flips live.

@@ -81,7 +81,10 @@ class TermCard(BaseModel):
 
 parser = PydanticOutputParser(pydantic_object=TermCard)
 prompt = ChatPromptTemplate.from_template("Explain {topic}.\\n{fmt}")
-# chain = prompt | llm | parser`,
+# chain = prompt | llm | parser
+
+# Sample Output:
+# TermCard(term='LCEL', summary='Declarative pipe syntax for composing LangChain Runnables.')`,
         note: 'Add .partial(fmt=parser.get_format_instructions()) so callers only pass {"topic": ...}.',
       },
       quiz: {

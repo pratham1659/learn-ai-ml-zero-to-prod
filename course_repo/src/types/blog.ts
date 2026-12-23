@@ -113,6 +113,30 @@ export interface BlogNotebookRef {
   path: string;
 }
 
+export interface BlogBarItem {
+  label: string;
+  pct: number;
+}
+
+export interface BlogTreeNode {
+  title: string;
+  note?: string;
+  highlight?: boolean;
+  children?: BlogTreeNode[];
+}
+
+export type BlogRichBlock =
+  | { type: 'h2'; text: string; id?: string }
+  | { type: 'h3'; text: string }
+  | { type: 'p'; text: string }
+  | { type: 'list'; ordered?: boolean; variant?: 'cards' | 'chips'; items: string[] }
+  | { type: 'flow'; steps: string[]; details?: string[] }
+  | { type: 'bars'; title: string; items: BlogBarItem[]; caption?: string }
+  | { type: 'tree'; root: BlogTreeNode; variant?: 'nested' | 'branches'; caption?: string }
+  | { type: 'code'; code: string; label?: string }
+  | { type: 'details'; summary: string; blocks: BlogRichBlock[] }
+  | { type: 'table'; headers: string[]; rows: string[][] };
+
 export interface BlogLessonData {
   /** Short category tag, e.g. 'LLM Foundations' */
   sectionLabel: string;
@@ -132,6 +156,8 @@ export interface BlogLessonData {
   checklist?: BlogChecklistItem[];
   /** Closing prose / trade-off paragraphs below the diagram or table */
   bodyParagraphs?: string[];
+  /** Optional full verbatim structured blocks (headings, prose, flow, bars, trees, code, accordions) */
+  richBlocks?: BlogRichBlock[];
   /** Optional runnable-style copyable Python code (only for implementation/formula topics, not pure theory) */
   code?: BlogCodeBlock;
   /** Optional multiple tabbed Python code examples / multi-file project blocks */

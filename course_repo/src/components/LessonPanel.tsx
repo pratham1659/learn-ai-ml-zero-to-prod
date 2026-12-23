@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Lesson } from '../types/course';
 import { tokenizePython } from '../utils/highlightPython';
 import { tokenizeSql } from '../utils/highlightSql';
+import { splitCodeOutput } from '../utils/splitCodeOutput';
 import { CodeGuide } from './CodeGuide';
 import { DocLinksBar } from './DocLinksBar';
 
@@ -10,19 +11,25 @@ type TabId = 'takeaways' | 'code' | 'compare' | 'quiz' | 'lab';
 
 interface LessonPanelProps {
   lesson: Lesson;
+  courseShortTitle?: string;
   isCompleted: boolean;
   onPassQuiz: () => void;
 }
 
-export function LessonPanel({ lesson, isCompleted, onPassQuiz }: LessonPanelProps) {
+export function LessonPanel({ lesson, courseShortTitle, isCompleted, onPassQuiz }: LessonPanelProps) {
   const [tab, setTab] = useState<TabId>('code');
   const [copied, setCopied] = useState(false);
   const [copiedFile, setCopiedFile] = useState(false);
   const [picked, setPicked] = useState<number | null>(null);
   const isSql = lesson.code.filename.toLowerCase().endsWith('.sql');
+  const isGenAi = courseShortTitle === 'Generative AI';
+  const { mainSnippet, hiddenOutput } = useMemo(
+    () => splitCodeOutput(lesson.code.snippet, !isSql && isGenAi),
+    [lesson.code.snippet, isSql, isGenAi]
+  );
   const codeTokens = useMemo(
-    () => (isSql ? tokenizeSql(lesson.code.snippet) : tokenizePython(lesson.code.snippet)),
-    [isSql, lesson.code.snippet]
+    () => (isSql ? tokenizeSql(mainSnippet) : tokenizePython(mainSnippet)),
+    [isSql, mainSnippet]
   );
 
   useEffect(() => {
@@ -34,7 +41,7 @@ export function LessonPanel({ lesson, isCompleted, onPassQuiz }: LessonPanelProp
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(lesson.code.snippet);
+      await navigator.clipboard.writeText(mainSnippet);
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     } catch {
@@ -160,6 +167,23 @@ export function LessonPanel({ lesson, isCompleted, onPassQuiz }: LessonPanelProp
               </pre>
             </div>
             {lesson.code.note && <p className="code-note">{lesson.code.note}</p>}
+            {hiddenOutput && (
+              <details className="blog-rich__details kind-output" style={{ marginTop: 10 }}>
+                <summary className="blog-rich__summary">
+                  <span className="blog-acc-summary">
+                    <span className="blog-rich__badge kind-output">Output</span>
+                    <span className="blog-acc-title">Show output</span>
+                  </span>
+                </summary>
+                <div className="blog-rich__details-body">
+                  <div className="code-wrap blog-rich-code">
+                    <pre className="code-pre">
+                      <code>{hiddenOutput}</code>
+                    </pre>
+                  </div>
+                </div>
+              </details>
+            )}
           </div>
         )}
 

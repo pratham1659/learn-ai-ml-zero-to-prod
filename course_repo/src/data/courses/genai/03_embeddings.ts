@@ -74,7 +74,10 @@ def dims(record: VectorRecord) -> int:
     return len(record.vector)
 
 item = VectorRecord(text="DB slow", vector=[0.21, -0.82, 0.44])
-print(f"{item.text} -> {dims(item)}-d vector")`,
+print(f"{item.text} -> {dims(item)}-d vector")
+
+# Expected Output:
+# DB slow -> 3-d vector`,
         note: 'Always use the exact same embedding model to encode documents and search queries.',
       },
       comparison: {
@@ -160,7 +163,10 @@ def cosine(p: Pair) -> float:
     mag = math.hypot(*p.a) * math.hypot(*p.b)
     return round(dot / mag, 3)
 
-print(cosine(Pair(a=[0.8, 0.6], b=[0.82, 0.57])))`,
+print(cosine(Pair(a=[0.8, 0.6], b=[0.82, 0.57])))
+
+# Expected Output:
+# 0.999`,
         note: 'When vectors are unit-normalized, cosine similarity simplifies directly to the dot product.',
       },
       quiz: {

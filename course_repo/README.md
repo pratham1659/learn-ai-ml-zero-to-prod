@@ -2,7 +2,7 @@
 
 > 🌐 **Live Website:** [https://learn-ai-ml-zero-to-prod.vercel.app/](https://learn-ai-ml-zero-to-prod.vercel.app/)
 
-Visual, step-by-step interactive AI Engineering platform featuring **14 of 15 live tracks**, **48 interactive simulators & visualizers**, tabbed full runnable Python programs, and **1-click Open in Colab / View / Download `.ipynb`** companion notebook links sourced straight from GitHub. Styled in a warm editorial parchment theme (light & dark mode).
+Visual, step-by-step interactive AI Engineering platform featuring **all 15 of 15 live tracks**, **48 interactive simulators & visualizers**, tabbed full runnable Python programs, and **1-click Open in Colab / View / Download `.ipynb`** companion notebook links sourced straight from GitHub. Styled in a warm editorial parchment theme (light & dark mode).
 
 ## Tracks (`v1.0`)
 
@@ -10,17 +10,17 @@ Visual, step-by-step interactive AI Engineering platform featuring **14 of 15 li
 | :---: | --- | --- | :---: | --- |
 | 1 | **Python & DSA** | Beginner | **Live** | 14 modules · 57 lessons: Core Python, Collections, Time Complexity, Sorting, 17 DSA Patterns (170 LeetCode links), OOP, Concurrency & Async/Git |
 | 2 | **SQL & Databases** | Beginner | **Live** | 9 modules · 37 animated step-by-step SQL lessons |
-| 3 | **FastAPI** | Beginner | **Live** | Routing, Pydantic, async dependencies, auth & deploy |
+| 3 | **FastAPI** | Beginner | **Live** | Routing, Pydantic, async/SSE, auth, testing & LangServe |
 | 4 | **Cloud & Containers** | Intermediate | **Live** | Docker, Kubernetes, CI/CD & GPU basics |
 | 5 | **System Design** | Intermediate | **Live** | Production GenAI architecture, scaling & design rounds |
 | 6 | **Math for AI/ML** | Beginner | **Live** | 7 modules · 28 visual pages: Probability, Distributions, Inference, Regression & Descriptive Statistics |
 | 7 | **Data Science** | Beginner | **Live** | 3 modules · 15 pages: NumPy, Data Visualization & Pandas |
 | 8 | **Machine Learning** | Intermediate | **Live** | 2 modules · 10 pages: Foundations, EDA, Supervised Algorithms & Model Serving |
-| 9 | **Deep Learning** | Intermediate | Coming Soon | Perceptrons & MLPs, Backpropagation, CNNs & Sequences |
-| 10 | **Prompt Engineering** | Intermediate | **Live** | Few-shot, CoT, structured control, caching & tests |
-| 11 | **Generative AI** | Intermediate | **Live** | Transformers, preprocessing, embeddings, RAG, Tools & LCEL |
+| 9 | **Deep Learning** | Intermediate | **Live** | 2 modules · 18 pages: Transformer architecture, attention math, KV-cache & interactive stages |
+| 10 | **Prompt Engineering** | Intermediate | **Live** | Few-shot, CoT, structured control, context engineering & tests |
+| 11 | **Generative AI** | Intermediate | **Live** | Foundations, preprocessing, embeddings, RAG, Runnables, LCEL & structured outputs |
 | 12 | **Fine-Tuning & Serving** | Advanced | **Live** | LoRA/QLoRA, SFT, DPO, quantization & vLLM |
-| 13 | **Agentic AI** | Advanced | **Live** | 7 modules · 21 interactive LangGraph lessons |
+| 13 | **Agentic AI** | Advanced | **Live** | Tool calling bridge + interactive LangGraph modules |
 | 14 | **MLOps & LLMOps** | Advanced | **Live** | Evals, guardrails, tracing, cost & rollouts |
 | 15 | **Forward Deployed Engineer** | Final | **Live** | 6-week capstone roadmap |
 

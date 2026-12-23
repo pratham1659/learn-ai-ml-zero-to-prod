@@ -1,5 +1,8 @@
 import type { BlogLessonData } from '../../../types/blog';
 import type { Lesson, Module } from '../../../types/course';
+import { genaiModule06 } from '../genai/06_langchain_lcel';
+
+const langServeLesson = genaiModule06.lessons.find((l) => l.id === 'genai-m6-l2-langserve')!;
 
 const EMPTY_CODE = { filename: 'app.py', snippet: '' };
 
@@ -124,6 +127,7 @@ async def ask(req: AskRequest) -> dict[str, str]:
           { source: 'Reference', label: 'FastAPI — Testing Docs', url: 'https://fastapi.tiangolo.com/tutorial/testing/' },
         ],
       }),
+      { ...langServeLesson, moduleId: 'fastapi-core', order: 5 },
     ],
   },
 ];
