@@ -15,6 +15,7 @@ export function TokenBudgetWidget() {
   const scale = Math.max(windowSize, totalUsed);
 
   const pct = (val: number) => `${Math.max(0, (val / scale) * 100).toFixed(1)}%`;
+  const share = (val: number) => `${((val / windowSize) * 100).toFixed(0)}%`;
 
   return (
     <div className="blog-widget" aria-label="Interactive token budget calculator">
@@ -37,6 +38,13 @@ export function TokenBudgetWidget() {
         </div>
       </div>
 
+      <div className="token-guide" role="note" aria-label="How to read this interactive budget">
+        <strong>How to read this:</strong>
+        <span>1. Pick a model window (<code>4k</code>–<code>32k</code> tokens).</span>
+        <span>2. Each colored slice is one slice of the same budget — read left to right.</span>
+        <span>3. Drag sliders below: <strong>green</strong> means it fits; <strong>red</strong> marks overflow past the vertical limit line.</span>
+      </div>
+
       <div className="token-bar" role="img" aria-label={`Using ${totalUsed} of ${windowSize} tokens`}>
         <div className="token-bar__seg seg-prompt" style={{ width: pct(promptTokens) }} title={`Prompt: ${promptTokens}`} />
         <div className="token-bar__seg seg-evidence" style={{ width: pct(evidenceTokens) }} title={`Evidence: ${evidenceTokens}`} />
@@ -52,10 +60,10 @@ export function TokenBudgetWidget() {
       </div>
 
       <div className="token-legend">
-        <span><i className="seg-prompt" />Prompt ({promptTokens.toLocaleString()})</span>
-        <span><i className="seg-evidence" />Evidence ({evidenceTokens.toLocaleString()})</span>
-        <span><i className="seg-history" />History ({historyTokens.toLocaleString()})</span>
-        <span><i className="seg-output" />Output reserve ({outputTokens.toLocaleString()})</span>
+        <span><i className="seg-prompt" />Prompt ({promptTokens.toLocaleString()} · {share(promptTokens)})</span>
+        <span><i className="seg-evidence" />Evidence ({evidenceTokens.toLocaleString()} · {share(evidenceTokens)})</span>
+        <span><i className="seg-history" />History ({historyTokens.toLocaleString()} · {share(historyTokens)})</span>
+        <span><i className="seg-output" />Output reserve ({outputTokens.toLocaleString()} · {share(outputTokens)})</span>
       </div>
 
       <div className="blog-sliders-grid">
