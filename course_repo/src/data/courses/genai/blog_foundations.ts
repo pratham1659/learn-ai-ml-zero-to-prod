@@ -115,9 +115,9 @@ export const genaiBlogFoundations: Module = {
             type: 'list',
             variant: 'cards',
             items: [
-              'Text generation — turning a brief request into a clear email, explanation, or summary.',
-              'Code generation — producing a working Python helper from plain English instructions.',
-              'Structured data — extracting raw text into clean JSON such as {"name":"Asha", "city":"Pune"}.',
+              'Text generation — Turning a brief request into a clear email, explanation, or summary.',
+              'Code generation — Producing a working Python helper from plain English instructions.',
+              'Structured data — Extracting raw text into clean JSON such as {"name":"Asha", "city":"Pune"}.',
             ],
           },
           {
