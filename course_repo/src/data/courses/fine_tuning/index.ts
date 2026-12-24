@@ -2,6 +2,7 @@ import type { BlogLessonData } from '../../../types/blog';
 import type { Lesson, Module } from '../../../types/course';
 import { ftDataPitfallsModule, ftOpenSourceServingModule } from './blog_data_serving';
 import { ftDecisionMemoryModule } from './decision_memory_guide';
+import { ftHuggingFaceLabsModule } from './huggingface_labs';
 
 const EMPTY_CODE = { filename: 'concept.py', snippet: '' };
 
@@ -340,4 +341,5 @@ export const FINE_TUNING_MODULES: Module[] = [
   ftDataPitfallsModule,
   ftOpenSourceServingModule,
   ftDecisionMemoryModule,
+  ftHuggingFaceLabsModule,
 ];

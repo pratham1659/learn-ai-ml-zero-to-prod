@@ -6,7 +6,9 @@ import { BfsDfsWidget } from './BfsDfsWidget';
 import { BigOGrowthWidget } from './BigOGrowthWidget';
 import { BinarySearchWidget } from './BinarySearchWidget';
 import { BoxplotOutlierWidget } from './BoxplotOutlierWidget';
+import { EvidenceGateWidget, TfidfWeightWidget } from './CampusWidgets';
 import { ChanceEventsWidget } from './ChanceEventsWidget';
+import { ChunkWindowWidget } from './ChunkWindowWidget';
 import { CltSimulatorWidget } from './CltSimulatorWidget';
 import { ConditionalProbWidget } from './ConditionalProbWidget';
 import { ConfidenceIntervalWidget } from './ConfidenceIntervalWidget';
@@ -18,23 +20,39 @@ import { ExpectationVarianceWidget } from './ExpectationVarianceWidget';
 import { GilConcurrencyWidget } from './GilConcurrencyWidget';
 import { GradientDescentWidget } from './GradientDescentWidget';
 import { GroundednessWidget } from './GroundednessWidget';
+import { HitlReviewWidget } from './HitlReviewWidget';
 import { GuardrailPipelineWidget } from './GuardrailPipelineWidget';
+import { HfLogitSoftmaxWidget, HfLoraRankWidget, HfMemoryCalcWidget } from './HfWidgets';
 import { HnswLayersWidget } from './HnswLayersWidget';
 import { Int8QuantizationWidget } from './Int8QuantizationWidget';
 import { KvCacheWidget } from './KvCacheWidget';
 import { LikelihoodCurveWidget } from './LikelihoodCurveWidget';
+import { ReleaseGateSimWidget, TokenCostSimWidget } from './LlmopsWidgets';
 import { LoraRankWidget } from './LoraRankWidget';
 import { LossPerplexityWidget } from './LossPerplexityWidget';
 import { LostInMiddleWidget } from './LostInMiddleWidget';
 import { MemoryRefsWidget } from './MemoryRefsWidget';
+import {
+  AttentionScoreWidget,
+  LlmDecodingWidget,
+  NlpNegationWidget,
+  RnnMemoryDecayWidget,
+} from './NlpToLlmsWidgets';
 import { MonotonicStackWidget } from './MonotonicStackWidget';
 import { MonteCarloPiWidget } from './MonteCarloPiWidget';
+import {
+  DiffusionNoiseWidget,
+  TimetableVoiceWidget,
+  VitPatchCalcWidget,
+} from './MultimodalWidgets';
 import { NumpyBroadcastWidget } from './NumpyBroadcastWidget';
 import { OlsRegressionWidget } from './OlsRegressionWidget';
 import { OomMemoryWidget } from './OomMemoryWidget';
 import { PrefixSumWidget } from './PrefixSumWidget';
 import { QuadraticCurveWidget } from './QuadraticCurveWidget';
 import { QuantizationMemoryWidget } from './QuantizationMemoryWidget';
+import { QueueCapacityWidget } from './QueueCapacityWidget';
+import { ReactBudgetWidget } from './ReactBudgetWidget';
 import { RankingMetricsWidget } from './RankingMetricsWidget';
 import { RecursionTreeWidget } from './RecursionTreeWidget';
 import { RerankFunnelWidget } from './RerankFunnelWidget';
@@ -43,6 +61,7 @@ import { SamplingWidget } from './SamplingWidget';
 import { SelfAttentionWidget } from './SelfAttentionWidget';
 import { SlidingWindowWidget } from './SlidingWindowWidget';
 import { SortingVisualizerWidget } from './SortingVisualizerWidget';
+import { StateGraphTraceWidget } from './StateGraphTraceWidget';
 import { StringSlicingWidget } from './StringSlicingWidget';
 import { TokenBudgetWidget } from './TokenBudgetWidget';
 import { TwoPointersWidget } from './TwoPointersWidget';
@@ -82,6 +101,44 @@ export function BlogWidgetRenderer({ widget }: BlogWidgetRendererProps) {
       return <LostInMiddleWidget />;
     case 'rerank-funnel':
       return <RerankFunnelWidget />;
+    case 'chunk-window':
+      return <ChunkWindowWidget />;
+    case 'state-graph-trace':
+      return <StateGraphTraceWidget />;
+    case 'hitl-review-sim':
+      return <HitlReviewWidget />;
+    case 'queue-capacity':
+      return <QueueCapacityWidget />;
+    case 'nlp-negation-demo':
+      return <NlpNegationWidget />;
+    case 'rnn-memory-decay':
+      return <RnnMemoryDecayWidget />;
+    case 'attention-score-demo':
+      return <AttentionScoreWidget />;
+    case 'llm-decoding-demo':
+      return <LlmDecodingWidget />;
+    case 'hf-logit-softmax':
+      return <HfLogitSoftmaxWidget />;
+    case 'hf-lora-rank':
+      return <HfLoraRankWidget />;
+    case 'hf-memory-calc':
+      return <HfMemoryCalcWidget />;
+    case 'react-budget-sim':
+      return <ReactBudgetWidget />;
+    case 'vit-patch-calc':
+      return <VitPatchCalcWidget />;
+    case 'diffusion-noise-demo':
+      return <DiffusionNoiseWidget />;
+    case 'timetable-voice-demo':
+      return <TimetableVoiceWidget />;
+    case 'token-cost-sim':
+      return <TokenCostSimWidget />;
+    case 'release-gate-sim':
+      return <ReleaseGateSimWidget />;
+    case 'campus-tfidf-weight':
+      return <TfidfWeightWidget />;
+    case 'campus-evidence-gate':
+      return <EvidenceGateWidget />;
     case 'ranking-metrics':
       return <RankingMetricsWidget />;
     case 'quantization-memory':

@@ -226,7 +226,7 @@ export function LandingHero({
                 }`}
               >
                 <div className="module-card__top">
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'nowrap' }}>
                     <span className={`module-badge tone-${course.tone}`}>
                       Track {course.order}
                     </span>
@@ -241,9 +241,7 @@ export function LandingHero({
                       </span>
                     )}
                   </div>
-                  {isLive ? (
-                    <span className="status-badge status-badge--live">Live · {course.version}</span>
-                  ) : (
+                  {!isLive && (
                     <span className="status-badge status-badge--soon">
                       <Clock size={10} /> Coming Soon
                     </span>

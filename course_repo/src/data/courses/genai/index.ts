@@ -4,6 +4,7 @@ import { genaiModule03 } from './03_embeddings';
 import { genaiModule04 } from './04_rag_pipeline';
 import { genaiModule05 } from './05_runnables_tools';
 import { genaiModule06 } from './06_langchain_lcel';
+import { genaiAdvancedRagLabs } from './advanced_rag_labs';
 import { genaiBlogAdvancedRag } from './blog_advanced_rag';
 import { genaiScaleStructuredModule } from './blog_context_scale';
 import { genaiBlogEmbeddings } from './blog_embeddings';
@@ -11,6 +12,8 @@ import { genaiBlogFoundations } from './blog_foundations';
 import { genaiBlogRagPipeline } from './blog_rag_pipeline';
 import { genaiCapstoneProjectsModule } from './capstone_projects';
 import { genaiLifecycleGuideModule } from './genai_lifecycle_guide';
+import { genaiLangChainLabs } from './langchain_lcel_labs';
+import { genaiMultimodalLabsModule } from './multimodal_ai_labs';
 
 const pickGuideLesson = (id: string) =>
   genaiLifecycleGuideModule.lessons.find((l) => l.id === id);
@@ -110,9 +113,12 @@ export const GENAI_MODULES: Module[] = [
   genaiModule03,
   ragNotesClean,
   genaiBlogAdvancedRag,
+  genaiAdvancedRagLabs,
   genaiModule04,
   runnablesOnly,
   lcelOnly,
+  genaiLangChainLabs,
   genaiScaleStructuredModule,
+  genaiMultimodalLabsModule,
   genaiCapstoneProjectsModule,
 ].map((mod, idx) => ({ ...mod, order: idx + 1 }));

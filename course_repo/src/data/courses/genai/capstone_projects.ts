@@ -12,7 +12,7 @@ export const genaiCapstoneProjectsModule: Module = {
       id: "genai-cap-all-projects",
       moduleId: "genai-capstone-projects",
       order: 1,
-      title: "4. Projects you should build",
+      title: "Projects you should build",
       shortTitle: "9 Capstone Projects",
       duration: "5 min read",
       tagline: "All nine portfolio projects with descriptions and demo challenges from beginner through production.",
@@ -27,12 +27,10 @@ export const genaiCapstoneProjectsModule: Module = {
         sectionLabel: "Capstone Projects",
         difficulty: "Beginner",
         readTime: "5 min read",
-        leadParagraphs: [],
+        leadParagraphs: [
+          "Build these nine portfolio projects progressively as you move through the course: start with the next-word predictor after LLM Foundations, build the summarizer and semantic search engine after Embeddings & Prompting, combine them into Chat with PDF during RAG, and keep extending the same app through Agents, Fine-Tuning, and Deployment.",
+        ],
         richBlocks: [
-  {
-    "type": "p",
-    "text": "Start after Phase 4 with the word predictor. After Phase 7, build the summarizer and search engine. Combine them in Phase 8. Reuse that application as you learn about tools, training and deployment."
-  },
   {
     "type": "h2",
     "text": "1. Next-word predictor",

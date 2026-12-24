@@ -7,6 +7,7 @@ import { Footer } from './components/Footer';
 import { InteractiveDiagramPane } from './components/InteractiveDiagramPane';
 import { LandingHero } from './components/LandingHero';
 import { LessonPanel } from './components/LessonPanel';
+import { PreprocessingPlaygroundStage } from './components/preprocessing/PreprocessingPlaygroundStage';
 import { RagPlaygroundStage } from './components/rag/RagPlaygroundStage';
 import { RobotLoader } from './components/RobotLoader';
 import { Sidebar } from './components/Sidebar';
@@ -100,6 +101,7 @@ export function App() {
   const transformerLab = lesson.transformerLab;
   const ragPlayground = lesson.ragPlayground;
   const tokenizerPlayground = lesson.tokenizerPlayground;
+  const preprocessingPlayground = lesson.preprocessingPlayground;
   const blogDoc = lesson.blogDoc;
   const totalSteps = sqlLab
     ? sqlLab.steps.length
@@ -160,7 +162,7 @@ export function App() {
         setSearchOpen((prev) => !prev);
         return;
       }
-      if (mode !== 'lesson' || searchOpen || ragPlayground || tokenizerPlayground || blogDoc) return;
+      if (mode !== 'lesson' || searchOpen || ragPlayground || tokenizerPlayground || preprocessingPlayground || blogDoc) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
@@ -184,7 +186,7 @@ export function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [mode, searchOpen, ragPlayground, tokenizerPlayground, blogDoc, totalSteps, stepIndex]);
+  }, [mode, searchOpen, ragPlayground, tokenizerPlayground, preprocessingPlayground, blogDoc, totalSteps, stepIndex]);
 
   // Double-click / double-tap outside the sidebar toggles it open or collapsed
   useEffect(() => {
@@ -311,10 +313,10 @@ export function App() {
             </button>
           )}
 
-          <main className={`lesson-main ${sqlLab ? 'is-sql-full' : ''} ${ragPlayground || tokenizerPlayground ? 'is-rag-wide' : ''} ${blogDoc ? 'is-blog-wide' : ''} ${sidebarCollapsed ? 'has-collapsed-pill' : ''}`}>
+          <main className={`lesson-main ${sqlLab ? 'is-sql-full' : ''} ${ragPlayground || tokenizerPlayground || preprocessingPlayground ? 'is-rag-wide' : ''} ${blogDoc ? 'is-blog-wide' : ''} ${sidebarCollapsed ? 'has-collapsed-pill' : ''}`}>
             {!sqlLab && !blogDoc && (
               <>
-                <header className="lesson-header">
+                <header className={`lesson-header ${lessonCourse.id === 'generative-ai' ? 'is-blog-type' : ''}`}>
                   <div className="lesson-meta">
                     <span className={`module-badge tone-${activeModule.tone}`}>
                       {lessonCourse.shortTitle} · M{activeModule.order}
@@ -347,7 +349,7 @@ export function App() {
                       )}
                     </div>
                   </div>
-                ) : (
+                ) : lessonCourse.id !== 'generative-ai' ? (
                   <div className="analogy-strip">
                     <Lightbulb size={18} className="analogy-strip__icon" />
                     <div>
@@ -355,7 +357,7 @@ export function App() {
                       <p className="analogy-strip__text">{lesson.analogy.body}</p>
                     </div>
                   </div>
-                )}
+                ) : null}
               </>
             )}
 
@@ -404,6 +406,11 @@ export function App() {
             ) : tokenizerPlayground ? (
               <TokenizerPlaygroundStage
                 initialTab={tokenizerPlayground.initialTab}
+                lessonKey={lesson.id}
+              />
+            ) : preprocessingPlayground ? (
+              <PreprocessingPlaygroundStage
+                initialTab={preprocessingPlayground.initialTab}
                 lessonKey={lesson.id}
               />
             ) : transformerLab && currentTransformerStep ? (
@@ -491,7 +498,7 @@ export function App() {
                       )}
                     </div>
                   </div>
-                ) : (
+                ) : lessonCourse.id !== 'generative-ai' ? (
                   <div className="analogy-strip">
                     <Lightbulb size={18} className="analogy-strip__icon" />
                     <div>
@@ -499,7 +506,7 @@ export function App() {
                       <p className="analogy-strip__text">{lesson.analogy.body}</p>
                     </div>
                   </div>
-                )}
+                ) : null}
                 <LessonPanel
                   lesson={lesson}
                   courseShortTitle={lessonCourse.shortTitle}
