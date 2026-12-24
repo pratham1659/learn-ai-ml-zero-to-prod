@@ -16,6 +16,8 @@ interface BlogLessonViewProps {
   moduleTitle: string;
   lessonIndex: number;
   totalInCourse: number;
+  openDetails?: string[];
+  onToggleDetail?: (key: string, open: boolean) => void;
   onNavigateLesson: (lessonId: string) => void;
 }
 
@@ -26,6 +28,8 @@ export function BlogLessonView({
   moduleTitle,
   lessonIndex,
   totalInCourse,
+  openDetails = [],
+  onToggleDetail,
   onNavigateLesson,
 }: BlogLessonViewProps) {
   const doc = lesson.blogDoc;
@@ -244,7 +248,11 @@ export function BlogLessonView({
 
         {doc.richBlocks && doc.richBlocks.length > 0 && (
           <section id="blog-rich-content" className="blog-section">
-            <BlogRichBlocks blocks={doc.richBlocks} />
+            <BlogRichBlocks
+              blocks={doc.richBlocks}
+              openDetails={openDetails}
+              onToggleDetail={onToggleDetail}
+            />
           </section>
         )}
 
@@ -311,7 +319,21 @@ export function BlogLessonView({
             </div>
             {activeCode.note && <p className="code-note">{activeCode.note}</p>}
             {hiddenOutput && (
-              <details className="blog-rich__details kind-output" style={{ marginTop: 10 }}>
+              <details
+                className="blog-rich__details kind-output"
+                style={{ marginTop: 10 }}
+                open={onToggleDetail ? openDetails.includes(`code-output:${safeCodeIdx}`) : undefined}
+                onToggle={
+                  onToggleDetail
+                    ? (e) => {
+                        onToggleDetail(
+                          `code-output:${safeCodeIdx}`,
+                          (e.currentTarget as HTMLDetailsElement).open
+                        );
+                      }
+                    : undefined
+                }
+              >
                 <summary className="blog-rich__summary">
                   <span className="blog-acc-summary">
                     <span className="blog-rich__badge kind-output">Output</span>

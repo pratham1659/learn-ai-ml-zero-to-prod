@@ -23,10 +23,18 @@ import { TokenizerPlaygroundProvider } from './hooks/useTokenizerPlayground';
 export function App() {
   const {
     completedIds,
+    completedSubtopics,
     lastLessonId,
+    quizAnswers,
+    openDetails,
     setLastLessonId,
     markComplete,
     toggleComplete,
+    toggleManyComplete,
+    toggleSubtopic,
+    toggleManySubtopics,
+    recordQuizAnswer,
+    setDetailOpen,
     exportProgress,
     importProgress,
     resetProgress,
@@ -272,7 +280,12 @@ export function App() {
         <CourseOverview
           course={selectedCourse}
           completedIds={completedIds}
+          completedSubtopics={completedSubtopics}
           onSelectLesson={selectLesson}
+          onToggleLesson={toggleComplete}
+          onToggleModule={toggleManyComplete}
+          onToggleSubtopic={toggleSubtopic}
+          onToggleSubtopicGroup={toggleManySubtopics}
         />
       )}
 
@@ -285,6 +298,8 @@ export function App() {
             open={sidebarOpen}
             collapsed={sidebarCollapsed}
             onSelectLesson={selectLesson}
+            onToggleLesson={toggleComplete}
+            onToggleModule={toggleManyComplete}
             onCollapseDesktop={() => setSidebarCollapsed(true)}
             onCloseMobile={() => setSidebarOpen(false)}
           />
@@ -446,6 +461,8 @@ export function App() {
                 moduleTitle={activeModule.shortTitle}
                 lessonIndex={idxInCourse}
                 totalInCourse={courseLessons.length}
+                openDetails={openDetails[lesson.id] ?? []}
+                onToggleDetail={(key, open) => setDetailOpen(lesson.id, key, open)}
                 onNavigateLesson={selectLesson}
               />
             ) : currentStep ? (
@@ -511,6 +528,8 @@ export function App() {
                   lesson={lesson}
                   courseShortTitle={lessonCourse.shortTitle}
                   isCompleted={isCompleted}
+                  savedQuizAnswer={quizAnswers[lesson.id] ?? null}
+                  onSelectQuizAnswer={(idx) => recordQuizAnswer(lesson.id, idx)}
                   onPassQuiz={() => markComplete(lesson.id)}
                 />
                 <footer className="lesson-footer">
@@ -570,6 +589,8 @@ export function App() {
                     lesson={lesson}
                     courseShortTitle={lessonCourse.shortTitle}
                     isCompleted={isCompleted}
+                    savedQuizAnswer={quizAnswers[lesson.id] ?? null}
+                    onSelectQuizAnswer={(idx) => recordQuizAnswer(lesson.id, idx)}
                     onPassQuiz={() => markComplete(lesson.id)}
                   />
                 )}

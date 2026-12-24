@@ -17,6 +17,8 @@ interface SidebarProps {
   open: boolean;
   collapsed: boolean;
   onSelectLesson: (lessonId: string) => void;
+  onToggleLesson: (lessonId: string) => void;
+  onToggleModule: (lessonIds: string[]) => void;
   onCollapseDesktop: () => void;
   onCloseMobile: () => void;
 }
@@ -28,6 +30,8 @@ export function Sidebar({
   open,
   collapsed,
   onSelectLesson,
+  onToggleLesson,
+  onToggleModule,
   onCollapseDesktop,
   onCloseMobile,
 }: SidebarProps) {
@@ -94,7 +98,9 @@ export function Sidebar({
           {course.modules.map((mod) => {
             const isOpen = Boolean(expanded[mod.id]);
             const isActiveMod = mod.id === activeModId;
+            const modLessonIds = mod.lessons.map((l) => l.id);
             const doneInMod = mod.lessons.filter((l) => doneSet.has(l.id)).length;
+            const modAllDone = mod.lessons.length > 0 && doneInMod === mod.lessons.length;
             const modNum = String(mod.order).padStart(2, '0');
 
             return (
@@ -122,7 +128,24 @@ export function Sidebar({
                       {modNum}. {mod.shortTitle}
                     </span>
                   </span>
-                  <span className="sidebar__mod-count">
+                  <span
+                    role="button"
+                    tabIndex={0}
+                    className={`sidebar__mod-count sidebar__mod-count-btn ${modAllDone ? 'is-done' : ''}`}
+                    title={modAllDone ? 'Unmark topic complete' : 'Mark entire topic complete'}
+                    aria-label={modAllDone ? `Unmark ${mod.shortTitle} complete` : `Mark ${mod.shortTitle} complete`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleModule(modLessonIds);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onToggleModule(modLessonIds);
+                      }
+                    }}
+                  >
                     {doneInMod}/{mod.lessons.length}
                   </span>
                 </button>
@@ -146,7 +169,25 @@ export function Sidebar({
                               onCloseMobile();
                             }}
                           >
-                            <span className="sidebar__item-icon" aria-hidden="true">
+                            <span
+                              role="checkbox"
+                              aria-checked={isDone}
+                              tabIndex={0}
+                              title={isDone ? 'Mark incomplete' : 'Mark complete'}
+                              aria-label={isDone ? `Unmark ${lesson.shortTitle} complete` : `Mark ${lesson.shortTitle} complete`}
+                              className="sidebar__item-icon"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onToggleLesson(lesson.id);
+                              }}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  e.stopPropagation();
+                                  onToggleLesson(lesson.id);
+                                }
+                              }}
+                            >
                               {isDone ? (
                                 <Check
                                   size={14}
