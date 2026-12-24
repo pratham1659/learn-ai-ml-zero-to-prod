@@ -1,5 +1,7 @@
 import type { BlogLessonData } from '../../../types/blog';
 import type { Lesson, Module } from '../../../types/course';
+import { fdeCampusEvidenceModule } from './campus_evidence_labs';
+import { fdeCampusSearchModule } from './campus_search_labs';
 
 const EMPTY_CODE = { filename: 'roadmap.md', snippet: '' };
 
@@ -30,14 +32,15 @@ function makeFdeLesson(
   };
 }
 
-export const FDE_MODULES: Module[] = [
-  {
-    id: 'fde-6week-roadmap',
-    order: 1,
-    title: '6-Week AI Engineer Capstone Roadmap',
-    shortTitle: '6-Week Roadmap',
-    description: 'Project-first 6-week path (~62–71 hrs) connecting Foundations, LLM Internals, RAG, Advanced RAG, Agents/LangGraph, MCP, Context Engineering, and your final portfolio capstone.',
-    tone: 'coral',
+export const FDE_MODULES: Module[] = (
+  [
+    {
+      id: 'fde-6week-roadmap',
+      order: 1,
+      title: '6-Week AI Engineer Capstone Roadmap',
+      shortTitle: '6-Week Roadmap',
+      description: 'Project-first 6-week path (~62–71 hrs) connecting Foundations, LLM Internals, RAG, Advanced RAG, Agents/LangGraph, MCP, Context Engineering, and your final portfolio capstone.',
+      tone: 'coral',
     lessons: [
       makeFdeLesson('fde-overview', 1, '6-Week AI Engineer Roadmap at a Glance', 'Roadmap Overview', 'Learn the concept → Code it → Build the weekly project → Push to GitHub → Explain it out loud.', {
         sectionLabel: 'Final Track · 6-Week Plan',
@@ -194,4 +197,6 @@ export const FDE_MODULES: Module[] = [
       }),
     ],
   },
-];
+  fdeCampusSearchModule,
+  fdeCampusEvidenceModule,
+] as Module[]).map((mod, idx) => ({ ...mod, order: idx + 1 }));

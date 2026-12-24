@@ -54,8 +54,10 @@ export const genaiBlogAdvancedRag: Module = {
         sectionLabel: 'Advanced RAG',
         difficulty: 'Advanced',
         readTime: '2 min read',
+        definition:
+          'Multi-query retrieval generates several search formulations for the same information need and retrieves candidates for each.',
         leadParagraphs: [
-          'Multi-query retrieval generates several search formulations for the same information need and retrieves candidates for each. Different formulations can cover alternative terminology, perspectives, or ambiguous phrasing.',
+          'Different formulations can cover alternative terminology, perspectives, or ambiguous phrasing.',
         ],
         diagram: {
           caption: 'Also preserve the original query where useful. Merge, deduplicate and rerank retrieved candidates before answering.',
@@ -81,8 +83,10 @@ export const genaiBlogAdvancedRag: Module = {
         sectionLabel: 'Advanced RAG',
         difficulty: 'Advanced',
         readTime: '3 min read',
+        definition:
+          'Reciprocal rank fusion (RRF) combines ranked lists by adding a contribution proportional to 1 / (k + rank) for each list where an item appears.',
         leadParagraphs: [
-          'Reciprocal rank fusion combines ranked lists by adding a contribution proportional to one divided by a constant plus each item’s rank in each list where it appears. Higher-ranked appearances contribute more, and documents found by multiple retrievers can rise in the merged ranking.',
+          'Higher-ranked appearances contribute more, and documents found by multiple retrievers can rise in the merged ranking.',
         ],
         widget: 'rrf-fusion',
         callout: {
@@ -105,8 +109,10 @@ export const genaiBlogAdvancedRag: Module = {
         sectionLabel: 'Advanced RAG',
         difficulty: 'Advanced',
         readTime: '2 min read',
+        definition:
+          'Hypothetical Document Embeddings (HyDE) generate a hypothetical answer or relevant passage for a query, embed that generated text, and use the vector to retrieve real documents.',
         leadParagraphs: [
-          'Hypothetical Document Embeddings generate a hypothetical answer or relevant passage for a query, embed that generated text, and use the vector to retrieve actual documents. This can bridge the gap between short questions and longer corpus passages.',
+          'This can bridge the gap between short questions and longer corpus passages.',
         ],
         diagram: {
           caption: 'Never treat the hypothetical passage as a factual source. Generation must rely on retrieved documents.',
@@ -132,8 +138,10 @@ export const genaiBlogAdvancedRag: Module = {
         sectionLabel: 'Advanced RAG',
         difficulty: 'Advanced',
         readTime: '2 min read',
+        definition:
+          'Parent-child retrieval indexes small child chunks for precise matching while retaining links to larger parent sections for generation context.',
         leadParagraphs: [
-          'Parent-child retrieval indexes small child chunks for precise matching while retaining links to larger parent sections. When a relevant child is retrieved, the system can expand it into the parent context before generation.',
+          'When a relevant child is retrieved, the system can expand it into the parent context before generation.',
         ],
         diagram: {
           caption: 'Index children for precise search. Expand a matching child into the appropriate parent section before generation.',
@@ -158,8 +166,10 @@ export const genaiBlogAdvancedRag: Module = {
         sectionLabel: 'Advanced RAG',
         difficulty: 'Advanced',
         readTime: '2 min read',
-        leadParagraphs: [
+        definition:
           'Contextual compression removes or condenses parts of retrieved documents that are not useful for answering the question.',
+        leadParagraphs: [
+          'Trimming distractors keeps prompts focused and frees token budget for high-signal evidence.',
         ],
         table: {
           headers: ['Method', 'Extractive filtering', 'Abstractive compression'],
@@ -184,8 +194,10 @@ export const genaiBlogAdvancedRag: Module = {
         sectionLabel: 'Advanced RAG',
         difficulty: 'Advanced',
         readTime: '2 min read',
+        definition:
+          'Corrective RAG (CRAG) evaluates retrieved evidence and applies corrective steps if the evidence appears insufficient or irrelevant.',
         leadParagraphs: [
-          'Corrective RAG evaluates retrieved evidence and applies corrective steps if the evidence appears insufficient or irrelevant. Depending on system design, it may rewrite the query, search an alternative source, or filter low-quality passages before generation.',
+          'Depending on system design, it may rewrite the query, search an alternative source, or filter low-quality passages before generation.',
         ],
         diagram: {
           caption: 'If evidence remains insufficient, try a bounded alternate search or abstain, rather than endlessly repeating.',
@@ -212,8 +224,10 @@ export const genaiBlogAdvancedRag: Module = {
         sectionLabel: 'Advanced RAG',
         difficulty: 'Advanced',
         readTime: '2 min read',
+        definition:
+          'Self-RAG is an approach that trains a language model to decide when retrieval is useful and to critique retrieved passages and its own generated text using reflection signals.',
         leadParagraphs: [
-          'Self-RAG is an approach that trains a language model to decide when retrieval is useful and to critique retrieved passages and its own generated text using reflection signals. It aims to make retrieval and evidence use more adaptive than always retrieving a fixed number of documents.',
+          'It aims to make retrieval and evidence use more adaptive than always retrieving a fixed number of documents.',
         ],
         diagram: {
           caption: 'The original method learns reflection signals during training. A prompting-based reflection loop is related, not necessarily the same method.',
@@ -246,8 +260,10 @@ export const genaiBlogAdvancedRag: Module = {
         sectionLabel: 'Advanced RAG',
         difficulty: 'Advanced',
         readTime: '2 min read',
+        definition:
+          'Graph-based RAG uses relationships among entities, documents, or concepts to support retrieval and context assembly.',
         leadParagraphs: [
-          'Graph-based RAG uses relationships among entities, documents, or concepts to support retrieval and context assembly. For example, a question about an employee’s reporting chain may require traversing several linked entities rather than finding one similar passage.',
+          'For example, a question about an employee’s reporting chain may require traversing several linked entities rather than finding one similar passage.',
         ],
         diagram: {
           caption: 'Preserve source evidence references directly on every extracted graph edge.',
@@ -277,8 +293,10 @@ export const genaiBlogAdvancedRag: Module = {
         sectionLabel: 'Advanced RAG',
         difficulty: 'Advanced',
         readTime: '3 min read',
+        definition:
+          'The lost-in-the-middle problem is the observed tendency of some language models to use relevant information less reliably when it appears in the middle of long input sequences compared with near the beginning or end.',
         leadParagraphs: [
-          'The lost-in-the-middle problem describes the observed tendency of some language models to use relevant information less reliably when it appears in the middle of long input sequences compared with information near the beginning or end.',
+          'Understanding this U-shaped recall effect helps you place key instructions and top-ranked evidence deliberately inside long prompts.',
         ],
         widget: 'lost-in-middle',
         table: {
@@ -312,8 +330,10 @@ export const genaiBlogAdvancedRag: Module = {
         sectionLabel: 'Advanced RAG',
         difficulty: 'Advanced',
         readTime: '2 min read',
+        definition:
+          'Adaptive RAG chooses retrieval strategies according to the question or evidence quality instead of applying the same pipeline to every request.',
         leadParagraphs: [
-          'Adaptive RAG chooses retrieval strategies according to the question or evidence quality instead of applying the same pipeline to every request. Simple questions may require one search, while complex questions may need decomposition, multiple sources, or iterative evidence gathering.',
+          'Simple questions may require one search, while complex questions may need decomposition, multiple sources, or iterative evidence gathering.',
         ],
         diagram: {
           caption: 'A router selects a strategy; an evidence check determines whether more retrieval is needed. Budget every branch.',

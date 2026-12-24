@@ -98,7 +98,7 @@ function renderRichParagraph(text: string, key: number) {
   }
 
   const lead = splitLeadItem(text);
-  if (lead && /^(Note|Tip|Warning|Important|Key idea|Remember|Intent)$/i.test(lead.lead)) {
+  if (lead && /^(Definition|Note|Tip|Warning|Important|Key idea|Remember|Intent)$/i.test(lead.lead)) {
     const tone = /^warning$/i.test(lead.lead) ? 'coral' : 'teal';
     return (
       <div key={key} className={`blog-rich__callout tone-${tone}`}>
@@ -489,7 +489,7 @@ function RichFlow({ steps, details }: { steps: string[]; details?: string[] }) {
         </div>
       </div>
 
-      <div className="blog-rich__flow" role="tablist">
+      <div className={`blog-rich__flow ${steps.length >= 5 ? 'is-dense' : ''}`} role="tablist">
         {steps.map((step, i) => {
           const tone = CARD_TONES[i % CARD_TONES.length];
           const isActive = i === activeIdx;

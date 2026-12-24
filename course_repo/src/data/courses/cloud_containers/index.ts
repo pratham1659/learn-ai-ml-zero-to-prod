@@ -1,5 +1,6 @@
 import type { BlogLessonData } from '../../../types/blog';
 import type { Lesson, Module } from '../../../types/course';
+import { cloudLocalAwsLabsModule } from './local_aws_labs';
 
 const EMPTY_CODE = { filename: 'Dockerfile', snippet: '' };
 
@@ -112,4 +113,5 @@ export const CLOUD_CONTAINERS_MODULES: Module[] = [
       }),
     ],
   },
+  cloudLocalAwsLabsModule,
 ];

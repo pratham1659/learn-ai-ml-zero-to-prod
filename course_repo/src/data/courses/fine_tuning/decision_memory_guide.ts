@@ -26,13 +26,13 @@ export const ftDecisionMemoryModule: Module = {
       blogDoc: {
         sectionLabel: "When to Fine-Tune",
         difficulty: "Intermediate",
-        readTime: "4 min read",
-        leadParagraphs: [],
+        readTime: "5 min read",
+        leadParagraphs: [
+          "Fine-tuning takes a model that has already been trained and runs extra training on curated examples so it learns a repeatable style, format, or specialized skill.",
+          "Think of hiring a smart graduate and giving them an on-the-job apprenticeship. They already understand language; fine-tuning teaches them your team’s exact conventions and phrasing when prompting alone hits a ceiling.",
+          "Before reaching for fine-tuning, always try prompting + few-shot examples first — and use RAG instead whenever the underlying facts change frequently.",
+        ],
         richBlocks: [
-  {
-    "type": "p",
-    "text": "Fine-tuning means giving a trained model more training examples to improve a particular skill or behaviour."
-  },
   {
     "type": "flow",
     "steps": [
@@ -40,6 +40,12 @@ export const ftDecisionMemoryModule: Module = {
       "Examples",
       "Update weights",
       "Adapted model"
+    ],
+    "details": [
+      "Start from a capable pre-trained or instruction-tuned base model.",
+      "Curate high-quality (input, desired_output) pairs plus a held-out evaluation set.",
+      "Supervised fine-tuning (or LoRA) adjusts weights to reduce error on your examples.",
+      "Benchmark the adapted model against your prompted baseline on unseen inputs before shipping."
     ]
   },
   {
@@ -48,26 +54,26 @@ export const ftDecisionMemoryModule: Module = {
   },
   {
     "type": "p",
-    "text": "A store wants every description to use a short headline and two benefit bullets."
+    "text": "Prompt — A store wants every description to use a short headline and two benefit bullets."
   },
   {
     "type": "p",
-    "text": "Try giving the model examples first. If the format still varies, train on approved descriptions and measure results on unseen products."
+    "text": "Output — Try giving the model examples first. If the format still varies, train on approved descriptions and measure results on unseen products."
   },
   {
     "type": "bars",
-    "title": "Raw weight memory in GB",
+    "title": "Raw weight memory in GB (3B model)",
     "items": [
       {
-        "label": "16-bit · 6",
+        "label": "16-bit · 6.0 GB",
         "pct": 100.0
       },
       {
-        "label": "8-bit · 3",
+        "label": "8-bit · 3.0 GB",
         "pct": 50.0
       },
       {
-        "label": "4-bit · 1.5",
+        "label": "4-bit · 1.5 GB",
         "pct": 25.0
       }
     ],
@@ -80,15 +86,42 @@ export const ftDecisionMemoryModule: Module = {
   },
   {
     "type": "p",
-    "text": "A shop assistant has two problems. It quotes last month’s prices and writes long paragraphs when the shop wants two bullet points. These failures have different causes."
+    "text": "A shop assistant has two problems: it quotes last month’s prices and writes long paragraphs when the shop wants two bullets. Each failure calls for a different tool:"
   },
   {
-    "type": "p",
-    "text": "Prices change often. Look up the current catalogue entry at answer time and include its date. For formatting, first show a short example of a good response. Measure how often the model follows it on new products."
-  },
-  {
-    "type": "p",
-    "text": "If the format remains inconsistent, collect approved examples and keep a separate group for evaluation. Fine-tuning changes learned parameters. LoRA learns a smaller set of changes that are combined with the original model. This can reduce the amount of training work."
+    "type": "table",
+    "headers": [
+      "Approach",
+      "What changes?",
+      "Best for",
+      "Not meant for"
+    ],
+    "rows": [
+      [
+        "Prompting / Few-shot",
+        "Instructions & examples in context",
+        "Fast iteration, formatting, quick tests",
+        "Large changing knowledge bases"
+      ],
+      [
+        "RAG (Retrieval)",
+        "Searchable document index",
+        "Frequently changing facts, citations",
+        "Teaching a brand-new output style"
+      ],
+      [
+        "Fine-tuning / LoRA",
+        "Model weights (full or small adapters)",
+        "Consistent tone, structure, narrow skill",
+        "Live prices, schedules, or daily updates"
+      ],
+      [
+        "Quantization",
+        "Numeric precision (16 → 8 → 4-bit)",
+        "Shrinking memory & speeding serving",
+        "Teaching new facts or behavior"
+      ]
+    ]
   },
   {
     "type": "h3",
@@ -96,7 +129,7 @@ export const ftDecisionMemoryModule: Module = {
   },
   {
     "type": "p",
-    "text": "No. Quantisation stores numbers at lower precision. Think of rounding 3.14159 to 3.14. It saves space but loses detail. Check output quality and actual memory use after conversion."
+    "text": "Note — Quantization ≠ Fine-tuning: Quantization stores existing weights using fewer bits — like rounding 3.14159 to 3.14. It cuts memory sharply (LoRA helps with training memory too), but loses slight precision and teaches nothing new. Always re-evaluate output quality after quantizing."
   },
   {
     "type": "h2",
@@ -105,6 +138,7 @@ export const ftDecisionMemoryModule: Module = {
   },
   {
     "type": "list",
+    "variant": "cards",
     "ordered": false,
     "items": [
       "Changing facts → Update the searchable catalogue when books arrive.",
@@ -157,8 +191,14 @@ export const ftDecisionMemoryModule: Module = {
     "id": "p11-s5"
   },
   {
-    "type": "p",
-    "text": "Shorten a sentence Replace outdated opening hours Calculate a date"
+    "type": "details",
+    "summary": "Quick check: Which task is the best candidate for fine-tuning? (Shortening a sentence consistently, replacing outdated hours, or calculating a date)",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Consistently shortening/formatting sentences in a specific style. Use RAG for changing opening hours, and use a plain Python tool for date calculations."
+      }
+    ]
   },
   {
     "type": "h2",
@@ -202,8 +242,14 @@ export const ftDecisionMemoryModule: Module = {
         ]
       },
       {
-        "type": "p",
-        "text": "Estimate raw weight memory for 7 billion parameters at 4 bits. Would this alone prove the model fits on an 8 GB laptop? Check your reasoning3.5 GB. You also need room for the operating system, runtime, quantisation metadata, working buffers and context cache. Measure actual usage with a small context first."
+        "type": "details",
+        "summary": "Quick recap — Estimate raw weight memory for 7 billion parameters at 4 bits. Would this alone prove the model fits on an 8 GB laptop?",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "3.5 GB. You also need room for the operating system, runtime, quantisation metadata, working buffers and context cache. Measure actual usage with a small context first."
+          }
+        ]
       }
     ]
   }

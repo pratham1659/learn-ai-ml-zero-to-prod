@@ -27,8 +27,9 @@ export const genaiLifecycleGuideModule: Module = {
         sectionLabel: "GenAI Walkthrough",
         difficulty: "Beginner",
         readTime: "6 min read",
-        leadParagraphs: [
+        definition:
           "Artificial intelligence (AI) means building computer programs that can do tasks that normally need human thinking — like understanding speech, reading text, spotting objects in a photo, or planning the fastest route home.",
+        leadParagraphs: [
           "Think of it like teaching a computer to be a helpful assistant. Instead of only doing simple math or following a fixed checklist, an AI system can recognize patterns, make decisions, or create useful replies.",
           "Not all AI learns from data: some older AI programs simply follow hand-written rules (if X happens, do Y). Modern AI usually learns patterns from lots of examples — which is where machine learning, deep learning, and Generative AI come in.",
         ],
@@ -524,6 +525,8 @@ export const genaiLifecycleGuideModule: Module = {
         sectionLabel: "GenAI Walkthrough",
         difficulty: "Beginner",
         readTime: "5 min read",
+        definition:
+          "Every real AI application combines three kinds of work: written rules (retrieval), live data (tools/APIs), and deterministic code — rather than asking a single LLM call to guess all three.",
         leadParagraphs: [
           "Imagine you are building a library assistant. Every real AI application combines three kinds of work: written rules, live data, and deterministic code. No single LLM call should guess all three on its own.",
           "Below is the complete end-to-end map of how every course topic works together for one single user request — before the question arrives, while the user waits, and after the reply is sent.",
@@ -718,8 +721,9 @@ export const genaiLifecycleGuideModule: Module = {
         sectionLabel: "GenAI Walkthrough",
         difficulty: "Beginner",
         readTime: "5 min read",
-        leadParagraphs: [
+        definition:
           "A token is one small piece of text a language model processes at a time — and when the model finishes scoring every possible next token, sampling settings like temperature decide which one gets picked.",
+        leadParagraphs: [
           "Think of temperature like a focus dial. Turn it down toward 0 and the model picks the single safest, most likely word every time. Turn it up and lower-ranked alternatives get a real chance to win, making answers more varied and creative.",
           "Crucial rule: changing temperature only reshapes probabilities among options the model already scored. It never searches the web or checks whether a claim is actually true.",
         ],
@@ -964,12 +968,10 @@ export const genaiLifecycleGuideModule: Module = {
         sectionLabel: "GenAI Walkthrough",
         difficulty: "Intermediate",
         readTime: "4 min read",
+        definition:
+          "An embedding is a list of numbers that represents meaning so a computer can compare items.",
         leadParagraphs: [],
         richBlocks: [
-  {
-    "type": "p",
-    "text": "An embedding is a list of numbers that represents meaning so a computer can compare items."
-  },
   {
     "type": "flow",
     "steps": [
@@ -1165,8 +1167,9 @@ export const genaiLifecycleGuideModule: Module = {
         sectionLabel: "GenAI Walkthrough",
         difficulty: "Intermediate",
         readTime: "5 min read",
-        leadParagraphs: [
+        definition:
           "Retrieval-augmented generation (RAG) finds the most relevant passages from your own documents first, then hands those passages to the LLM so it can answer with grounded evidence and citations.",
+        leadParagraphs: [
           "Think of an open-book exam. Instead of forcing the model to memorize a 200-page handbook inside its weights, RAG flips to the right page at question time and lets the model read the exact rule before writing its answer.",
           "Updating knowledge becomes cheap and instant: refresh the document index when policies change, with zero retraining required.",
         ],

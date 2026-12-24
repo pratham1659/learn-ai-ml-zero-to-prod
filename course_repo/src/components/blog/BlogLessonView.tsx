@@ -153,6 +153,13 @@ export function BlogLessonView({
 
           <h1 className="blog-title">{lesson.title}</h1>
 
+          {doc.definition && (
+            <div className="blog-rich__callout tone-teal" style={{ margin: '12px 0 18px' }}>
+              <span className="blog-rich__tag tone-teal">Definition</span>
+              <p className="blog-rich__callout-text">{doc.definition}</p>
+            </div>
+          )}
+
           <div className="blog-prose">
             {doc.leadParagraphs.map((p, idx) => (
               <p key={`lead-${idx}`}>{p}</p>

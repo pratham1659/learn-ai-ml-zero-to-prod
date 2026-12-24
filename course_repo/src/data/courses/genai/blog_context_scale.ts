@@ -43,6 +43,7 @@ export const genaiContextEngineeringModule: Module = {
       sectionLabel: 'Context Engineering',
       difficulty: 'Intermediate',
       readTime: '2 min read',
+      definition: 'Context rot is the gradual drop in model accuracy as irrelevant logs, stale messages, and noisy tool outputs pile up inside the context window.',
       leadParagraphs: ['Like a developer terminal buried under 500 lines of old stack traces, stuffing extra unrelated tokens dilutes attention and makes LLMs miss key rules.'],
       diagram: {
         caption: 'More context only helps when signal grows faster than noise.',
@@ -61,6 +62,7 @@ export const genaiContextEngineeringModule: Module = {
       sectionLabel: 'Context Engineering',
       difficulty: 'Intermediate',
       readTime: '2 min read',
+      definition: 'Long-context failure occurs when distractors, conflicting versions, or middle-position recall dips cause an LLM to overlook facts even when they fit inside the window.',
       leadParagraphs: ['A 128k window describes maximum capacity—not guaranteed comprehension across every buried sentence.'],
       table: {
         headers: ['Failure Mode', 'What Happens', 'Fix'],
@@ -76,6 +78,7 @@ export const genaiContextEngineeringModule: Module = {
       sectionLabel: 'Context Engineering',
       difficulty: 'Intermediate',
       readTime: '2 min read',
+      definition: 'A sliding window keeps pinned system instructions plus only the most recent N conversation turns so total prompt size stays strictly bounded.',
       leadParagraphs: ['Think of `tail -n 20` on a live log file: you always keep the latest activity in view while letting older lines scroll out of the active buffer.'],
       diagram: {
         caption: 'Always pin critical system instructions outside the sliding window so they never get evicted.',
@@ -90,6 +93,7 @@ export const genaiContextEngineeringModule: Module = {
       sectionLabel: 'Context Engineering',
       difficulty: 'Intermediate',
       readTime: '2 min read',
+      definition: 'Scratchpads and structured notes persist compact verified facts, IDs, and decisions outside raw chat history so long-running tasks stay focused.',
       leadParagraphs: ['Instead of forcing an agent to re-read 40 raw search responses every turn, let it jot verified facts, open questions, and decisions into a tiny structured notepad.'],
       diagram: {
         caption: 'Separate durable structured notes from noisy raw tool traces.',
@@ -104,6 +108,7 @@ export const genaiContextEngineeringModule: Module = {
       sectionLabel: 'Context Engineering',
       difficulty: 'Intermediate',
       readTime: '2 min read',
+      definition: 'Tool result trimming strips unused JSON fields, HTML boilerplate, and duplicate rows before feeding API outputs back into the prompt.',
       leadParagraphs: ['If an agent only needs `status` and `updated_at` from a 200-field order payload, projecting only those two fields cuts tokens by 95% and prevents distraction.'],
       checklist: [
         { label: 'Project fields', body: 'Return only task-relevant columns/keys from backend tools.' },
@@ -115,6 +120,7 @@ export const genaiContextEngineeringModule: Module = {
       sectionLabel: 'Context Engineering',
       difficulty: 'Advanced',
       readTime: '2 min read',
+      definition: 'Sub-agent context isolation runs noisy exploration inside a separate disposable worker window and returns only a concise verified summary to the main agent.',
       leadParagraphs: ['When one engineer searches 20 log files and posts a 3-line root-cause summary in Slack, the whole team avoids wading through raw logs. Sub-agent isolation gives LLMs the same hygiene.'],
       diagram: {
         caption: 'Noisy intermediate searches stay trapped inside the worker’s disposable context window.',
@@ -129,6 +135,7 @@ export const genaiContextEngineeringModule: Module = {
       sectionLabel: 'Context Engineering',
       difficulty: 'Intermediate',
       readTime: '2 min read',
+      definition: 'Context stuffing sends the full document directly in the prompt, whereas retrieval (RAG) selects only the top matching chunks when corpora are large, changing, or multi-tenant.',
       leadParagraphs: ['You don’t need a vector database for a 10-page README, and you can’t stuff 50,000 support tickets into one prompt.'],
       table: {
         headers: ['Factor', 'Context Stuffing', 'RAG Retrieval'],
@@ -155,6 +162,7 @@ export const genaiScaleStructuredModule: Module = {
       sectionLabel: 'LLM Scale & Structured IO',
       difficulty: 'Intermediate',
       readTime: '2 min read',
+      definition: 'Embeddings are dense semantic vectors representing meaning inside the model, whereas logits are raw unnormalized scores for every vocabulary token before softmax.',
       leadParagraphs: ['Embeddings live inside the model (and vector search) as compact meaning vectors; logits appear at the very end as one raw score per vocabulary token before softmax turns them into probabilities.'],
       table: {
         headers: ['Property', 'Embeddings', 'Logits'],
@@ -169,6 +177,7 @@ export const genaiScaleStructuredModule: Module = {
       sectionLabel: 'LLM Scale & Structured IO',
       difficulty: 'Advanced',
       readTime: '2 min read',
+      definition: 'Mixture of Experts (MoE) is a sparse neural architecture that routes each token to only a small subset of active expert feed-forward networks.',
       leadParagraphs: ['Think of a cloud cluster where an API gateway forwards each request to the 2 most relevant specialist microservices instead of waking every service on every call.'],
       diagram: {
         caption: 'Total parameters set VRAM footprint; active parameters per token drive inference speed.',
@@ -185,6 +194,7 @@ export const genaiScaleStructuredModule: Module = {
       sectionLabel: 'LLM Scale & Structured IO',
       difficulty: 'Advanced',
       readTime: '2 min read',
+      definition: 'LLM scaling laws are empirical power-law relationships connecting compute budget, training dataset tokens, and parameter count to pretraining loss.',
       leadParagraphs: ['Scaling laws show that for a fixed compute budget, increasing parameters without enough training tokens wastes capacity—model size and dataset tokens should grow together.'],
       checklist: [
         { label: 'Compute-optimal training', body: 'Balance parameter count and token volume instead of chasing giant under-trained models.' },
@@ -196,6 +206,7 @@ export const genaiScaleStructuredModule: Module = {
       sectionLabel: 'LLM Scale & Structured IO',
       difficulty: 'Intermediate',
       readTime: '2 min read',
+      definition: 'Constrained decoding masks out invalid next tokens according to a JSON Schema or grammar during generation so every output conforms structurally.',
       leadParagraphs: ['Prompting “please return valid JSON” still occasionally drops a trailing comma. Constrained decoding compiles your JSON Schema into grammar rules and assigns invalid tokens −∞ logit before sampling.'],
       diagram: {
         caption: 'Syntactic validity is guaranteed—semantic truthfulness and permissions still need backend checks.',
@@ -210,6 +221,7 @@ export const genaiScaleStructuredModule: Module = {
       sectionLabel: 'LLM Scale & Structured IO',
       difficulty: 'Intermediate',
       readTime: '2 min read',
+      definition: 'Parallel tool calling lets an LLM emit multiple independent tool requests in a single turn so the application executes them concurrently.',
       leadParagraphs: ['When a user asks to compare metrics across three services, fetching them in one parallel batch beats three sequential round-trips to the model.'],
       diagram: {
         caption: 'Parallelize only independent read-only calls—keep dependent writes ordered and idempotent.',
@@ -224,6 +236,7 @@ export const genaiScaleStructuredModule: Module = {
       sectionLabel: 'LLM Scale & Structured IO',
       difficulty: 'Intermediate',
       readTime: '2 min read',
+      definition: 'Validation and bounded retry handling catches schema or constraint failures, returns concise field-level feedback, caps attempts, and falls back safely.',
       leadParagraphs: ['Never blindly re-run the entire prompt hoping luck improves. Feed back the exact failing field and expected constraint so the model repairs only what broke.'],
       diagram: {
         caption: 'Cap repair attempts (e.g. max 2) to prevent runaway token bills on malformed inputs.',
@@ -239,6 +252,7 @@ export const genaiScaleStructuredModule: Module = {
       sectionLabel: 'RAG Ingestion',
       difficulty: 'Intermediate',
       readTime: '2 min read',
+      definition: 'Layout-aware document parsing extracts PDFs, headings, reading order, and tables into clean structured text without scrambling columns or cell relationships.',
       leadParagraphs: ['Poor ingestion ruins even the best vector database. If a pricing table gets scrambled into detached numbers, neither BM25 nor embeddings can rescue the answer.'],
       checklist: [
         { label: 'Keep tables intact', body: 'Convert tables into Markdown or JSON rows with repeated headers so cells never lose column meaning.' },

@@ -52,8 +52,10 @@ export const genaiBlogFoundations: Module = {
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
         readTime: '2 min read',
+        definition:
+          'Generative AI refers to models that learn patterns from training data and produce new content such as text, images, code, or audio.',
         leadParagraphs: [
-          'Generative AI refers to models that learn patterns from training data and produce new content such as text, images, code, or audio. Instead of only assigning a label to an input, these models generate outputs conditioned on a prompt or other input.',
+          'Instead of only assigning a label to an input, these models generate outputs conditioned on a prompt or other input.',
         ],
         callout: {
           kind: 'example',
@@ -153,8 +155,10 @@ export const genaiBlogFoundations: Module = {
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
         readTime: '4 min read',
+        definition:
+          'Discriminative models learn to distinguish classes or predict target values from inputs (such as deciding whether an email is spam), whereas generative models learn patterns to produce new outputs.',
         leadParagraphs: [
-          'Discriminative models learn to distinguish classes or predict target values from inputs, such as deciding whether an email is spam.',
+          'Discriminative models focus on decision boundaries between existing labels or numeric values; generative models focus on creating new text, code, images, or audio.',
         ],
         table: {
           headers: ['Aspect', 'Generative', 'Discriminative'],
@@ -218,8 +222,9 @@ export const genaiBlogFoundations: Module = {
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
         readTime: '4 min read',
-        leadParagraphs: [
+        definition:
           'A large language model (LLM) is a neural network trained on huge amounts of text and code so it can understand instructions and generate human-like language one token at a time.',
+        leadParagraphs: [
           'Think of it like autocomplete on steroids. Your phone keyboard guesses the next word in a text message; an LLM looks at paragraphs of context and guesses the next word, symbol, or line of code so accurately that it can write summaries, answer questions, and debug software.',
           'It is called “large” for two reasons: it learns from massive datasets (books, docs, web pages, and code repositories), and it stores those learned patterns inside billions of adjustable numbers called parameters.',
         ],
@@ -315,8 +320,9 @@ export const genaiBlogFoundations: Module = {
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
         readTime: '4 min read',
-        leadParagraphs: [
+        definition:
           'Tokens are the small pieces of text a language model reads, counts, and generates — usually whole common words, subword chunks, punctuation marks, or spaces depending on the tokenizer.',
+        leadParagraphs: [
           'Think of a context window like a fixed-size desk and tokens like index cards. Every system instruction, chat message, retrieved document, and reply must share that desk. Once the desk is full, older cards fall off or the request fails.',
           'Because models process and bill by tokens (not words or characters), measuring exact token counts is one of the first habits of production AI engineering.',
         ],
@@ -405,8 +411,9 @@ print(f"Remaining headroom: {check_budget(plan)} tokens")
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
         readTime: '4 min read',
-        leadParagraphs: [
+        definition:
           'Tokenization converts raw text (words, punctuation, code, or symbols) into small reusable pieces called tokens and assigns each piece a numeric ID from the model’s fixed vocabulary.',
+        leadParagraphs: [
           'Think of it like building with LEGO bricks. Instead of memorizing every possible castle as a single giant piece, a tokenizer keeps a vocabulary of common bricks (subwords like “un” + “availability”) and snaps them together to represent even brand-new words.',
           'LLMs never read letters directly — they only consume integer token IDs. Subword tokenization strikes the sweet spot between character-level (far too long) and word-level (vocabulary explodes with typos and rare terms).',
         ],
@@ -520,8 +527,9 @@ print({"pieces": pieces, "ids": ids, "count": len(ids)})
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
         readTime: '4 min read',
-        leadParagraphs: [
+        definition:
           'An embedding is a learned list of numbers (a dense vector) that represents the meaning of a token, sentence, or document inside a continuous space.',
+        leadParagraphs: [
           'Think of it like GPS coordinates for meaning. On a map, two coffee shops on the same street share nearly identical latitude and longitude. In embedding space, “password reset” and “OAuth token” point in nearly the same direction, while “button color” sits far away.',
           'Token IDs alone cannot do this: ID 500 is not “close in meaning” to ID 501 — they are just random roll numbers. Converting each ID into an embedding vector gives the LLM geometry it can actually calculate with.',
         ],
@@ -650,8 +658,9 @@ print("password vs button:", cosine(pw_reset, btn_color))
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
         readTime: '4 min read',
-        leadParagraphs: [
+        definition:
           'Autoregressive generation builds an answer one single token at a time: predict the next token, stick it onto the end of the sequence, and feed the longer sequence right back in to predict the token after that.',
+        leadParagraphs: [
           'The word “autoregressive” literally means predicting the next value from your own previous outputs. Think of typing on a keyboard where every word you pick immediately influences what autocomplete suggests next.',
           'Every reply from a standard decoder-only LLM (chat, code, JSON, summaries) is produced by repeating this exact loop until a stop condition fires.',
         ],
@@ -778,8 +787,9 @@ print("Final:", seq)
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
         readTime: '4 min read',
-        leadParagraphs: [
+        definition:
           'Parameters are the learned internal numbers (weights and biases) stored inside a neural network and adjusted during training to reduce prediction errors.',
+        leadParagraphs: [
           'Think of a giant music studio mixing board. Parameters are the thousands or billions of dials that the training optimizer tunes automatically from data. Hyperparameters are the settings you, the engineer, choose beforehand — like learning rate, batch size, or inference temperature.',
           'When people say an LLM is “7B” or “70B”, they mean it has roughly 7 billion or 70 billion learned parameters — which directly impacts memory needed to host it, inference speed, and deployment cost.',
         ],
@@ -864,8 +874,9 @@ print("70B @ FP16:", estimate_gb(70, 2.0), "GB")
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
         readTime: '4 min read',
-        leadParagraphs: [
+        definition:
           'Training is when a model learns from examples by updating its weights; inference is when you run that already-trained model with frozen weights to answer new requests.',
+        leadParagraphs: [
           'Think of studying for an exam vs taking the exam. During training (studying), you check your answers, measure your mistakes, and adjust what you know. During inference (the exam), your knowledge is locked — you simply apply it to answer fresh questions.',
           'Crucially, pasting documents into a chat prompt (like in RAG) happens purely at inference time. It helps answer that single question without changing a single parameter inside the model.',
         ],
@@ -952,8 +963,9 @@ print(f"Inference on x=3 -> pred={pred}, w still={w}")
         sectionLabel: 'LLM Foundations',
         difficulty: 'Beginner',
         readTime: '4 min read',
-        leadParagraphs: [
+        definition:
           'An LLM hallucinates when it generates a fluent, confident statement that is factually wrong, outdated, or unsupported by its input — because its job is to predict plausible next tokens, not to check truth.',
+        leadParagraphs: [
           'Think of a talented improv actor who hates saying “I don’t know”. Hand them an incomplete script and they will smoothly invent a convincing detail to keep the scene moving. LLMs behave the same way when evidence is missing.',
           'You cannot fix hallucinations by simply asking the model to “try harder”. Reliable systems reduce them through engineering: grounding answers in real sources, verifying tool outputs, and explicitly permitting abstention.',
         ],

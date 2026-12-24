@@ -26,13 +26,13 @@ export const mlopsEvalDeployGuideModule: Module = {
       blogDoc: {
         sectionLabel: "Evals & Deployment",
         difficulty: "Intermediate",
-        readTime: "4 min read",
-        leadParagraphs: [],
+        readTime: "5 min read",
+        leadParagraphs: [
+          "Evaluation measures how reliably an AI system solves a realistic set of test questions using clear, repeatable scoring rules — instead of trusting one or two impressive demo replies.",
+          "Think of it like a unit-test suite for software, except outputs are natural language. Without a fixed test set, you never know whether a new prompt, chunk size, or model actually helped or silently broke something else.",
+          "Strong evaluations always separate retrieval success (did we find the right source?) from generation success (did the LLM read it accurately and abstain when evidence was missing?).",
+        ],
         richBlocks: [
-  {
-    "type": "p",
-    "text": "Evaluation measures how well an AI system handles a set of tasks with clear success criteria."
-  },
   {
     "type": "flow",
     "steps": [
@@ -40,6 +40,12 @@ export const mlopsEvalDeployGuideModule: Module = {
       "Collect replies",
       "Compare",
       "Improve"
+    ],
+    "details": [
+      "Build a balanced test set: answerable queries, paraphrases, edge-case exceptions, and missing-policy questions.",
+      "Run the exact same inputs through your pipeline with pinned settings and record retrieved IDs, text, and latency.",
+      "Score retrieval (Hit@K), groundedness, correctness, and clean abstentions against expected answers.",
+      "Fix the lowest-performing layer one change at a time, then re-run to verify measurable improvement."
     ]
   },
   {
@@ -48,22 +54,22 @@ export const mlopsEvalDeployGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "A tutor answers 8 of 10 questions correctly. Two incorrect replies both involve dates."
+    "text": "Prompt — A tutor answers 8 of 10 questions correctly. Two incorrect replies both involve dates."
   },
   {
     "type": "p",
-    "text": "Accuracy is 8 ÷ 10 = 80%. Review the date questions separately to find what went wrong."
+    "text": "Output — Accuracy is 8 ÷ 10 = 80%. Review the date questions separately to find what went wrong."
   },
   {
     "type": "bars",
     "title": "Tutor replies out of ten",
     "items": [
       {
-        "label": "Correct · 8",
+        "label": "Correct · 8 (80%)",
         "pct": 100.0
       },
       {
-        "label": "Incorrect · 2",
+        "label": "Incorrect · 2 (20%)",
         "pct": 25.0
       }
     ],
@@ -76,15 +82,41 @@ export const mlopsEvalDeployGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "Imagine ten handbook questions. Eight have answers in the handbook and two ask about missing policies. Before running the assistant, write down the expected source and the points a correct answer must contain."
+    "text": "Imagine ten handbook questions: eight have answers in the handbook and two ask about missing policies. Write down the expected source ID and key facts before running the assistant."
+  },
+  {
+    "type": "table",
+    "headers": [
+      "Metric",
+      "Example score",
+      "What it actually measures"
+    ],
+    "rows": [
+      [
+        "Hit@3 (retrieval)",
+        "6 ÷ 8 = 75%",
+        "Did the correct page appear in the top 3 results?"
+      ],
+      [
+        "Answer accuracy",
+        "(5 + 2) ÷ 10 = 70%",
+        "Correct grounded answers + correct “I don’t know” replies"
+      ],
+      [
+        "Groundedness",
+        "Claim vs evidence",
+        "Is every fact in the reply supported by retrieved text?"
+      ],
+      [
+        "Abstention rate",
+        "2 ÷ 2 = 100%",
+        "Did it refuse to invent answers for missing policies?"
+      ]
+    ]
   },
   {
     "type": "p",
-    "text": "For six of the eight answerable questions, the correct page appears in the first three results. Hit@3 is 6 ÷ 8 = 75%. Only five of those answers use the page correctly. Both unsupported questions receive a correct “I don’t know”."
-  },
-  {
-    "type": "p",
-    "text": "Overall accuracy is (5 + 2) ÷ 10 = 70%. The two search misses and one reading mistake require different fixes. Keep a few failed questions as examples when explaining your results."
+    "text": "Note — Keep a few real failed examples: Two search misses and one reading mistake require completely different fixes. Showing before-and-after examples is far clearer than quoting a single percentage."
   },
   {
     "type": "h3",
@@ -92,7 +124,7 @@ export const mlopsEvalDeployGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "Yes. More passages can help locate the correct source but can also introduce conflicting rules, increase prompt length and slow down replies. Compare retrieval success, answer quality and response time on the same questions."
+    "text": "Yes. More passages can help locate the correct source but can also introduce conflicting rules, bury the key exception in the middle, increase prompt cost, and slow down replies. Always track retrieval recall, final answer quality, and latency together on the same test set."
   },
   {
     "type": "h2",
@@ -101,6 +133,7 @@ export const mlopsEvalDeployGuideModule: Module = {
   },
   {
     "type": "list",
+    "variant": "cards",
     "ordered": false,
     "items": [
       "Search miss → R2 never reaches the model. Try alternate chunk boundaries or hybrid search.",
@@ -153,8 +186,14 @@ export const mlopsEvalDeployGuideModule: Module = {
     "id": "p10-s5"
   },
   {
-    "type": "p",
-    "text": "Demonstrate how to apply the condition Double the database size Change the UI colour"
+    "type": "details",
+    "summary": "Quick check: The right rule was retrieved, yet the model ignored its exception. Which fix fits best?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Demonstrate how to apply the condition inside the prompt (e.g. a worked few-shot example). Doubling the database size or changing the UI colour does nothing because retrieval already succeeded."
+      }
+    ]
   },
   {
     "type": "h2",
@@ -198,8 +237,14 @@ export const mlopsEvalDeployGuideModule: Module = {
         ]
       },
       {
-        "type": "p",
-        "text": "Explain why Hit@2 is 2/3 but answer accuracy is 1/2. Check your reasoningTwo of three answerable questions retrieve the source. Only the first answer and the correct abstention are marked correct. Finding evidence and using it are separate skills."
+        "type": "details",
+        "summary": "Quick recap — Explain why Hit@2 is 2/3 but answer accuracy is 1/2.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Two of three answerable questions retrieve the source. Only the first answer and the correct abstention are marked correct. Finding evidence and using it are separate skills."
+          }
+        ]
       }
     ]
   }
@@ -224,12 +269,12 @@ export const mlopsEvalDeployGuideModule: Module = {
         sectionLabel: "Evals & Deployment",
         difficulty: "Intermediate",
         readTime: "5 min read",
-        leadParagraphs: [],
+        leadParagraphs: [
+          "Deployment turns a working prototype notebook or script into a reliable API and interface that real users (or other services) can call safely — complete with permissions, timeouts, monitoring, and fast rollbacks.",
+          "Think of opening a restaurant kitchen to real customers. Cooking one good dish for yourself (local demo) is easy; serving hundreds of orders smoothly with clear menus (API schema), backup plans when an ingredient runs out (fallbacks), and health timers (p95 latency) is deployment.",
+          "In production AI apps, how you handle failures matters as much as the happy path: a downed search service is very different from a policy that genuinely does not exist.",
+        ],
         richBlocks: [
-  {
-    "type": "p",
-    "text": "Deployment makes a working program available for people or other programs to use."
-  },
   {
     "type": "flow",
     "steps": [
@@ -237,6 +282,12 @@ export const mlopsEvalDeployGuideModule: Module = {
       "App server",
       "Search and model",
       "Answer"
+    ],
+    "details": [
+      "The user submits a request from the web UI or API client.",
+      "FastAPI validates the request schema, authenticates the caller, and checks document permissions.",
+      "Retrieval pulls authorized chunks (fast: ~0.2s) and the LLM drafts a grounded reply (slower: ~4s).",
+      "The server verifies source IDs, returns structured JSON with citations, and logs latency/errors."
     ]
   },
   {
@@ -245,22 +296,22 @@ export const mlopsEvalDeployGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "A reader asks your app “When does the library open?”"
+    "text": "Prompt — A reader asks your app “When does the library open?”"
   },
   {
     "type": "p",
-    "text": "The app finds rule R3, checks that it mentions opening time and replies “9 AM, according to R3.” If the search fails, it should say the opening time is unknown."
+    "text": "Output — The app finds rule R3, checks that it mentions opening time and replies “9 AM, according to R3.” If the search fails, it should say the opening time is unknown."
   },
   {
     "type": "bars",
     "title": "Time per step in seconds",
     "items": [
       {
-        "label": "Search · 0.2",
+        "label": "Search · 0.2s",
         "pct": 5.0
       },
       {
-        "label": "Generation · 4",
+        "label": "Generation · 4.0s",
         "pct": 100.0
       }
     ],
@@ -272,16 +323,39 @@ export const mlopsEvalDeployGuideModule: Module = {
     "id": "p12-s2"
   },
   {
-    "type": "p",
-    "text": "A reader types “How many books can I borrow?” The interface sends the question to your server. The server checks the request and decides which documents the reader may access."
+    "type": "list",
+    "variant": "cards",
+    "items": [
+      "Auth & access filter — Authenticate the caller and restrict document search to files they are permitted to read before retrieval runs.",
+      "Timeouts & graceful fallback — Cap slow upstream calls and return a clear temporary error if search or the LLM is unreachable.",
+      "Source verification — Check that returned source IDs actually exist in the retrieved set before showing citations to the user.",
+      "Observability & rollback — Track p95 latency, error rates, and token costs without logging private user text; keep the previous working release ready."
+    ]
   },
   {
-    "type": "p",
-    "text": "The search component returns R1. The model receives R1 and the question. Your application checks the source ID and returns the answer with a link to the rule. The interface displays “You can borrow four books” and lets the reader inspect R1."
-  },
-  {
-    "type": "p",
-    "text": "Imagine the search service stops responding. Set a time limit and tell the user the handbook could not be checked. A service failure is different from a successful search that finds no matching policy. Track these outcomes separately."
+    "type": "table",
+    "headers": [
+      "Outcome",
+      "What actually happened",
+      "How the app should respond"
+    ],
+    "rows": [
+      [
+        "Policy matched",
+        "Search succeeded & found R1",
+        "Return grounded answer + link to R1"
+      ],
+      [
+        "No policy found",
+        "Search succeeded, 0 relevant chunks",
+        "Reply “unknown” — do not invent a rule"
+      ],
+      [
+        "Service failure",
+        "Search or LLM timed out / returned 503",
+        "Return retryable error & log an ops alert"
+      ]
+    ]
   },
   {
     "type": "h3",
@@ -289,7 +363,7 @@ export const mlopsEvalDeployGuideModule: Module = {
   },
   {
     "type": "p",
-    "text": "Walk through one request, show one failure and explain a measured improvement. Include how you restricted access, what happens when the model is unavailable and how you would restore an earlier working version."
+    "text": "Walk through one request end to end, show one real failure you uncovered, and explain the measured improvement you shipped. Mention access control, fallback behavior when the model is unavailable, and how you roll back to a previous version."
   },
   {
     "type": "h2",
@@ -298,6 +372,7 @@ export const mlopsEvalDeployGuideModule: Module = {
   },
   {
     "type": "list",
+    "variant": "cards",
     "ordered": false,
     "items": [
       "API → Send {\"question\":\"How many books can I borrow?\"}. Return {\"answer\":\"Members can borrow four books.\",\"source\":\"R1\"}.",
@@ -350,8 +425,14 @@ export const mlopsEvalDeployGuideModule: Module = {
     "id": "p12-s5"
   },
   {
-    "type": "p",
-    "text": "Only successful examples Only model size Measured results and known failures"
+    "type": "details",
+    "summary": "Quick check: What builds the strongest credibility when presenting an AI project in an interview?",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Measured results and known failures. Cherry-picked demos and model size tell little about reliability; showing a baseline, a failure mode you fixed, and before-and-after metrics proves engineering rigor."
+      }
+    ]
   },
   {
     "type": "h2",
@@ -395,8 +476,14 @@ export const mlopsEvalDeployGuideModule: Module = {
         ]
       },
       {
-        "type": "p",
-        "text": "Find the failure in the last result. Build a stronger version in three milestones. Check your reasoningThe last question asks for duration. The rule only gives quantity. First, add a duration rule and distinguish how long from how many. Second, replace retrieve with semantic or hybrid search and quote with a real model call that can abstain. Third, build 20 questions including 5 unsupported ones, compare against this baseline, then publish your API contract and results."
+        "type": "details",
+        "summary": "Quick recap — Find the failure in the last result. Build a stronger version in three milestones.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The last question asks for duration. The rule only gives quantity. First, add a duration rule and distinguish how long from how many. Second, replace retrieve with semantic or hybrid search and quote with a real model call that can abstain. Third, build 20 questions including 5 unsupported ones, compare against this baseline, then publish your API contract and results."
+          }
+        ]
       }
     ]
   }

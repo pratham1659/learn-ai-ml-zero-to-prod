@@ -54,8 +54,10 @@ export const genaiBlogRagPipeline: Module = {
         sectionLabel: 'RAG Architecture',
         difficulty: 'Intermediate',
         readTime: '2 min read',
+        definition:
+          'Retrieval-augmented generation (RAG) combines external information retrieval with language model generation so answers are grounded in supplied evidence.',
         leadParagraphs: [
-          'RAG combines external information retrieval with language model generation. A system retrieves relevant material for a user question, provides that material as context, and asks the model to produce a grounded response.',
+          'A system retrieves relevant material for a user question, provides that material as context, and asks the model to produce a grounded response.',
         ],
         diagram: {
           caption: 'The knowledge comes from the retrieved sources; the generator still needs to use them correctly.',
@@ -86,6 +88,8 @@ export const genaiBlogRagPipeline: Module = {
         sectionLabel: 'RAG Architecture',
         difficulty: 'Intermediate',
         readTime: '2 min read',
+        definition:
+          'A complete RAG pipeline pairs an offline ingestion pipeline (extract, clean, chunk, embed, index) with an online retrieval-and-generation path within a token budget.',
         leadParagraphs: [
           'An ingestion pipeline extracts, cleans, chunks, and indexes source documents, usually with embeddings and metadata. At query time, the system processes the question, retrieves candidates, optionally reranks them, and constructs context within a token budget.',
         ],
@@ -114,8 +118,10 @@ export const genaiBlogRagPipeline: Module = {
         sectionLabel: 'RAG Architecture',
         difficulty: 'Intermediate',
         readTime: '2 min read',
-        leadParagraphs: [
+        definition:
           'Chunking divides documents into smaller units that can be indexed and retrieved efficiently.',
+        leadParagraphs: [
+          'Choosing the right split balances sharp retrieval matches against keeping enough surrounding context and qualifiers intact.',
         ],
         table: {
           headers: ['Strategy', 'Advantage', 'Risk'],
@@ -145,6 +151,8 @@ export const genaiBlogRagPipeline: Module = {
         sectionLabel: 'RAG Architecture',
         difficulty: 'Intermediate',
         readTime: '3 min read',
+        definition:
+          'Chunk size and overlap are tuning parameters that control how much text sits inside each retrievable unit and how many tokens repeat across adjacent boundaries.',
         leadParagraphs: [
           'Choose chunk size by considering document structure, typical question scope, embedding model limits, and generation context budget. Overlap preserves information near boundaries but increases index size and can produce duplicate results.',
         ],
@@ -169,8 +177,10 @@ export const genaiBlogRagPipeline: Module = {
         sectionLabel: 'RAG Architecture',
         difficulty: 'Intermediate',
         readTime: '2 min read',
+        definition:
+          'Semantic chunking divides text at meaning-based boundaries rather than only fixed character or token counts.',
         leadParagraphs: [
-          'Semantic chunking divides text at meaning-based boundaries rather than only fixed character or token counts. It may use sentence embeddings, topic shifts, or document headings to group related ideas while separating different subjects.',
+          'It may use sentence embeddings, topic shifts, or document headings to group related ideas while separating different subjects.',
         ],
         diagram: {
           caption: 'Preserve headings and metadata; evaluate whether semantic splitting improves over simple structure-aware chunking.',
@@ -196,8 +206,10 @@ export const genaiBlogRagPipeline: Module = {
         sectionLabel: 'RAG Architecture',
         difficulty: 'Intermediate',
         readTime: '2 min read',
+        definition:
+          'Top-K retrieval returns the K highest-ranked candidate items according to a chosen retrieval method.',
         leadParagraphs: [
-          'Top-K retrieval returns the K highest-ranked candidate items according to a chosen retrieval method. A small K limits irrelevant context but may miss necessary evidence, while a large K increases coverage, token usage, and noise.',
+          'A small K limits irrelevant context but may miss necessary evidence, while a large K increases coverage, token usage, and noise.',
         ],
         widget: 'rerank-funnel',
         callout: {
@@ -220,8 +232,10 @@ export const genaiBlogRagPipeline: Module = {
         sectionLabel: 'RAG Architecture',
         difficulty: 'Intermediate',
         readTime: '2 min read',
+        definition:
+          'Query rewriting transforms a user’s question into a search-friendly form while preserving the original intent.',
         leadParagraphs: [
-          'Query rewriting transforms a user’s question into a search-friendly form while preserving the original intent. For example, a follow-up such as “What about its warranty?” may be rewritten to mention the actual product.',
+          'For example, a follow-up such as “What about its warranty?” may be rewritten to mention the actual product.',
         ],
         diagram: {
           caption: 'Retrieve with both original and rewritten queries when rewrites risk drifting from user intent.',
@@ -252,8 +266,10 @@ export const genaiBlogRagPipeline: Module = {
         sectionLabel: 'RAG Architecture',
         difficulty: 'Intermediate',
         readTime: '2 min read',
+        definition:
+          'Reranking reorders an initial candidate set using a more precise relevance model or scoring approach.',
         leadParagraphs: [
-          'Reranking reorders an initial candidate set using a more precise relevance model or scoring approach. A fast first-stage retriever might collect many passages, then a cross-encoder may jointly process the query and each passage to score relevance.',
+          'A fast first-stage retriever might collect many passages, then a cross-encoder may jointly process the query and each passage to score relevance.',
         ],
         diagram: {
           caption: 'Numbers are illustrative. Reranking cannot recover candidates absent from the original results.',
@@ -279,8 +295,10 @@ export const genaiBlogRagPipeline: Module = {
         sectionLabel: 'RAG Architecture',
         difficulty: 'Intermediate',
         readTime: '2 min read',
+        definition:
+          'A bi-encoder embeds the query and each document independently for fast indexed search, whereas a cross-encoder jointly processes each query–passage pair for sharper relevance scoring.',
         leadParagraphs: [
-          'A bi-encoder embeds the query and each document independently, allowing document vectors to be computed in advance and searched efficiently.',
+          'Because bi-encoders precompute document vectors in advance, they scale effortlessly to first-stage retrieval across millions of passages.',
         ],
         table: {
           headers: ['Aspect', 'Bi-encoder', 'Cross-encoder'],
@@ -305,6 +323,8 @@ export const genaiBlogRagPipeline: Module = {
         sectionLabel: 'RAG Architecture',
         difficulty: 'Intermediate',
         readTime: '2 min read',
+        definition:
+          'RAG citations link generated claims back to stable source identifiers, page numbers, section names, or document locations stored with each indexed chunk.',
         leadParagraphs: [
           'Preserve stable source identifiers, page numbers, section names, or document locations with each indexed chunk.',
         ],

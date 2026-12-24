@@ -316,7 +316,7 @@ export function App() {
           <main className={`lesson-main ${sqlLab ? 'is-sql-full' : ''} ${ragPlayground || tokenizerPlayground || preprocessingPlayground ? 'is-rag-wide' : ''} ${blogDoc ? 'is-blog-wide' : ''} ${sidebarCollapsed ? 'has-collapsed-pill' : ''}`}>
             {!sqlLab && !blogDoc && (
               <>
-                <header className="lesson-header">
+                <header className={`lesson-header ${lessonCourse.id === 'generative-ai' ? 'is-blog-type' : ''}`}>
                   <div className="lesson-meta">
                     <span className={`module-badge tone-${activeModule.tone}`}>
                       {lessonCourse.shortTitle} · M{activeModule.order}
@@ -349,7 +349,7 @@ export function App() {
                       )}
                     </div>
                   </div>
-                ) : (
+                ) : lessonCourse.id !== 'generative-ai' ? (
                   <div className="analogy-strip">
                     <Lightbulb size={18} className="analogy-strip__icon" />
                     <div>
@@ -357,7 +357,7 @@ export function App() {
                       <p className="analogy-strip__text">{lesson.analogy.body}</p>
                     </div>
                   </div>
-                )}
+                ) : null}
               </>
             )}
 
@@ -498,7 +498,7 @@ export function App() {
                       )}
                     </div>
                   </div>
-                ) : (
+                ) : lessonCourse.id !== 'generative-ai' ? (
                   <div className="analogy-strip">
                     <Lightbulb size={18} className="analogy-strip__icon" />
                     <div>
@@ -506,7 +506,7 @@ export function App() {
                       <p className="analogy-strip__text">{lesson.analogy.body}</p>
                     </div>
                   </div>
-                )}
+                ) : null}
                 <LessonPanel
                   lesson={lesson}
                   courseShortTitle={lessonCourse.shortTitle}

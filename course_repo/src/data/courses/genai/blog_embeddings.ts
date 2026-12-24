@@ -54,8 +54,10 @@ export const genaiBlogEmbeddings: Module = {
         sectionLabel: 'Embeddings & Vector DBs',
         difficulty: 'Intermediate',
         readTime: '2 min read',
+        definition:
+          'Text embedding models transform input text into fixed-length numerical vectors designed to capture useful semantic relationships.',
         leadParagraphs: [
-          'Text embedding models transform input text into fixed-length numerical vectors designed to capture useful semantic relationships. They are often trained to place related texts closer together and unrelated texts farther apart, using contrastive or related objectives.',
+          'They are often trained to place related texts closer together and unrelated texts farther apart, using contrastive or related objectives.',
         ],
         diagram: {
           caption: 'Index document embeddings separately using a compatible model and metric.',
@@ -86,8 +88,10 @@ export const genaiBlogEmbeddings: Module = {
         sectionLabel: 'Embeddings & Vector DBs',
         difficulty: 'Intermediate',
         readTime: '3 min read',
+        definition:
+          'Cosine similarity measures the angle between two nonzero vectors by dividing their dot product by the product of their magnitudes.',
         leadParagraphs: [
-          'Cosine similarity measures the angle between two nonzero vectors by dividing their dot product by the product of their magnitudes. It measures directional alignment rather than absolute vector length.',
+          'It measures directional alignment rather than absolute vector length.',
         ],
         widget: 'cosine-similarity',
         callout: {
@@ -115,8 +119,10 @@ export const genaiBlogEmbeddings: Module = {
         sectionLabel: 'Embeddings & Vector DBs',
         difficulty: 'Intermediate',
         readTime: '2 min read',
-        leadParagraphs: [
+        definition:
           'A vector database specializes in storing high-dimensional vectors and searching by similarity, often with metadata filters and approximate indexes.',
+        leadParagraphs: [
+          'Unlike relational databases built for exact joins and B-tree filters, vector stores optimize nearest-neighbor lookup across dense embeddings.',
         ],
         table: {
           headers: ['Aspect', 'Relational query', 'Vector search'],
@@ -142,8 +148,10 @@ export const genaiBlogEmbeddings: Module = {
         sectionLabel: 'Embeddings & Vector DBs',
         difficulty: 'Intermediate',
         readTime: '2 min read',
+        definition:
+          'Approximate nearest neighbor (ANN) search finds vectors likely to be closest to a query without comparing it exhaustively against every stored vector.',
         leadParagraphs: [
-          'Approximate nearest neighbor search finds vectors likely to be closest to a query without comparing it exhaustively against every stored vector.',
+          'By exploring only the most promising regions of the vector space, ANN trades a small amount of exact recall for dramatically lower search latency.',
         ],
         table: {
           headers: ['Aspect', 'Exact nearest neighbors', 'Approximate nearest neighbors'],
@@ -168,8 +176,10 @@ export const genaiBlogEmbeddings: Module = {
         sectionLabel: 'Embeddings & Vector DBs',
         difficulty: 'Intermediate',
         readTime: '3 min read',
+        definition:
+          'Hierarchical Navigable Small World (HNSW) indexing organizes vectors into a layered graph for fast approximate nearest-neighbor search.',
         leadParagraphs: [
-          'Hierarchical Navigable Small World indexing organizes vectors into a layered graph. Searches begin in sparse upper layers, move toward promising regions, and refine candidates in denser lower layers.',
+          'Searches begin in sparse upper layers, move toward promising regions, and refine candidates in denser lower layers.',
         ],
         widget: 'hnsw-layers',
         bodyParagraphs: [
@@ -187,8 +197,10 @@ export const genaiBlogEmbeddings: Module = {
         sectionLabel: 'Embeddings & Vector DBs',
         difficulty: 'Intermediate',
         readTime: '2 min read',
+        definition:
+          'FAISS is an embedded library for efficient dense vector similarity search and clustering, whereas a managed vector database is a hosted search and storage service.',
         leadParagraphs: [
-          'FAISS is a library for efficient dense vector similarity search and clustering, with different index types for different performance trade-offs.',
+          'FAISS offers multiple index types and full control over local/custom deployments, while managed services offload infrastructure and data lifecycle operations.',
         ],
         table: {
           headers: ['Aspect', 'FAISS', 'Managed vector database'],
@@ -213,8 +225,10 @@ export const genaiBlogEmbeddings: Module = {
         sectionLabel: 'Embeddings & Vector DBs',
         difficulty: 'Intermediate',
         readTime: '2 min read',
+        definition:
+          'Metadata filtering limits eligible search candidates using structured attributes such as tenant ID, document type, department, or effective date.',
         leadParagraphs: [
-          'Metadata filtering limits the eligible search candidates using attributes such as tenant ID, document type, department, or effective date. For example, a support assistant can restrict search to the current customer’s product version.',
+          'For example, a support assistant can restrict search to the current customer’s product version.',
         ],
         diagram: {
           caption: 'Filter by verified identity inside retrieval—never rely on the prompt to hide unauthorized chunks.',
@@ -244,8 +258,10 @@ export const genaiBlogEmbeddings: Module = {
         sectionLabel: 'Embeddings & Vector DBs',
         difficulty: 'Intermediate',
         readTime: '2 min read',
+        definition:
+          'Sparse retrieval represents text using mostly zero-valued features tied to words or learned lexical terms, ranking matches with methods such as BM25.',
         leadParagraphs: [
-          'Sparse retrieval represents text using mostly zero-valued features, often associated with words or learned lexical terms. Techniques such as BM25 rank documents using term frequency, inverse document frequency, and document length normalization.',
+          'Techniques such as BM25 rank documents using term frequency, inverse document frequency, and document length normalization.',
         ],
         callout: {
           kind: 'example',
@@ -267,8 +283,10 @@ export const genaiBlogEmbeddings: Module = {
         sectionLabel: 'Embeddings & Vector DBs',
         difficulty: 'Intermediate',
         readTime: '2 min read',
+        definition:
+          'Hybrid search combines lexical retrieval with dense semantic retrieval to capture both exact matches and conceptual similarity.',
         leadParagraphs: [
-          'Hybrid search combines lexical retrieval with dense semantic retrieval to capture both exact matches and conceptual similarity. A question mentioning error code E401 may benefit from lexical matching, while its natural-language explanation benefits from embeddings.',
+          'A question mentioning error code E401 may benefit from lexical matching, while its natural-language explanation benefits from embeddings.',
         ],
         diagram: {
           caption: 'Fuse rankings, deduplicate, then rerank. Lexical signals preserve exact terms; semantic signals surface paraphrases.',
@@ -294,6 +312,8 @@ export const genaiBlogEmbeddings: Module = {
         sectionLabel: 'Embeddings & Vector DBs',
         difficulty: 'Intermediate',
         readTime: '2 min read',
+        definition:
+          'Embedding model selection is the process of matching a vector encoder to your domain language, query structure, latency/cost budget, and recall@K benchmark before indexing.',
         leadParagraphs: [
           'Start with the data languages, domain vocabulary, query-document structure, throughput, cost, and required vector dimensions.',
         ],

@@ -15,6 +15,25 @@ export type BlogWidgetId =
   | 'rrf-fusion'
   | 'lost-in-middle'
   | 'rerank-funnel'
+  | 'chunk-window'
+  | 'state-graph-trace'
+  | 'hitl-review-sim'
+  | 'queue-capacity'
+  | 'nlp-negation-demo'
+  | 'rnn-memory-decay'
+  | 'attention-score-demo'
+  | 'llm-decoding-demo'
+  | 'hf-logit-softmax'
+  | 'hf-lora-rank'
+  | 'hf-memory-calc'
+  | 'react-budget-sim'
+  | 'vit-patch-calc'
+  | 'diffusion-noise-demo'
+  | 'timetable-voice-demo'
+  | 'token-cost-sim'
+  | 'release-gate-sim'
+  | 'campus-tfidf-weight'
+  | 'campus-evidence-gate'
   | 'ranking-metrics'
   | 'quantization-memory'
   | 'gen-vs-disc-split'
@@ -142,6 +161,8 @@ export interface BlogLessonData {
   sectionLabel: string;
   difficulty: 'Beginner' | 'Beginner–Intermediate' | 'Intermediate' | 'Advanced';
   readTime: string;
+  /** Optional crisp definition callout rendered directly beneath the lesson title */
+  definition?: string;
   /** Lead / opening paragraphs faithfully adapted from the notes */
   leadParagraphs: string[];
   /** Optional interactive SVG flow diagram matching the PDF illustration */
