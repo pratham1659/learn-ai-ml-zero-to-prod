@@ -584,8 +584,21 @@ function RichCode({ code, label }: { code: string; label?: string }) {
   );
 }
 
-export function BlogRichBlocks({ blocks }: { blocks: BlogRichBlock[] }) {
+interface BlogRichBlocksProps {
+  blocks: BlogRichBlock[];
+  openDetails?: string[];
+  onToggleDetail?: (key: string, open: boolean) => void;
+  pathPrefix?: string;
+}
+
+export function BlogRichBlocks({
+  blocks,
+  openDetails = [],
+  onToggleDetail,
+  pathPrefix = 'root',
+}: BlogRichBlocksProps) {
   const elements: ReactNode[] = [];
+  const openSet = new Set(openDetails);
 
   for (let idx = 0; idx < blocks.length; idx++) {
     const block = blocks[idx];
@@ -780,8 +793,21 @@ export function BlogRichBlocks({ blocks }: { blocks: BlogRichBlock[] }) {
         break;
       case 'details': {
         const meta = parseDetailsMeta(block.summary);
+        const detailKey = `${pathPrefix}:${idx}:${block.summary}`;
+        const isOpen = openSet.has(detailKey);
         elements.push(
-          <details key={idx} className={`blog-rich__details kind-${meta.kind}`}>
+          <details
+            key={detailKey}
+            className={`blog-rich__details kind-${meta.kind}`}
+            open={onToggleDetail ? isOpen : undefined}
+            onToggle={
+              onToggleDetail
+                ? (e) => {
+                    onToggleDetail(detailKey, (e.currentTarget as HTMLDetailsElement).open);
+                  }
+                : undefined
+            }
+          >
             <summary className="blog-rich__summary">
               {meta.kind !== 'default' ? (
                 <span className="blog-acc-summary">
@@ -796,7 +822,12 @@ export function BlogRichBlocks({ blocks }: { blocks: BlogRichBlock[] }) {
               )}
             </summary>
             <div className="blog-rich__details-body">
-              <BlogRichBlocks blocks={block.blocks} />
+              <BlogRichBlocks
+                blocks={block.blocks}
+                openDetails={openDetails}
+                onToggleDetail={onToggleDetail}
+                pathPrefix={detailKey}
+              />
             </div>
           </details>
         );

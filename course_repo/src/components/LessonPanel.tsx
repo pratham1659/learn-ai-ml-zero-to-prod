@@ -13,14 +13,23 @@ interface LessonPanelProps {
   lesson: Lesson;
   courseShortTitle?: string;
   isCompleted: boolean;
+  savedQuizAnswer?: number | null;
+  onSelectQuizAnswer?: (optionIndex: number) => void;
   onPassQuiz: () => void;
 }
 
-export function LessonPanel({ lesson, courseShortTitle, isCompleted, onPassQuiz }: LessonPanelProps) {
+export function LessonPanel({
+  lesson,
+  courseShortTitle,
+  isCompleted,
+  savedQuizAnswer = null,
+  onSelectQuizAnswer,
+  onPassQuiz,
+}: LessonPanelProps) {
   const [tab, setTab] = useState<TabId>('code');
   const [copied, setCopied] = useState(false);
   const [copiedFile, setCopiedFile] = useState(false);
-  const [picked, setPicked] = useState<number | null>(null);
+  const [picked, setPicked] = useState<number | null>(savedQuizAnswer);
   const isSql = lesson.code.filename.toLowerCase().endsWith('.sql');
   const isGenAi = courseShortTitle === 'Generative AI';
   const { mainSnippet, hiddenOutput } = useMemo(
@@ -33,7 +42,10 @@ export function LessonPanel({ lesson, courseShortTitle, isCompleted, onPassQuiz 
   );
 
   useEffect(() => {
-    setPicked(null);
+    setPicked(savedQuizAnswer);
+  }, [lesson.id, savedQuizAnswer]);
+
+  useEffect(() => {
     setCopied(false);
     setCopiedFile(false);
     setTab(lesson.lab ? 'lab' : 'code');
@@ -61,6 +73,7 @@ export function LessonPanel({ lesson, courseShortTitle, isCompleted, onPassQuiz 
 
   const handlePick = (idx: number) => {
     setPicked(idx);
+    onSelectQuizAnswer?.(idx);
     if (idx === lesson.quiz.correctIndex) {
       onPassQuiz();
     }

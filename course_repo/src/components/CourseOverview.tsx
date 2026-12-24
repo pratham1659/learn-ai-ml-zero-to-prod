@@ -7,15 +7,26 @@ import { Footer } from './Footer';
 interface CourseOverviewProps {
   course: Course;
   completedIds: string[];
+  completedSubtopics: string[];
   onSelectLesson: (lessonId: string) => void;
+  onToggleLesson: (lessonId: string) => void;
+  onToggleModule: (lessonIds: string[]) => void;
+  onToggleSubtopic: (subtopicId: string) => void;
+  onToggleSubtopicGroup: (subtopicIds: string[]) => void;
 }
 
 export function CourseOverview({
   course,
   completedIds,
+  completedSubtopics,
   onSelectLesson,
+  onToggleLesson,
+  onToggleModule,
+  onToggleSubtopic,
+  onToggleSubtopicGroup,
 }: CourseOverviewProps) {
   const doneSet = new Set(completedIds);
+  const doneSubSet = new Set(completedSubtopics);
   const allLessons = course.modules.flatMap((m) => m.lessons);
   const doneCount = allLessons.filter((l) => doneSet.has(l.id)).length;
   const firstIncomplete = allLessons.find((l) => !doneSet.has(l.id)) ?? allLessons[0];
@@ -56,7 +67,9 @@ export function CourseOverview({
 
       <div className="module-grid">
         {course.modules.map((mod) => {
+          const modLessonIds = mod.lessons.map((l) => l.id);
           const modDone = mod.lessons.filter((l) => doneSet.has(l.id)).length;
+          const modAllDone = mod.lessons.length > 0 && modDone === mod.lessons.length;
           const modLabs = countModuleLabs(mod);
           return (
             <article key={mod.id} className={`module-card ${modLabs > 0 ? 'has-lab-strip' : ''}`}>
@@ -70,9 +83,16 @@ export function CourseOverview({
                     </span>
                   )}
                 </div>
-                <span className="module-card__count">
-                  {modDone}/{mod.lessons.length} done
-                </span>
+                <button
+                  type="button"
+                  className={`module-card__count module-card__count-btn ${modAllDone ? 'is-done' : ''}`}
+                  onClick={() => onToggleModule(modLessonIds)}
+                  title={modAllDone ? 'Click to unmark topic complete' : 'Click to mark entire topic complete'}
+                  aria-label={modAllDone ? `Unmark ${mod.title} complete` : `Mark ${mod.title} complete`}
+                >
+                  <Check size={11} strokeWidth={2.6} aria-hidden="true" />
+                  <span>{modDone}/{mod.lessons.length} done</span>
+                </button>
               </div>
 
               <div>
@@ -91,7 +111,25 @@ export function CourseOverview({
                       className="module-lesson-btn"
                       onClick={() => onSelectLesson(lesson.id)}
                     >
-                      <span className={`module-lesson-btn__check ${isDone ? 'is-done' : ''}`}>
+                      <span
+                        role="checkbox"
+                        aria-checked={isDone}
+                        aria-label={isDone ? `Unmark ${lesson.shortTitle} complete` : `Mark ${lesson.shortTitle} complete`}
+                        title={isDone ? 'Mark incomplete' : 'Mark complete'}
+                        tabIndex={0}
+                        className={`module-lesson-btn__check ${isDone ? 'is-done' : ''}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleLesson(lesson.id);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            onToggleLesson(lesson.id);
+                          }
+                        }}
+                      >
                         {isDone ? <Check size={10} strokeWidth={3} /> : null}
                       </span>
                       <span>{lesson.shortTitle}</span>
@@ -126,21 +164,45 @@ export function CourseOverview({
           </div>
 
           <div className="overview-roadmap__grid">
-            {course.plannedSyllabus.map((group) => (
-              <article key={group.id} className="syllabus-group syllabus-group--card">
-                <div className="syllabus-group__head">
-                  <h3 className="syllabus-group__title">{group.title}</h3>
-                  <span className="syllabus-group__count">{group.subtopics.length}</span>
-                </div>
-                <div className="syllabus-chips">
-                  {group.subtopics.map((topic) => (
-                    <span key={`${group.id}-${topic}`} className="syllabus-chip">
-                      {topic}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
+            {course.plannedSyllabus.map((group) => {
+              const groupIds = group.subtopics.map((topic) => `${course.id}::${group.id}::${topic}`);
+              const groupDone = groupIds.filter((id) => doneSubSet.has(id)).length;
+              const groupAllDone = groupIds.length > 0 && groupDone === groupIds.length;
+              return (
+                <article key={group.id} className="syllabus-group syllabus-group--card">
+                  <div className="syllabus-group__head">
+                    <h3 className="syllabus-group__title">{group.title}</h3>
+                    <button
+                      type="button"
+                      className={`syllabus-group__count syllabus-group__count-btn ${groupAllDone ? 'is-done' : ''}`}
+                      onClick={() => onToggleSubtopicGroup(groupIds)}
+                      title={groupAllDone ? 'Unmark all subtopics in this group' : 'Mark all subtopics in this group complete'}
+                    >
+                      {groupDone}/{group.subtopics.length}
+                    </button>
+                  </div>
+                  <div className="syllabus-chips">
+                    {group.subtopics.map((topic) => {
+                      const subId = `${course.id}::${group.id}::${topic}`;
+                      const isSubDone = doneSubSet.has(subId);
+                      return (
+                        <button
+                          key={subId}
+                          type="button"
+                          aria-pressed={isSubDone}
+                          className={`syllabus-chip syllabus-chip--btn ${isSubDone ? 'is-done' : ''}`}
+                          onClick={() => onToggleSubtopic(subId)}
+                          title={isSubDone ? 'Click to unmark subtopic' : 'Click to mark subtopic complete'}
+                        >
+                          {isSubDone && <Check size={10} strokeWidth={3} aria-hidden="true" />}
+                          <span>{topic}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
       )}

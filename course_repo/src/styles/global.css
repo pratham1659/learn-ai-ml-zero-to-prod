@@ -490,6 +490,81 @@ ol {
   color: var(--muted);
 }
 
+.module-card__count-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--face);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.module-card__count-btn:hover {
+  border-color: var(--ok-ink);
+  color: var(--ok-ink);
+}
+
+.module-card__count-btn.is-done {
+  background: var(--ok-bg);
+  border-color: var(--ok-ink);
+  color: var(--ok-ink);
+}
+
+.sidebar__mod-count-btn {
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar__mod-count-btn:hover {
+  border-color: var(--ok-ink);
+  color: var(--ok-ink);
+}
+
+.sidebar__mod-count-btn.is-done {
+  background: var(--ok-bg);
+  border-color: var(--ok-ink);
+  color: var(--ok-ink);
+}
+
+.syllabus-group__count-btn {
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.syllabus-group__count-btn:hover,
+.syllabus-group__count-btn.is-done {
+  background: var(--ok-bg);
+  border-color: var(--ok-ink);
+  color: var(--ok-ink);
+}
+
+.syllabus-chip--btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.syllabus-chip--btn:hover {
+  border-color: var(--ok-ink);
+  color: var(--ink);
+}
+
+.syllabus-chip--btn.is-done {
+  background: var(--ok-bg);
+  border-color: var(--ok-ink);
+  color: var(--ok-ink);
+}
+
 .module-card__title {
   font-family: var(--font-serif);
   font-size: 21px;
